@@ -1,3 +1,4 @@
+import { safeJsonLd } from "@/lib/json-ld";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import {
@@ -144,7 +145,7 @@ function insightHead(article: InsightArticle, preview: boolean) {
       { property: "article:section", content: article.category },
     ],
     links: base.links,
-    scripts: preview ? [] : [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }],
+    scripts: preview ? [] : [{ type: "application/ld+json", children: safeJsonLd(jsonLd) }],
   };
 }
 
@@ -195,7 +196,7 @@ function issueHead(article: Article) {
       { property: "article:published_time", content: ISSUE_DATE_ISO },
     ],
     links: base.links,
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }],
+    scripts: [{ type: "application/ld+json", children: safeJsonLd(jsonLd) }],
   };
 }
 

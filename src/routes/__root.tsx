@@ -1,3 +1,4 @@
+import { safeJsonLd } from "../lib/json-ld";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -200,7 +201,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     scripts: [
       {
         type: "application/ld+json",
-        children: JSON.stringify(SITE_JSON_LD),
+        children: safeJsonLd(SITE_JSON_LD),
       },
       {
         src: "https://www.googletagmanager.com/gtag/js?id=G-L0296QWPTF",
@@ -211,7 +212,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
-          gtag('config', 'G-L0296QWPTF');
+          var u = new URL(location.href); u.searchParams.delete('preview');
+          gtag('config', 'G-L0296QWPTF', { page_location: u.toString() });
         `,
       },
     ],
