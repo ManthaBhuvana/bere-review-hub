@@ -105,7 +105,7 @@ function Home() {
           </p>
 
           {/* Ornamental divider */}
-          <div className="mx-auto mt-6 flex max-w-[180px] items-center gap-3 lg:mx-0" aria-hidden="true">
+          <div className="mx-auto mt-6 flex max-w-45 items-center gap-3 lg:mx-0" aria-hidden="true">
             <span className="h-px flex-1 bg-primary/40" />
             <span className="h-1.5 w-1.5 rotate-45 bg-primary" />
             <span className="h-px flex-1 bg-primary/40" />
@@ -152,14 +152,14 @@ function Home() {
           </div>
 
           {/* Founder portrait — toned in the site's Oxford blue and gold, fading into the banner */}
-          <figure className="relative mx-auto w-full max-w-[340px] self-end sm:max-w-[400px] lg:mr-0 lg:max-w-[500px]">
+          <figure className="relative mx-auto w-full max-w-85 self-end sm:max-w-100 lg:mr-0 lg:max-w-125">
             <img
-              src="/images/hero-venugopal-bere.webp"
+              src="/public/hero-venugopal-bere.webp"
               alt="Portrait of Venugopal Bere, Founder and Editor of The Venugopal Bere Educational Review"
               width={960}
               height={1200}
               fetchPriority="high"
-              className="block aspect-[4/5] h-auto w-full object-cover object-top"
+              className="block aspect-4/5 h-auto w-full object-cover object-top"
               style={{
                 WebkitMaskImage: "linear-gradient(to bottom, #000 72%, transparent 100%)",
                 maskImage: "linear-gradient(to bottom, #000 72%, transparent 100%)",

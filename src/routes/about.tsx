@@ -119,7 +119,7 @@ function About() {
           <div className="overflow-hidden rounded-2xl border border-border bg-card">
             <div className="relative aspect-3/4 w-full overflow-hidden bg-ink">
               <img
-                src="/images/about-venugopal-bere.webp"
+                src="/public/about-venugopal-bere.webp"
                 alt="Venugopal Bere"
                 width={900}
                 height={1200}
