@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHeader } from "../components/site/PageHeader";
 import {
@@ -152,7 +153,6 @@ function Contact() {
               title="Contact the Review"
               src={CONTACT_FORM_URL}
               className="h-[70vh] min-h-100 w-full border-0 md:min-h-130"
-              allow="geolocation; microphone; camera"
             />
           </div>
         </div>
@@ -234,14 +234,7 @@ function Contact() {
             </div>
 
             <div className="mt-5 overflow-hidden rounded-lg border border-border/60">
-              <iframe
-                title="Map showing The Venugopal Bere Educational Review"
-                src={MAP_EMBED_URL}
-                className="h-64 w-full border-0"
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-              />
+              <MapEmbed />
             </div>
 
             <a
@@ -257,5 +250,34 @@ function Contact() {
         </aside>
       </section>
     </>
+  );
+}
+
+/** Google Maps sets cookies, so the map only loads when the visitor asks for it. */
+function MapEmbed() {
+  const [show, setShow] = useState(false);
+  if (show) {
+    return (
+      <iframe
+        title="Map showing The Venugopal Bere Educational Review"
+        src={MAP_EMBED_URL}
+        className="h-64 w-full border-0"
+        allowFullScreen
+        loading="lazy"
+        referrerPolicy="strict-origin-when-cross-origin"
+      />
+    );
+  }
+  return (
+    <div className="flex h-64 w-full flex-col items-center justify-center gap-3 bg-accent/40 p-6 text-center">
+      <p className="text-sm text-foreground">The map is provided by Google, which may set cookies.</p>
+      <button
+        type="button"
+        onClick={() => setShow(true)}
+        className="rounded-md border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground hover:border-primary"
+      >
+        Show map
+      </button>
+    </div>
   );
 }

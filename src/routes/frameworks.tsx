@@ -93,33 +93,18 @@ function Frameworks() {
               </p>
 
               {/* Three Principles */}
-              <div className="mt-8 grid gap-3 sm:grid-cols-3">
+              <dl className="mt-8 grid gap-6 border-t border-border pt-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-border">
                 {[
-                  {
-                    icon: Search,
-                    title: "Evidence-Informed",
-                    description: "Research shapes practice",
-                  },
-                  {
-                    icon: Users,
-                    title: "People First",
-                    description: "Develop before deploy",
-                  },
-                  {
-                    icon: Target,
-                    title: "Student Learning",
-                    description: "The measure of success",
-                  },
-                ].map(({ icon: Icon, title, description }) => (
-                  <div key={title} className="rounded-lg border border-border bg-background p-4">
-                    <Icon className="h-5 w-5 text-primary" />
-
-                    <div className="mt-3 text-sm font-semibold text-foreground">{title}</div>
-
-                    <div className="text-xs text-muted-foreground">{description}</div>
+                  { title: "Evidence-Informed", description: "Research shapes practice" },
+                  { title: "People First", description: "Develop before deploy" },
+                  { title: "Student Learning", description: "The measure of success" },
+                ].map(({ title, description }) => (
+                  <div key={title} className="sm:px-6 sm:first:pl-0">
+                    <dt className="font-serif text-lg text-foreground">{title}</dt>
+                    <dd className="mt-1 text-sm text-muted-foreground">{description}</dd>
                   </div>
                 ))}
-              </div>
+              </dl>
             </div>
 
             {/* Framework Diagram — the eight-stage cycle */}

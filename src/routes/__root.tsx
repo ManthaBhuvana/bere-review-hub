@@ -210,10 +210,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: safeJsonLd(SITE_JSON_LD),
       },
       {
-        src: "https://www.googletagmanager.com/gtag/js?id=G-L0296QWPTF",
-        async: true,
-      },
-      {
         children: `
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
@@ -222,6 +218,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             analytics_storage: c === 'granted' ? 'granted' : 'denied',
             ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
           });
+          window.loadAnalytics = function () {
+            if (window.__gaLoaded) return; window.__gaLoaded = true;
+            var s = document.createElement('script'); s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=G-L0296QWPTF';
+            document.head.appendChild(s);
+          };
+          if (c === 'granted') window.loadAnalytics();
           gtag('js', new Date());
           var u = new URL(location.href); u.searchParams.delete('preview');
           gtag('config', 'G-L0296QWPTF', { page_location: u.toString() });

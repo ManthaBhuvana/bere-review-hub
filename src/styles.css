@@ -56,6 +56,7 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.22 0.02 255);
   --primary: oklch(0.78 0.14 85);             /* Gold */
+  --gold-text: oklch(0.52 0.12 80);           /* Darker gold for TEXT on light backgrounds (WCAG AA, 5.4:1) */
   --primary-foreground: oklch(0.18 0.05 255); /* Oxford Blue text on gold */
   --crimson: oklch(0.78 0.14 85);             /* Gold (see note above) */
   --crimson-glow: oklch(0.85 0.15 88);        /* brighter gold hover state */
@@ -90,6 +91,11 @@
    text-foreground / text-muted-foreground / bg-card / border-border
    classes automatically read correctly against the Oxford Blue surface
    without needing to touch every component that uses bg-ink. */
+.on-ink,
+.bg-ink {
+  --gold-text: var(--primary);
+}
+
 .on-ink {
   --background: var(--ink);
   --foreground: oklch(0.97 0.008 90);
@@ -170,4 +176,13 @@
 }
 @utility animate-fade-up {
   animation: fade-up 0.7s ease-out both;
+}
+
+/* Accessibility: gold text on light backgrounds was 2:1 contrast. These rules sit
+   outside @layer so they win over Tailwind's utilities. Inside dark (navy)
+   panels --gold-text is the bright gold again (see .on-ink / .bg-ink above). */
+.text-primary,
+.hover\:text-primary:hover,
+.group:hover .group-hover\:text-primary {
+  color: var(--gold-text);
 }

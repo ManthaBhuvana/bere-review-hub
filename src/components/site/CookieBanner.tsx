@@ -7,6 +7,7 @@ type Choice = "granted" | "denied";
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
+    loadAnalytics?: () => void;
   }
 }
 
@@ -41,6 +42,7 @@ export function CookieBanner() {
       /* private browsing: the choice applies to this visit only */
     }
     window.gtag?.("consent", "update", { analytics_storage: choice });
+    if (choice === "granted") window.loadAnalytics?.();
     setOpen(false);
   }
 
