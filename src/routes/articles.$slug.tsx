@@ -319,7 +319,7 @@ function IssueArticlePage({ article }: { article: Article }) {
                 {article.author}
               </span>
               {article.authorRole
-                ? ` — ${article.authorRole}`
+                ? `, ${article.authorRole}`
                 : ""}
             </span>
 
@@ -457,7 +457,7 @@ function IssueArticlePage({ article }: { article: Article }) {
               {/* WhatsApp */}
               <a
                 href={`https://wa.me/?text=${encodeURIComponent(
-                  `${article.title} — ${shareUrl}`
+                  `${article.title} ${shareUrl}`
                 )}`}
                 target="_blank"
                 rel="noreferrer"

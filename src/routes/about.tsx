@@ -17,7 +17,7 @@ export const Route = createFileRoute("/about")({
   head: () =>
     seo({
       title: `About Venugopal Bere | ${SITE_SHORT_NAME}`,
-      ogTitle: "About Venugopal Bere — Founder & Editor",
+      ogTitle: "About Venugopal Bere, Founder & Editor",
       description:
         "Venugopal Bere, Founder & Editor: Academic Director, Teacher Educator, and CBSE Resource Person with 30+ years bridging educational research, leadership, and classroom practice.",
       keywords:
@@ -97,7 +97,7 @@ const PROGRAMMES = [
 ];
 
 const ENGAGEMENTS = [
-  "CBSE Resource Person — Capacity Building Programmes",
+  "CBSE Resource Person, Capacity Building Programmes",
   "Academic Director across multiple school campuses",
   "Keynote speaker at educator conferences and convocations",
   "Contributor of practitioner frameworks and toolkits for school leaders",
@@ -145,9 +145,6 @@ function About() {
                 key={label}
                 className="flex items-center gap-4 p-4"
               >
-                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-primary/40 bg-primary/10 text-primary">
-                  <I className="h-5 w-5" />
-                </div>
 
                 <div className="min-w-0">
                   <div className="truncate text-sm font-semibold text-foreground">
@@ -297,9 +294,6 @@ function About() {
                 key={t}
                 className="rounded-xl card-ash p-5"
               >
-                <div className="grid h-10 w-10 place-items-center rounded-full bg-ink text-primary">
-                  <I className="h-5 w-5" />
-                </div>
 
                 <p className="mt-4 text-sm font-medium leading-relaxed text-ash-foreground">
                   {t}
@@ -434,7 +428,7 @@ function About() {
                         src={photo.src}
                         alt={photo.alt}
                         loading="lazy"
-                        className="h-full w-full object-cover object-top transition-transform duration-300 hover:scale-105"
+                        className="h-full w-full object-cover object-top"
                       />
                     </div>
                   ))}

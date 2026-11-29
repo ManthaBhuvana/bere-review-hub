@@ -79,15 +79,6 @@ function Home() {
 
       {/* Hero */}
       <section className="on-ink relative overflow-hidden border-b border-border/50 bg-ink">
-        {/* Decorative background: gold glow behind the title and the portrait */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            backgroundImage:
-              "radial-gradient(ellipse 55% 50% at 20% 0%, oklch(0.78 0.14 85 / 0.14), transparent 70%), radial-gradient(circle at 78% 45%, oklch(0.78 0.14 85 / 0.12), transparent 40%)",
-          }}
-        />
 
         <div className="container-editorial relative grid gap-10 pt-16 md:pt-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end lg:gap-6">
           <div className="pb-4 text-center lg:self-center lg:pb-24 lg:text-left">
@@ -125,7 +116,7 @@ function Home() {
               className="group inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-all hover:bg-crimson-glow hover:shadow-[0_10px_40px_-10px_var(--crimson)]"
             >
               Read Online
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="h-4 w-4" />
             </Link>
 
             {featured.pdfUrl && (
@@ -254,19 +245,18 @@ function Home() {
 
       {/* Three Pillars */}
       <section className="container-editorial mt-16">
-        <div className="grid gap-4 sm:grid-cols-3">
+        <dl className="grid gap-6 border-y border-border py-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-border">
           {[
-            { icon: Search, title: "Evidence-Informed", description: "Research shapes practice" },
-            { icon: Users, title: "People First", description: "Develop before deploy" },
-            { icon: Target, title: "Student Learning", description: "The measure of success" },
-          ].map(({ icon: Icon, title, description }) => (
-            <div key={title} className="rounded-xl border border-border bg-card p-5 red-glow">
-              <Icon className="h-5 w-5 text-primary" />
-              <div className="mt-3 text-sm font-semibold text-foreground">{title}</div>
-              <div className="text-xs text-muted-foreground">{description}</div>
+            { title: "Evidence-Informed", description: "Research shapes practice" },
+            { title: "People First", description: "Develop before deploy" },
+            { title: "Student Learning", description: "The measure of success" },
+          ].map(({ title, description }) => (
+            <div key={title} className="sm:px-6 sm:first:pl-0">
+              <dt className="font-serif text-lg text-foreground">{title}</dt>
+              <dd className="mt-1 text-sm text-muted-foreground">{description}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </section>
 
       {/* Explore the Review */}
@@ -276,7 +266,7 @@ function Home() {
             Explore
           </div>
           <h2 className="mt-2 font-serif text-3xl text-foreground md:text-4xl">
-            Research → Publications → Frameworks → Resources
+            Explore the Review
           </h2>
         </div>
 
@@ -291,7 +281,7 @@ function Home() {
             {
               icon: FileText,
               title: "Publications",
-              desc: "Issues, guides, and working papers — organised by volume, issue, year, and theme.",
+              desc: "Issues, guides, and working papers, organised by volume, issue, year, and theme.",
               to: "/publications",
             },
             {
@@ -312,14 +302,11 @@ function Home() {
               to={to}
               className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 red-glow transition-colors hover:border-primary/50"
             >
-              <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-primary/40 bg-primary/10 text-primary">
-                <Icon className="h-5 w-5" />
-              </div>
               <h3 className="mt-4 font-serif text-lg text-foreground">{title}</h3>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{desc}</p>
               <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-primary">
                 Explore
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="h-3.5 w-3.5" />
               </span>
             </Link>
           ))}
@@ -390,12 +377,12 @@ function Home() {
               About the Founder &amp; Editor
             </div>
             <h2 className="mt-3 font-serif text-2xl text-foreground md:text-3xl">
-              Venugopal Bere — Educational Leader | Teacher Educator | CBSE Resource Person |
+              Venugopal Bere: Educational Leader | Teacher Educator | CBSE Resource Person |
               Practitioner-Scholar
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
               30+ years bridging educational research with school leadership and classroom
-              practice — as Academic Director, CBSE Resource Person, and teacher educator.
+              practice as Academic Director, CBSE Resource Person, and teacher educator.
             </p>
             <Link
               to="/about"
@@ -415,7 +402,7 @@ function Home() {
             Get new issues, essays, and frameworks in your inbox
           </h2>
           <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground">
-            No spam — just new publications and frameworks as they are released.
+            No spam, just new publications and frameworks as they are released.
           </p>
           <SubscribeForm className="mx-auto mt-6 max-w-md" location="home" />
         </div>

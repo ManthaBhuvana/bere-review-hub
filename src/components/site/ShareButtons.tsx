@@ -29,7 +29,7 @@ export function ShareButtons({ url, title, slug }: { url: string; title: string;
     {
       method: "whatsapp",
       label: "Share on WhatsApp",
-      href: `https://wa.me/?text=${encodeURIComponent(`${title} — ${url}`)}`,
+      href: `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`,
       Icon: MessageCircle,
     },
     {

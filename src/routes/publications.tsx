@@ -11,7 +11,7 @@ export const Route = createFileRoute("/publications")({
   head: () =>
     seo({
       title: `Publications Archive & Citations | ${SITE_SHORT_NAME}`,
-      ogTitle: "Publications Archive — The Venugopal Bere Educational Review",
+      ogTitle: "Publications Archive | The Venugopal Bere Educational Review",
       description:
         "Archive of issues and publications on educational leadership, teacher development, and classroom practice, with full citation details and downloadable PDFs.",
       keywords:
@@ -28,7 +28,7 @@ const PUBS = [
     year: 2026,
     cat: "Review Issue",
     theme: "Teacher Professional Development",
-    title: "Volume 1, Issue 1 — Teacher Professional Development",
+    title: "Volume 1, Issue 1: Teacher Professional Development",
     author: "Venugopal Bere (Ed.)",
     date: ISSUE_DATE,
     volume: "Vol. 1, Issue 1",
@@ -48,7 +48,7 @@ const PUBS = [
     year: 2026,
     cat: "Guide",
     theme: "Instructional Leadership",
-    title: "The Leader's Toolkit — Post-Observation Coaching Questions",
+    title: "The Leader's Toolkit: Post-Observation Coaching Questions",
     author: "Venugopal Bere",
     date: ISSUE_DATE,
     volume: "Vol. 1, Issue 1",
@@ -231,8 +231,8 @@ function Publications() {
               className="flex flex-col overflow-hidden rounded-xl border border-border bg-card red-glow"
             >
               {/* Publication header */}
-              <div className="flex aspect-[4/3] items-end justify-between bg-gradient-to-br from-primary/30 to-transparent p-5">
-                <span className="rounded-full bg-background/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary backdrop-blur">
+              <div className="flex aspect-[4/3] items-end justify-between border-b border-border bg-accent/40 p-5">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
                   {p.cat}
                 </span>
 

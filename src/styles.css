@@ -34,7 +34,7 @@
   --color-crimson: var(--crimson);
   --color-crimson-glow: var(--crimson-glow);
   --font-serif: "Playfair Display", Georgia, serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-sans: "Source Sans 3", system-ui, sans-serif;
 }
 
 :root {
@@ -158,9 +158,8 @@
 }
 
 @utility red-glow {
-  transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+  transition: border-color 0.2s ease;
   &:hover {
-    box-shadow: 0 0 0 1px var(--crimson), 0 10px 40px -10px color-mix(in oklab, var(--crimson) 50%, transparent);
     border-color: var(--crimson);
   }
 }

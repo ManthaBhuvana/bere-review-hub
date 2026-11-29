@@ -12,9 +12,9 @@ export const Route = createFileRoute("/frameworks")({
   head: () =>
     seo({
       title: `School Improvement Frameworks & Tools | ${SITE_SHORT_NAME}`,
-      ogTitle: "Educational Frameworks — The Bere Professional Learning Framework",
+      ogTitle: "Educational Frameworks: The Bere Professional Learning Framework",
       description:
-        "The Bere Professional Learning Framework, a Practice-Informed Conceptual Framework of eight interconnected stages, and its alignment with NEP 2020 and NCF-SE 2023 — with downloadable leadership tools.",
+        "The Bere Professional Learning Framework, a Practice-Informed Conceptual Framework of eight interconnected stages, and its alignment with NEP 2020 and NCF-SE 2023, with downloadable leadership tools.",
       keywords:
         "educational framework, Bere Professional Learning Framework, Practice-Informed Conceptual Framework, NEP 2020, NCF-SE 2023, school leadership",
       path: "/frameworks",
@@ -32,32 +32,32 @@ const FRAMEWORK_LINKS: Record<string, string> = {
 const POSTERS = [
   {
     title: "The Bere Leadership Maturity Matrix",
-    desc: "A self-assessment dashboard for principals and academic directors to evaluate leadership practice across five levels — from Administrator to Transformational Leader.",
+    desc: "A self-assessment dashboard for principals and academic directors to evaluate leadership practice across five levels, from Administrator to Transformational Leader.",
     img: "/images/framework/leadership-maturity-matrix.webp",
   },
   {
     title: "The Bere Reflective Practice Cycle",
-    desc: "A seven-step continuous pathway — teach, observe, reflect, receive feedback, collaborate, refine, and teach again — for sustained teacher growth.",
+    desc: "A seven-step continuous pathway (teach, observe, reflect, receive feedback, collaborate, refine, and teach again) for sustained teacher growth.",
     img: "/images/framework/reflective-practice-cycle.webp",
   },
   {
     title: "Traditional Practice vs. NEP/NCF-Aligned Practice",
-    desc: "A dimension-by-dimension comparison across purpose, teacher role, assessment, and classroom environment — showing what shifts under NEP 2020 and NCF-SE 2023.",
+    desc: "A dimension-by-dimension comparison across purpose, teacher role, assessment, and classroom environment, showing what shifts under NEP 2020 and NCF-SE 2023.",
     img: "/images/framework/traditional-vs-nep-practice.webp",
   },
   {
     title: "The Bere Policy-to-Practice Bridge",
-    desc: "A seven-step cycle connecting national educational vision to classroom reality — from NEP 2020 and NCF-SE 2023 through shared school vision, teacher learning, and continuous improvement.",
+    desc: "A seven-step cycle connecting national educational vision to classroom reality, from NEP 2020 and NCF-SE 2023 through shared school vision, teacher learning, and continuous improvement.",
     img: "/images/framework/bere-policy-practice-bridge.webp",
   },
   {
     title: "School Readiness Self-Assessment",
-    desc: "A leadership audit across five domains — vision, teacher learning, teaching quality, assessment, and school culture — to evaluate readiness for NEP/NCF implementation.",
+    desc: "A leadership audit across five domains (vision, teacher learning, teaching quality, assessment, and school culture) to evaluate readiness for NEP/NCF implementation.",
     img: "/images/framework/school-readiness-self-assessment.webp",
   },
   {
     title: "The Bere 90-Day School Improvement Action Planner",
-    desc: "A three-phase, milestone-tracked planner — Foundation, Capacity Building, and Sustainability — turning professional learning into measurable school improvement.",
+    desc: "A three-phase, milestone-tracked planner (Foundation, Capacity Building, and Sustainability) turning professional learning into measurable school improvement.",
     img: "/images/framework/bere-90-day-planner.webp",
   },
 ];
@@ -69,7 +69,7 @@ function Frameworks() {
       <PageHeader
         eyebrow="Practice-Informed Frameworks & Tools"
         title="Frameworks"
-        lead="Practice-informed frameworks and tools developed from research and school-leadership practice — for professional learning, policy alignment, reflection, and leadership growth."
+        lead="Practice-informed frameworks and tools developed from research and school-leadership practice, for professional learning, policy alignment, reflection, and leadership growth."
       />
 
       {/* Featured Framework */}
@@ -178,7 +178,7 @@ function Frameworks() {
             },
             {
               title: "NCF-SE 2023",
-              sub: "National Curriculum Framework — School Education",
+              sub: "National Curriculum Framework for School Education",
               body: "The framework provides a practice-oriented approach for connecting themes in NCF-SE 2023 with instructional practice, leadership routines, and professional learning.",
               points: ["Learning Standards", "Pedagogical Practices", "School Culture"],
             },
@@ -262,7 +262,7 @@ function Frameworks() {
                       className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
                     >
                       View Framework
-                      <span className="sr-only"> — {poster.title}</span>
+                      <span className="sr-only">: {poster.title}</span>
                     </a>
                   ) : (
                     <a
@@ -272,7 +272,7 @@ function Frameworks() {
                       className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
                     >
                       View Framework
-                      <span className="sr-only"> — {poster.title}</span>
+                      <span className="sr-only">: {poster.title}</span>
                     </a>
                   )}
 

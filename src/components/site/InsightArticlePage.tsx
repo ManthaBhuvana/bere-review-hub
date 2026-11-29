@@ -59,7 +59,7 @@ function RelatedLinkItem({ link, articleSlug }: { link: RelatedLink; articleSlug
           </span>
         )}
       </span>
-      <ArrowRight className="ml-auto mt-1 h-4 w-4 shrink-0 text-primary transition-transform group-hover:translate-x-1" />
+      <ArrowRight className="ml-auto mt-1 h-4 w-4 shrink-0 text-primary" />
     </>
   );
   const cls =
@@ -110,7 +110,7 @@ export function InsightArticlePage({
         <div className="sticky top-16 z-30 border-b border-amber-300 bg-amber-50 text-amber-950 lg:top-20">
           <div className="container-editorial flex flex-wrap items-center gap-x-3 gap-y-1 py-2 text-xs">
             <Eye className="h-4 w-4" />
-            <strong>Editorial preview — not public.</strong>
+            <strong>Editorial preview, not public.</strong>
             <span>
               Status: <b>{article.status.replace("_", " ")}</b> · Scheduled for{" "}
               {formatPublishDate(article.publish_at, true)}, 6:00 am IST
@@ -192,7 +192,7 @@ export function InsightArticlePage({
 
           {/* Reflective question */}
           {article.reflective_question && (
-            <section className="mt-12 rounded-2xl border-l-4 border-primary bg-ink p-6 text-white md:p-8">
+            <section className="mt-12 rounded-2xl border border-primary/40 bg-ink p-6 text-white md:p-8">
               <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-primary">
                 <Lightbulb className="h-4 w-4" /> {article.reflective_heading || "Pause & Reflect"}
               </div>

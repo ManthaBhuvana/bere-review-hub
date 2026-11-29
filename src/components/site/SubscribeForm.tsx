@@ -47,7 +47,7 @@ export function SubscribeForm({ className = "", location = "page" }: { className
         </button>
       </form>
       {status === "success" && (
-        <p className="mt-2 text-xs text-primary">You're subscribed — thank you!</p>
+        <p className="mt-2 text-xs text-primary">You're subscribed. Thank you!</p>
       )}
       {status === "error" && (
         <p className="mt-2 text-xs text-destructive">Something went wrong. Please try again.</p>

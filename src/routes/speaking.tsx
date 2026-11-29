@@ -17,7 +17,7 @@ export const Route = createFileRoute("/speaking")({
   head: () =>
     seo({
       title: `Teacher Training & CBSE Workshops in Hyderabad | Venugopal Bere`,
-      ogTitle: "Speaking & Training — Venugopal Bere",
+      ogTitle: "Speaking & Training | Venugopal Bere",
       description:
         "Keynote speaking, CBSE Capacity Building Programmes, teacher training, school leadership workshops, and parent education sessions with Venugopal Bere.",
       keywords:
@@ -107,9 +107,6 @@ function Speaking() {
       <section className="container-editorial mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {ENGAGEMENTS.map(({ icon: I, title, desc }) => (
           <div key={title} className="flex flex-col rounded-2xl border border-border bg-card p-6 red-glow">
-            <div className="grid h-11 w-11 place-items-center rounded-full border border-primary/40 bg-primary/10 text-primary">
-              <I className="h-5 w-5" />
-            </div>
             <h3 className="mt-4 font-serif text-lg leading-tight text-foreground">{title}</h3>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{desc}</p>
           </div>
@@ -122,7 +119,7 @@ function Speaking() {
           <div className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
             Areas of Expertise
           </div>
-          <h2 className="mt-2 font-serif text-2xl md:text-3xl">Themes for a session or series</h2>
+          <h2 className="mt-2 font-serif text-2xl text-white md:text-3xl">Themes for a session or series</h2>
           <div className="mt-6 flex flex-wrap gap-2">
             {AREAS.map((a) => (
               <span
@@ -146,7 +143,7 @@ function Speaking() {
           </div>
           <h2 className="mt-2 font-serif text-3xl md:text-4xl">From workshops & sessions</h2>
           <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-            Photographs from keynotes, capacity building programmes, and school workshops —
+            Photographs from keynotes, capacity building programmes, and school workshops,
             added as sessions are documented.
           </p>
         </div>
@@ -161,29 +158,12 @@ function Speaking() {
                   src={photo.src}
                   alt={photo.alt}
                   loading="lazy"
-                  className="h-full w-full object-cover object-top transition-transform duration-300 hover:scale-105"
+                  className="h-full w-full object-cover object-top"
                 />
               </div>
             ))}
           </div>
-        ) : (
-          <>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-              {[1, 2, 3, 4, 5, 6].map((n) => (
-                <div
-                  key={n}
-                  className="flex aspect-square flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-card text-center text-muted-foreground"
-                >
-                  <Camera className="h-5 w-5" />
-                  <span className="px-2 text-[10px] leading-tight">Coming soon</span>
-                </div>
-              ))}
-            </div>
-            <p className="mt-3 text-xs text-muted-foreground">
-              Add photographs to <code>public/images/training/</code> and swap in the tiles above.
-            </p>
-          </>
-        )}
+        ) : null}
       </section>
 
       {/* How it works */}
@@ -204,7 +184,7 @@ function Speaking() {
             {
               step: "2",
               title: "Design together",
-              desc: "The session is shaped around your context — a keynote, a full-day workshop, or a multi-session capacity building programme.",
+              desc: "The session is shaped around your context: a keynote, a full-day workshop, or a multi-session capacity building programme.",
             },
             {
               step: "3",

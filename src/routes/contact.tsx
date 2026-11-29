@@ -100,7 +100,7 @@ function Contact() {
           How can we help?
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          Choose the category that fits your enquiry — the email opens with the subject line already
+          Choose the category that fits your enquiry. The email opens with the subject line already
           filled in.
         </p>
 
@@ -111,9 +111,6 @@ function Contact() {
               id={id}
               className="flex h-full scroll-mt-24 flex-col rounded-2xl border border-border bg-card p-5 red-glow"
             >
-              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-primary/40 bg-primary/10 text-primary">
-                <Icon className="h-5 w-5" />
-              </div>
               <h3 className="mt-4 font-serif text-lg leading-tight text-foreground">{title}</h3>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{desc}</p>
 

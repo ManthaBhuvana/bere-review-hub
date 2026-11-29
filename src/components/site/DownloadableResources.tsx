@@ -17,7 +17,7 @@ export function DownloadableResources({ resources }: { resources: Item[] }) {
           Tools to take into your school
         </h2>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-          Practical, printable tools that accompany each article — free to download and use with
+          Practical, printable tools that accompany each article, free to download and use with
           your teams.
         </p>
       </div>

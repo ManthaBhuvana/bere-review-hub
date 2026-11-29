@@ -8,7 +8,7 @@ export const Route = createFileRoute("/for-contributors")({
   head: () =>
     seo({
       title: `Submission Guidelines & Editorial Policy | ${SITE_SHORT_NAME}`,
-      ogTitle: "For Contributors — Submission Guidelines & Editorial Policy",
+      ogTitle: "For Contributors: Submission Guidelines & Editorial Policy",
       description:
         "Scope, submission guidelines, referencing style, editorial review process, and publication ethics for The Venugopal Bere Educational Review.",
       keywords:
@@ -23,7 +23,7 @@ const SECTIONS = [
     title: "Scope",
     body: [
       "The Venugopal Bere Educational Review welcomes original, practice-informed writing on teacher professional development, instructional leadership, school improvement, competency-based education, assessment, educational policy (including NEP 2020 and NCF-SE 2023), and classroom practice.",
-      "We are particularly interested in work that connects educational research or policy with real, actionable school and classroom practice — case studies, frameworks, toolkits, and reflective essays from practising educators are all welcome alongside more conventional research writing.",
+      "We are particularly interested in work that connects educational research or policy with real, actionable school and classroom practice: case studies, frameworks, toolkits, and reflective essays from practising educators are all welcome alongside more conventional research writing.",
     ],
   },
   {
@@ -42,7 +42,7 @@ const SECTIONS = [
       "Full articles and essays: 1,500–3,000 words.",
       "Practitioner guides and toolkits (e.g. coaching questions, rubrics, planning tools): 800–2,000 words, inclusive of any templates.",
       "Short reflections or case notes: 600–1,200 words.",
-      "These are guidelines rather than hard limits — the editorial team may suggest trimming or expanding a piece to better serve the reader.",
+      "These are guidelines rather than hard limits; the editorial team may suggest trimming or expanding a piece to better serve the reader.",
     ],
   },
   {
@@ -90,7 +90,7 @@ const SECTIONS = [
     id: "publication-ethics",
     title: "Publication Ethics",
     body: [
-      "The Review is committed to honest, transparent, and fair editorial practice. Submissions are evaluated on their relevance, clarity, and value to educators — never on an author's institutional affiliation, seniority, or personal connection to the editorial team.",
+      "The Review is committed to honest, transparent, and fair editorial practice. Submissions are evaluated on their relevance, clarity, and value to educators, never on an author's institutional affiliation, seniority, or personal connection to the editorial team.",
       "Plagiarism, data fabrication, or misrepresentation of sources are grounds for immediate rejection and, if discovered after publication, retraction.",
     ],
   },

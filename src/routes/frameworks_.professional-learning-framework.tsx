@@ -22,7 +22,7 @@ export const Route = createFileRoute("/frameworks_/professional-learning-framewo
       title: `The Bere Professional Learning Framework | ${SITE_SHORT_NAME}`,
       ogTitle: "The Bere Professional Learning Framework",
       description:
-        "A Practice-Informed Conceptual Framework of eight interconnected stages connecting teacher professional learning with continuous school improvement — Overview, Diagram, Purpose, Application, Research Foundations, and How to Cite.",
+        "A Practice-Informed Conceptual Framework of eight interconnected stages connecting teacher professional learning with continuous school improvement: Overview, Diagram, Purpose, Application, Research Foundations, and How to Cite.",
       keywords:
         "Bere Professional Learning Framework, teacher professional development, instructional leadership, NEP 2020, NCF-SE 2023, Practice-Informed Conceptual Framework",
       path: "/frameworks/professional-learning-framework",
@@ -48,7 +48,7 @@ const APPLICATION_STEPS = [
   },
   {
     title: "Reflect",
-    body: "Use the Bere Reflective Practice Cycle — teach, observe, reflect, receive feedback, collaborate, refine, teach again — so learning compounds rather than resetting after every workshop.",
+    body: "Use the Bere Reflective Practice Cycle (teach, observe, reflect, receive feedback, collaborate, refine, teach again) so learning compounds rather than resetting after every workshop.",
   },
   {
     title: "Sustain",
@@ -84,7 +84,7 @@ function ProfessionalLearningFramework() {
       <PageHeader
         eyebrow={FRAMEWORK_DESCRIPTOR}
         title="The Bere Professional Learning Framework"
-        lead="Eight interconnected stages connecting teacher professional learning with continuous school improvement — a continuous cycle in which Continuous School Improvement feeds back into School Vision."
+        lead="Eight interconnected stages connecting teacher professional learning with continuous school improvement, in a continuous cycle in which Continuous School Improvement feeds back into School Vision."
       >
         <Link
           to="/frameworks"
@@ -154,7 +154,7 @@ function ProfessionalLearningFramework() {
               The framework exists to answer a practical question school leaders ask constantly:
               what happens after a teacher attends a training programme? Its purpose is to close the
               gap between professional development as an event and professional learning as a
-              culture — giving schools a coherent way to plan, sequence, and evaluate the growth of
+              culture, giving schools a coherent way to plan, sequence, and evaluate the growth of
               their teaching staff.
             </p>
             <p>

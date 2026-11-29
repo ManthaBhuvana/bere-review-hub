@@ -21,7 +21,7 @@ export const Route = createFileRoute("/articles/")({
   head: () =>
     seo({
       title: `Articles & Insights | ${SITE_SHORT_NAME}`,
-      ogTitle: "Articles & Insights — The Venugopal Bere Educational Review",
+      ogTitle: "Articles & Insights | The Venugopal Bere Educational Review",
       description:
         "Research-informed articles on teacher professional development, instructional leadership, assessment and school improvement, published every Monday by Venugopal Bere.",
       keywords:
@@ -45,7 +45,7 @@ function ArticlesArchive() {
       <PageHeader
         eyebrow="Articles & Insights"
         title="Research to Classroom Practice"
-        lead="A new research-informed article every Monday — on teacher professional development, instructional leadership, assessment and school improvement — with practical tools to take each idea into the classroom."
+        lead="A new research-informed article every Monday on teacher professional development, instructional leadership, assessment and school improvement, with practical tools to take each idea into the classroom."
       />
 
       <section className="container-editorial py-12 md:py-16">
@@ -106,7 +106,7 @@ function ArticlesArchive() {
                   className="group flex items-center justify-between gap-3 rounded-xl border border-border/70 px-4 py-3 text-sm text-foreground/90 hover:border-primary hover:text-primary"
                 >
                   <span>{a.shortTitle ?? a.title}</span>
-                  <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="h-4 w-4 shrink-0" />
                 </Link>
               </li>
             ))}

@@ -108,7 +108,7 @@ export function SiteFooter() {
 
               {status === "success" && (
                 <p className="mt-2 text-xs text-primary">
-                  You're subscribed — thank you!
+                  You're subscribed. Thank you!
                 </p>
               )}
 

@@ -38,7 +38,7 @@ export const Route = createFileRoute("/resources")({
       title: `School Leadership Resource Centre | ${SITE_SHORT_NAME}`,
       ogTitle: "School Leadership Resource Centre",
       description:
-        "A growing professional resource library for school leaders, teachers, teacher educators, and policy leaders — guides, toolkits, dashboards, and workshop videos.",
+        "A growing professional resource library for school leaders, teachers, teacher educators, and policy leaders: guides, toolkits, dashboards, and workshop videos.",
       keywords:
         "school leadership resources, teacher professional development, teacher educator resources, NEP 2020, NCF-SE 2023, competency based education, policy to practice, instructional leadership",
       path: "/resources",
@@ -62,7 +62,7 @@ const CATEGORIES = [
         internal: true,
       },
       {
-        label: "Volume 1, Issue 1 — Full Issue",
+        label: "Volume 1, Issue 1: Full Issue",
         href: "/articles/volume-1",
         internal: true,
       },
@@ -79,7 +79,7 @@ const CATEGORIES = [
       "Materials to support reflective practice, professional learning, classroom improvement, and competency-based teaching.",
     items: [
       {
-        label: "Editorial — Volume 1, Issue 1",
+        label: "Editorial, Volume 1, Issue 1",
         href: "/articles/editorial",
         internal: true,
       },
@@ -100,7 +100,7 @@ const CATEGORIES = [
       "Resources for teacher educators, mentors, and facilitators designing meaningful professional learning experiences.",
     items: [
       {
-        label: "The Leader's Toolkit — Coaching Questions",
+        label: "The Leader's Toolkit: Coaching Questions",
         href: "/articles/leaders-toolkit",
         internal: true,
       },
@@ -121,7 +121,7 @@ const CATEGORIES = [
       "Practical translations of NEP 2020 and NCF-SE 2023 into school-level and classroom-level decisions.",
     items: [
       {
-        label: "Foreword — Volume 1, Issue 1",
+        label: "Foreword, Volume 1, Issue 1",
         href: "/articles/foreword",
         internal: true,
       },
@@ -158,7 +158,7 @@ const VISUAL_TOOLS = [
     icon: ClipboardCheck,
     title: "A Case-Study Visual Timeline",
     desc:
-      "A one-year, month-by-month journey from compliance-driven PD to a collaborative learning culture — with leadership focus, teacher experience, and evidence of progress mapped at each stage.",
+      "A one-year, month-by-month journey from compliance-driven PD to a collaborative learning culture, with leadership focus, teacher experience, and evidence of progress mapped at each stage.",
     img: "/images/framework/case-study-timeline.webp",
   },
   {
@@ -267,7 +267,7 @@ function Resources() {
       <PageHeader
         eyebrow="School Leadership Resource Centre"
         title="Resources for School Leaders"
-        lead="A growing library of guides, toolkits, rubrics, dashboards, and workshop videos — organised for principals, coordinators, teachers, and teacher educators."
+        lead="A growing library of guides, toolkits, rubrics, dashboards, and workshop videos, organised for principals, coordinators, teachers, and teacher educators."
       >
         <div className="flex flex-wrap gap-3">
           <Link
@@ -317,9 +317,6 @@ function Resources() {
                 className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 red-glow"
               >
                 <div className="flex items-center gap-3">
-                  <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-primary/40 bg-primary/10 text-primary">
-                    <Icon className="h-5 w-5" />
-                  </div>
 
                   <h3 className="font-serif text-lg leading-tight text-foreground">
                     {category.name}
@@ -426,9 +423,6 @@ function Resources() {
       className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card red-glow"
     >
       <div className="flex flex-1 flex-col p-6">
-        <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-primary/40 bg-primary/10 text-primary">
-          <Icon className="h-5 w-5" />
-        </div>
 
         <h3 className="mt-4 font-serif text-xl text-foreground">
           {tool.title}
@@ -466,7 +460,7 @@ function Resources() {
             </h2>
 
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              A selection of talks and workshop recordings — swipe or use
+              A selection of talks and workshop recordings. Swipe or use
               the arrows to browse.
             </p>
           </div>

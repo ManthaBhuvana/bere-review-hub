@@ -13,9 +13,9 @@ export const Route = createFileRoute("/current-issue")({
   head: () =>
     seo({
       title: `Current Issue: Teacher Professional Development | ${SITE_SHORT_NAME}`,
-      ogTitle: "Current Issue — Volume 1, Issue 1",
+      ogTitle: "Current Issue: Volume 1, Issue 1",
       description:
-        "Read the inaugural issue, Volume 1, Issue 1, in full: the Editorial, the Foreword, and the Leader's Toolkit — on teacher professional development, instructional leadership, and NEP 2020 in practice.",
+        "Read the inaugural issue, Volume 1, Issue 1, in full: the Editorial, the Foreword, and the Leader's Toolkit, on teacher professional development, instructional leadership, and NEP 2020 in practice.",
       keywords:
         "current issue, Volume 1 Issue 1, educational review, teacher professional development, NEP 2020, school leadership",
       path: "/current-issue",
@@ -44,7 +44,7 @@ function CurrentIssue() {
       <PageHeader
         eyebrow="Volume 1, Issue 1 · Inaugural Issue"
         title="Current Issue"
-        lead="The Editorial, the Foreword, and the Leader's Toolkit from the inaugural issue — read in full below."
+        lead="The Editorial, the Foreword, and the Leader's Toolkit from the inaugural issue, in full below."
       />
 
       {/* Table of Contents */}

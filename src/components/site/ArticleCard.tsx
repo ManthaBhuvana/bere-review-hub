@@ -20,7 +20,7 @@ export function ArticleCard({ article }: { article: ArticleSummary }) {
             src={article.featured_image_url}
             alt={article.featured_image_alt ?? ""}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            className="h-full w-full object-cover"
           />
         ) : (
           <div className="grid h-full w-full place-items-center font-serif text-3xl text-primary/70">

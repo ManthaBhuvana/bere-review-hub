@@ -75,9 +75,9 @@ export function FrameworkDiagram({ id, className = "" }: { id?: string; classNam
       viewBox={`0 0 ${SIZE} ${SIZE}`}
       xmlns="http://www.w3.org/2000/svg"
       role="img"
-      aria-label={`The Bere Professional Learning Framework: a cycle of eight interconnected stages — ${BERE_PLF_STAGES.join(
+      aria-label={`The Bere Professional Learning Framework: a cycle of eight interconnected stages: ${BERE_PLF_STAGES.join(
         ", then ",
-      )} — with Continuous School Improvement feeding back into School Vision.`}
+      )}, with Continuous School Improvement feeding back into School Vision.`}
       className={className}
       style={{ fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif" }}
     >
@@ -277,7 +277,7 @@ export function FrameworkCycle({ svgId }: { svgId?: string }) {
         <FrameworkLoopList />
       </div>
       <figcaption className="mt-4 text-center text-xs leading-relaxed text-muted-foreground">
-        The Bere Professional Learning Framework — a {FRAMEWORK_DESCRIPTOR.toLowerCase()} of eight
+        The Bere Professional Learning Framework, a {FRAMEWORK_DESCRIPTOR.toLowerCase()} of eight
         interconnected stages, in which Continuous School Improvement feeds back into School Vision.
       </figcaption>
     </figure>
