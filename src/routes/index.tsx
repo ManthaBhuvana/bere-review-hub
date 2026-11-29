@@ -154,7 +154,7 @@ function Home() {
           {/* Founder portrait — toned in the site's Oxford blue and gold, fading into the banner */}
           <figure className="relative mx-auto w-full max-w-85 self-end sm:max-w-100 lg:mr-0 lg:max-w-125">
             <img
-              src="/public/hero-venugopal-bere.webp"
+              src="public\hero-venugopal-bere.webp"
               alt="Portrait of Venugopal Bere, Founder and Editor of The Venugopal Bere Educational Review"
               width={960}
               height={1200}
