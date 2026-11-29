@@ -11,15 +11,15 @@ type ServerEntry = {
 // The Content-Security-Policy starts in Report-Only mode: it blocks nothing and
 // only logs problems in the browser console. After checking the whole site
 // (incl. /admin, a video, a PDF download, the map), set CSP_ENFORCE to true.
-const CSP_ENFORCE = false;
+const CSP_ENFORCE = true;
 
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com data:",
   "img-src 'self' data: blob: https://*.supabase.co https://i.ytimg.com https://www.google-analytics.com https://www.googletagmanager.com",
-  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com",
   "frame-src https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com",
   "media-src 'self' https://*.supabase.co",
   "object-src 'none'",
