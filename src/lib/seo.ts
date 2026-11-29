@@ -25,6 +25,8 @@ export interface SeoOptions {
   image?: string;
   /** Description of the image for screen readers and social previews. */
   imageAlt?: string;
+  /** Keep this page out of search results (e.g. a thank-you page). */
+  noindex?: boolean;
 }
 
 /**
@@ -41,6 +43,7 @@ export function seo({
   type = "website",
   image = OG_IMAGE,
   imageAlt = OG_IMAGE_ALT,
+  noindex = false,
 }: SeoOptions): { meta: MetaTag[]; links: { rel: string; href: string }[] } {
   const url = absoluteUrl(path);
   const socialTitle = ogTitle ?? title;
@@ -63,6 +66,7 @@ export function seo({
     { name: "twitter:description", content: description },
     { name: "twitter:image", content: image },
     { name: "twitter:image:alt", content: imageAlt },
+    ...(noindex ? [{ name: "robots", content: "noindex, follow" }] : []),
   ];
 
   return { meta, links: [{ rel: "canonical", href: url }] };

@@ -21,6 +21,7 @@ import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SpeakingRouteImport } from './routes/speaking'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ThankYouRouteImport } from './routes/thank-you'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as ArticlesIndexRouteImport } from './routes/articles.index'
 import { Route as ArticlesSlugRouteImport } from './routes/articles.$slug'
@@ -87,6 +88,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ThankYouRoute = ThankYouRouteImport.update({
+  id: '/thank-you',
+  path: '/thank-you',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/admin/',
   path: '/admin/',
@@ -127,6 +133,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/speaking': typeof SpeakingRoute
   '/terms': typeof TermsRoute
+  '/thank-you': typeof ThankYouRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/frameworks/professional-learning-framework': typeof FrameworksProfessionalLearningFrameworkRoute
   '/admin/': typeof AdminIndexRoute
@@ -146,6 +153,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/speaking': typeof SpeakingRoute
   '/terms': typeof TermsRoute
+  '/thank-you': typeof ThankYouRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/frameworks/professional-learning-framework': typeof FrameworksProfessionalLearningFrameworkRoute
   '/admin': typeof AdminIndexRoute
@@ -166,6 +174,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/speaking': typeof SpeakingRoute
   '/terms': typeof TermsRoute
+  '/thank-you': typeof ThankYouRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/frameworks_/professional-learning-framework': typeof FrameworksProfessionalLearningFrameworkRoute
   '/admin/': typeof AdminIndexRoute
@@ -187,6 +196,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/speaking'
     | '/terms'
+    | '/thank-you'
     | '/articles/$slug'
     | '/frameworks/professional-learning-framework'
     | '/admin/'
@@ -206,6 +216,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/speaking'
     | '/terms'
+    | '/thank-you'
     | '/articles/$slug'
     | '/frameworks/professional-learning-framework'
     | '/admin'
@@ -225,6 +236,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/speaking'
     | '/terms'
+    | '/thank-you'
     | '/articles/$slug'
     | '/frameworks_/professional-learning-framework'
     | '/admin/'
@@ -245,6 +257,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SpeakingRoute: typeof SpeakingRoute
   TermsRoute: typeof TermsRoute
+  ThankYouRoute: typeof ThankYouRoute
   ArticlesSlugRoute: typeof ArticlesSlugRoute
   FrameworksProfessionalLearningFrameworkRoute: typeof FrameworksProfessionalLearningFrameworkRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -338,6 +351,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/thank-you': {
+      id: '/thank-you'
+      path: '/thank-you'
+      fullPath: '/thank-you'
+      preLoaderRoute: typeof ThankYouRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/': {
       id: '/admin/'
       path: '/admin'
@@ -389,6 +409,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SpeakingRoute: SpeakingRoute,
   TermsRoute: TermsRoute,
+  ThankYouRoute: ThankYouRoute,
   ArticlesSlugRoute: ArticlesSlugRoute,
   FrameworksProfessionalLearningFrameworkRoute:
     FrameworksProfessionalLearningFrameworkRoute,

@@ -234,6 +234,19 @@ export function SiteFooter() {
       >
         Terms of Use
       </Link>
+
+      <span
+        aria-hidden="true"
+        className="h-3 w-px bg-border"
+      />
+
+      <button
+        type="button"
+        onClick={() => window.dispatchEvent(new Event("open-cookie-settings"))}
+        className="transition-colors duration-200 hover:text-primary"
+      >
+        Cookie settings
+      </button>
     </nav>
 
     {/* Subtle Divider */}

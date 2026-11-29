@@ -17,6 +17,7 @@ import { SiteNav } from "../components/site/SiteNav";
 import { SiteFooter } from "../components/site/SiteFooter";
 import { Chatbot } from "../components/site/Chatbot";
 import { BackToTop } from "../components/site/BackToTop";
+import { CookieBanner } from "../components/site/CookieBanner";
 import {
   OG_IMAGE,
   OG_IMAGE_ALT,
@@ -183,6 +184,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:image:width", content: OG_IMAGE_WIDTH },
       { property: "og:image:height", content: OG_IMAGE_HEIGHT },
       { property: "og:image:alt", content: OG_IMAGE_ALT },
+      { name: "theme-color", content: "#0b1a3a" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: DEFAULT_TITLE },
       { name: "twitter:description", content: SITE_DESCRIPTION },
@@ -190,7 +192,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
+      { rel: "icon", href: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { rel: "icon", href: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+      { rel: "manifest", href: "/site.webmanifest" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "" },
       {
@@ -211,6 +217,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: `
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
+          var c = null; try { c = localStorage.getItem('cookie-consent'); } catch (e) {}
+          gtag('consent', 'default', {
+            analytics_storage: c === 'granted' ? 'granted' : 'denied',
+            ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+          });
           gtag('js', new Date());
           var u = new URL(location.href); u.searchParams.delete('preview');
           gtag('config', 'G-L0296QWPTF', { page_location: u.toString() });
@@ -251,6 +262,7 @@ function RootComponent() {
         <SiteFooter />
         <Chatbot />
         <BackToTop />
+        <CookieBanner />
       </div>
     </QueryClientProvider>
   );

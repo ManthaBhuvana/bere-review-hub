@@ -80,40 +80,40 @@ function Home() {
       {/* Hero */}
       <section className="on-ink relative overflow-hidden border-b border-border/50 bg-ink">
 
-        <div className="container-editorial relative grid gap-10 pt-16 md:pt-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end lg:gap-6">
+        <div className="container-editorial relative grid gap-10 pt-8 sm:pt-16 md:pt-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end lg:gap-6">
           <div className="pb-4 text-center lg:self-center lg:pb-24 lg:text-left">
-          <div className="mx-auto mb-7 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.25em] text-primary">
+          <div className="mx-auto mb-5 inline-flex sm:mb-7 items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.25em] text-primary">
             Volume 1, Issue 1 · Inaugural Issue
           </div>
 
-          <h1 className="mx-auto max-w-4xl font-serif text-5xl leading-[1.05] text-foreground sm:text-6xl md:text-7xl lg:mx-0 lg:text-6xl xl:text-7xl">
+          <h1 className="mx-auto max-w-4xl font-serif text-4xl leading-[1.05] text-foreground sm:text-6xl md:text-7xl lg:mx-0 lg:text-6xl xl:text-7xl">
             The Venugopal Bere{" "}
             <span className="italic text-primary">Educational Review</span>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-xl font-serif text-xl italic lg:mx-0 text-muted-foreground md:text-2xl">
+          <p className="mx-auto mt-4 max-w-xl font-serif text-lg italic sm:mt-6 sm:text-xl lg:mx-0 text-muted-foreground md:text-2xl">
             Research. Policy. Leadership. Practice.
           </p>
 
           {/* Ornamental divider */}
-          <div className="mx-auto mt-6 flex max-w-45 items-center gap-3 lg:mx-0" aria-hidden="true">
+          <div className="mx-auto mt-6 hidden max-w-45 items-center gap-3 sm:flex lg:mx-0" aria-hidden="true">
             <span className="h-px flex-1 bg-primary/40" />
             <span className="h-1.5 w-1.5 rotate-45 bg-primary" />
             <span className="h-px flex-1 bg-primary/40" />
           </div>
 
-          <p className="mx-auto mt-6 max-w-2xl text-base font-medium lg:mx-0 leading-relaxed text-foreground/90 md:text-lg">
+          <p className="mx-auto mt-4 max-w-2xl text-base font-medium sm:mt-6 lg:mx-0 leading-relaxed text-foreground/90 md:text-lg">
             {SITE_DESCRIPTION}
           </p>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed lg:mx-0 text-muted-foreground md:text-base">
+          <p className="mx-auto mt-3 hidden max-w-2xl text-sm leading-relaxed sm:block lg:mx-0 text-muted-foreground md:text-base">
             For principals, teachers, teacher educators, and policy leaders who take student
             learning seriously.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-9 lg:justify-start">
             <Link
               to="/current-issue"
-              className="group inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-all hover:bg-crimson-glow hover:shadow-[0_10px_40px_-10px_var(--crimson)]"
+              className="group inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-all hover:bg-crimson-glow"
             >
               Read Online
               <ArrowRight className="h-4 w-4" />

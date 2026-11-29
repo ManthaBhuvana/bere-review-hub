@@ -61,6 +61,17 @@ function PrivacyPolicy() {
         </div>
 
         <div>
+          <h2 className="font-serif text-xl text-foreground">Cookies</h2>
+          <p className="mt-3">
+            Google Analytics uses cookies to count visits. These cookies are only set if you choose
+            "Accept" in the cookie notice. If you choose "Decline", no analytics cookies are stored.
+            You can change your choice at any time with the "Cookie settings" link at the bottom of
+            every page. Your choice itself is remembered in your browser so the notice does not
+            appear on every visit.
+          </p>
+        </div>
+
+        <div>
           <h2 className="font-serif text-xl text-foreground">Your choices</h2>
           <p className="mt-3">
             You may ask us to access, correct or delete your information, or to unsubscribe, at any

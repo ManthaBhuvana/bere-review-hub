@@ -1,0 +1,83 @@
+import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
+
+const KEY = "cookie-consent";
+type Choice = "granted" | "denied";
+
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
+function readChoice(): Choice | null {
+  try {
+    const v = localStorage.getItem(KEY);
+    return v === "granted" || v === "denied" ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Cookie notice. Google Analytics starts with analytics cookies switched off
+ * (Consent Mode, set in __root.tsx) and only stores them after "Accept".
+ * The footer's "Cookie settings" link reopens this notice.
+ */
+export function CookieBanner() {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (readChoice() === null) setOpen(true);
+    const reopen = () => setOpen(true);
+    window.addEventListener("open-cookie-settings", reopen);
+    return () => window.removeEventListener("open-cookie-settings", reopen);
+  }, []);
+
+  function choose(choice: Choice) {
+    try {
+      localStorage.setItem(KEY, choice);
+    } catch {
+      /* private browsing: the choice applies to this visit only */
+    }
+    window.gtag?.("consent", "update", { analytics_storage: choice });
+    setOpen(false);
+  }
+
+  if (!open) return null;
+
+  return (
+    <div
+      role="dialog"
+      aria-live="polite"
+      aria-label="Cookie notice"
+      className="fixed inset-x-0 bottom-0 z-[60] border-t border-border bg-background px-4 py-4 sm:px-6"
+    >
+      <div className="container-editorial flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm leading-relaxed text-foreground/80">
+          We use Google Analytics cookies to understand how the site is read. No advertising
+          cookies.{" "}
+          <Link to="/privacy-policy" className="underline underline-offset-2 hover:text-primary">
+            Privacy Policy
+          </Link>
+        </p>
+        <div className="flex shrink-0 gap-2">
+          <button
+            type="button"
+            onClick={() => choose("denied")}
+            className="rounded-md border border-border px-4 py-2 text-sm font-semibold text-foreground hover:border-primary"
+          >
+            Decline
+          </button>
+          <button
+            type="button"
+            onClick={() => choose("granted")}
+            className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
+          >
+            Accept
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
