@@ -177,6 +177,13 @@ const VISUAL_TOOLS = [
 // Hand-picked videos from the channel.
 // Add/remove video IDs as needed.
 const FEATURED_VIDEOS = [
+  // Added 29 Nov 2026
+  "AqN9WXlvO8U",
+  "uIGAoEXMdtA",
+  "N84Q1UEExEQ",
+  "dca02uovPZI",
+  "b75XekCXYZ0",
+  // Existing
   "6wptpTtGENA",
   "nSaGKpQcAr4",
   "ydjjqApXAqo",
@@ -199,7 +206,6 @@ const FEATURED_VIDEOS = [
   "HBvCZTJrl5c",
   "7yI43LhXEA4",
 ];
-
 /* -------------------------------------------------------------------------- */
 /* YouTube Facade                                                             */
 /* -------------------------------------------------------------------------- */
