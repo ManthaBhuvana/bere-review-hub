@@ -79,46 +79,47 @@ function Home() {
 
       {/* Hero */}
       <section className="on-ink relative overflow-hidden border-b border-border/50 bg-ink">
-        {/* Decorative background: soft gold glow */}
+        {/* Decorative background: gold glow behind the title and the portrait */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             backgroundImage:
-              "radial-gradient(ellipse 60% 55% at 50% 0%, oklch(0.78 0.14 85 / 0.18), transparent 70%)",
+              "radial-gradient(ellipse 55% 50% at 20% 0%, oklch(0.78 0.14 85 / 0.14), transparent 70%), radial-gradient(circle at 78% 45%, oklch(0.78 0.14 85 / 0.12), transparent 40%)",
           }}
         />
 
-        <div className="container-editorial relative py-20 text-center md:py-28">
+        <div className="container-editorial relative grid gap-10 pt-16 md:pt-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end lg:gap-6">
+          <div className="pb-4 text-center lg:self-center lg:pb-24 lg:text-left">
           <div className="mx-auto mb-7 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.25em] text-primary">
             Volume 1, Issue 1 · Inaugural Issue
           </div>
 
-          <h1 className="mx-auto max-w-4xl font-serif text-5xl leading-[1.05] text-foreground sm:text-6xl md:text-7xl">
+          <h1 className="mx-auto max-w-4xl font-serif text-5xl leading-[1.05] text-foreground sm:text-6xl md:text-7xl lg:mx-0 lg:text-6xl xl:text-7xl">
             The Venugopal Bere{" "}
             <span className="italic text-primary">Educational Review</span>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-xl font-serif text-xl italic text-muted-foreground md:text-2xl">
+          <p className="mx-auto mt-6 max-w-xl font-serif text-xl italic lg:mx-0 text-muted-foreground md:text-2xl">
             Research. Policy. Leadership. Practice.
           </p>
 
           {/* Ornamental divider */}
-          <div className="mx-auto mt-6 flex max-w-[180px] items-center gap-3" aria-hidden="true">
+          <div className="mx-auto mt-6 flex max-w-[180px] items-center gap-3 lg:mx-0" aria-hidden="true">
             <span className="h-px flex-1 bg-primary/40" />
             <span className="h-1.5 w-1.5 rotate-45 bg-primary" />
             <span className="h-px flex-1 bg-primary/40" />
           </div>
 
-          <p className="mx-auto mt-6 max-w-2xl text-base font-medium leading-relaxed text-foreground/90 md:text-lg">
+          <p className="mx-auto mt-6 max-w-2xl text-base font-medium lg:mx-0 leading-relaxed text-foreground/90 md:text-lg">
             {SITE_DESCRIPTION}
           </p>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed lg:mx-0 text-muted-foreground md:text-base">
             For principals, teachers, teacher educators, and policy leaders who take student
             learning seriously.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
             <Link
               to="/current-issue"
               className="group inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-all hover:bg-crimson-glow hover:shadow-[0_10px_40px_-10px_var(--crimson)]"
@@ -141,13 +142,37 @@ function Home() {
           </div>
 
           {/* Credibility strip */}
-          <div className="mx-auto mt-14 flex max-w-3xl flex-wrap items-center justify-center gap-x-10 gap-y-4 border-t border-border/60 pt-8 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+          <div className="mx-auto mt-14 flex max-w-3xl flex-wrap items-center justify-center gap-x-10 gap-y-4 lg:mx-0 lg:justify-start lg:gap-x-4 lg:text-[11px] lg:tracking-wider xl:gap-x-6 border-t border-border/60 pt-8 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
             <span>30+ Years in Education</span>
             <span className="hidden text-primary/50 sm:inline">•</span>
             <span>CBSE Resource Person</span>
             <span className="hidden text-primary/50 sm:inline">•</span>
             <span>NEP 2020 &amp; NCF-SE 2023 Aligned</span>
           </div>
+          </div>
+
+          {/* Founder portrait — toned in the site's Oxford blue and gold, fading into the banner */}
+          <figure className="relative mx-auto w-full max-w-[340px] self-end sm:max-w-[400px] lg:mr-0 lg:max-w-[500px]">
+            <img
+              src="/images/hero-venugopal-bere.webp"
+              alt="Portrait of Venugopal Bere, Founder and Editor of The Venugopal Bere Educational Review"
+              width={960}
+              height={1200}
+              fetchPriority="high"
+              className="block aspect-[4/5] h-auto w-full object-cover object-top"
+              style={{
+                WebkitMaskImage: "linear-gradient(to bottom, #000 72%, transparent 100%)",
+                maskImage: "linear-gradient(to bottom, #000 72%, transparent 100%)",
+              }}
+            />
+            <figcaption className="absolute bottom-8 right-2 text-right sm:right-6 lg:bottom-12 lg:right-4">
+              <span className="ml-auto mb-3 block h-px w-12 bg-primary" aria-hidden="true" />
+              <span className="block font-serif text-xl text-foreground">Venugopal Bere</span>
+              <span className="mt-1 block text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
+                Founder &amp; Editor
+              </span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -356,8 +381,8 @@ function Home() {
       {/* About teaser */}
       <section className="container-editorial mt-16">
         <div className="on-ink grid gap-8 rounded-2xl border border-border bg-ink p-8 md:grid-cols-[220px_1fr] md:items-center md:p-12">
-          <div className="mx-auto aspect-3/4 w-40 overflow-hidden rounded-xl border border-border md:w-full">
-            <img src="/author.jpg" alt="Venugopal Bere" className="h-full w-full object-cover" />
+          <div className="mx-auto aspect-3/4 w-48 overflow-hidden rounded-xl bg-ink ring-1 ring-primary/30 md:w-full">
+            <img src="/images/about-venugopal-bere.webp" alt="Venugopal Bere" width={900} height={1200} loading="lazy" className="h-full w-full object-cover object-top" />
           </div>
 
           <div>

@@ -117,14 +117,16 @@ function About() {
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
           {/* Author Image */}
           <div className="overflow-hidden rounded-2xl border border-border bg-card">
-            <div className="relative aspect-3/4 w-full overflow-hidden bg-linear-to-br from-primary/40 via-primary/20 to-background">
+            <div className="relative aspect-3/4 w-full overflow-hidden bg-ink">
               <img
-                src="/author.jpg"
+                src="/images/about-venugopal-bere.webp"
                 alt="Venugopal Bere"
-                className="absolute inset-0 h-full w-full object-cover"
+                width={900}
+                height={1200}
+                className="absolute inset-0 h-full w-full object-cover object-top"
               />
 
-              <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/90 via-black/50 to-transparent p-5 pt-10">
+              <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink via-ink/70 to-transparent p-5 pt-10">
                 <div className="font-serif text-lg font-semibold text-white">
                   {FOUNDER_NAME}
                 </div>
