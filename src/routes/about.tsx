@@ -16,7 +16,7 @@ export const Route = createFileRoute("/about")({
   component: About,
   head: () =>
     seo({
-      title: `About Venugopal Bere`,
+      title: `About Venugopal Bere | ${SITE_SHORT_NAME}`,
       ogTitle: "About Venugopal Bere — Founder & Editor",
       description:
         "Venugopal Bere, Founder & Editor: Academic Director, Teacher Educator, and CBSE Resource Person with 30+ years bridging educational research, leadership, and classroom practice.",
@@ -29,19 +29,19 @@ export const Route = createFileRoute("/about")({
 
 const TRAINING_PHOTOS = [
   {
-    src: "/images/training/photo-1.jpeg",
+    src: "/images/training/photo-1.webp",
     alt: "National Curriculum Framework for School Education 2023",
   },
   {
-    src: "/images/training/photo-2.jpeg",
+    src: "/images/training/photo-2.webp",
     alt: "In-service Teacher Trainings",
   },
   {
-    src: "/images/training/photo-3.jpeg",
+    src: "/images/training/photo-3.webp",
     alt: "Workshop on NEP 2020",
   },
   {
-    src: "/images/training/photo-4.jpeg",
+    src: "/images/training/photo-4.webp",
     alt: "In-service Teacher Trainings",
   },
 ];

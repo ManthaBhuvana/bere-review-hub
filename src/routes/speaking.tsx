@@ -16,7 +16,7 @@ export const Route = createFileRoute("/speaking")({
   component: Speaking,
   head: () =>
     seo({
-      title: ` Teacher Training & CBSE Workshops in Hyderabad | Venugopal Bere`,
+      title: `Teacher Training & CBSE Workshops in Hyderabad | Venugopal Bere`,
       ogTitle: "Speaking & Training — Venugopal Bere",
       description:
         "Keynote speaking, CBSE Capacity Building Programmes, teacher training, school leadership workshops, and parent education sessions with Venugopal Bere.",
@@ -27,12 +27,12 @@ export const Route = createFileRoute("/speaking")({
 });
 
 const GALLERY_PHOTOS = [
-  { src: "/images/training/photo-1.jpeg", alt: "Group discussion at a training session" },
-  { src: "/images/training/photo-2.jpeg", alt: "Keynote address at an educators' conference" },
-  { src: "/images/training/photo-3.jpeg", alt: "Presenting NEP 2020 aims during a workshop" },
-  { src: "/images/training/photo-4.jpeg", alt: "Facilitating a school leadership workshop" },
-  { src: "/images/training/photo-5.jpeg", alt: "Workshop on Bloom's Taxonomy" },
-  { src: "/images/training/photo-6.jpeg", alt: "Workshop on pedagogical shifts" },
+  { src: "/images/training/photo-1.webp", alt: "Group discussion at a training session" },
+  { src: "/images/training/photo-2.webp", alt: "Keynote address at an educators' conference" },
+  { src: "/images/training/photo-3.webp", alt: "Presenting NEP 2020 aims during a workshop" },
+  { src: "/images/training/photo-4.webp", alt: "Facilitating a school leadership workshop" },
+  { src: "/images/training/photo-5.webp", alt: "Workshop on Bloom's Taxonomy" },
+  { src: "/images/training/photo-6.webp", alt: "Workshop on pedagogical shifts" },
 ];
 
 const ENGAGEMENTS = [

@@ -19,7 +19,7 @@ export const Route = createFileRoute("/frameworks_/professional-learning-framewo
   component: ProfessionalLearningFramework,
   head: () =>
     seo({
-      title: `The Bere Professional Learning Framework`,
+      title: `The Bere Professional Learning Framework | ${SITE_SHORT_NAME}`,
       ogTitle: "The Bere Professional Learning Framework",
       description:
         "A Practice-Informed Conceptual Framework of eight interconnected stages connecting teacher professional learning with continuous school improvement — Overview, Diagram, Purpose, Application, Research Foundations, and How to Cite.",

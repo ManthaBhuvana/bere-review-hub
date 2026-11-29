@@ -75,7 +75,7 @@ export const Route = createFileRoute("/contact")({
 
   head: () =>
     seo({
-      title: `Contact`,
+      title: `Contact Venugopal Bere | ${SITE_SHORT_NAME}`,
       ogTitle: "Contact the Review",
       description:
         "Contact The Venugopal Bere Educational Review for editorial enquiries, article submissions, speaking and training, and research or academic collaboration.",

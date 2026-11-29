@@ -35,7 +35,7 @@ export const Route = createFileRoute("/resources")({
 
   head: () =>
     seo({
-      title: `School Leadership Resource Centre`,
+      title: `School Leadership Resource Centre | ${SITE_SHORT_NAME}`,
       ogTitle: "School Leadership Resource Centre",
       description:
         "A growing professional resource library for school leaders, teachers, teacher educators, and policy leaders — guides, toolkits, dashboards, and workshop videos.",

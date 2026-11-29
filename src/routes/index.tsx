@@ -46,7 +46,7 @@ function Home() {
         <div className="flex items-center gap-3">
           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-white p-0.5 ring-1 ring-primary/30">
             <img
-  src="/mnr.jpeg"
+  src="/mnr.webp"
   alt="MNR Scottsdale Group of Institutions"
   className="h-full w-full object-contain"
 />
@@ -382,7 +382,7 @@ function Home() {
       <section className="container-editorial mt-16">
         <div className="on-ink grid gap-8 rounded-2xl border border-border bg-ink p-8 md:grid-cols-[220px_1fr] md:items-center md:p-12">
           <div className="mx-auto aspect-3/4 w-48 overflow-hidden rounded-xl bg-ink ring-1 ring-primary/30 md:w-full">
-            <img src="/images/about-venugopal-bere.webp" alt="Venugopal Bere" width={900} height={1200} loading="lazy" className="h-full w-full object-cover object-top" />
+            <img src="/about-venugopal-bere.webp" alt="Venugopal Bere" width={900} height={1200} loading="lazy" className="h-full w-full object-cover object-top" />
           </div>
 
           <div>

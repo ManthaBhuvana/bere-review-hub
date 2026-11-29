@@ -10,7 +10,7 @@ export const Route = createFileRoute("/publications")({
 
   head: () =>
     seo({
-      title: `Publications Archive & Citations`,
+      title: `Publications Archive & Citations | ${SITE_SHORT_NAME}`,
       ogTitle: "Publications Archive — The Venugopal Bere Educational Review",
       description:
         "Archive of issues and publications on educational leadership, teacher development, and classroom practice, with full citation details and downloadable PDFs.",

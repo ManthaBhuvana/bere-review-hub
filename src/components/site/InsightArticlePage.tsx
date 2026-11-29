@@ -152,7 +152,7 @@ export function InsightArticlePage({
 
           <div className="mt-8 flex items-center gap-4">
             <img
-              src="/author.jpg"
+              src="/author.webp"
               alt=""
               className="h-12 w-12 rounded-full border-2 border-primary object-cover"
             />

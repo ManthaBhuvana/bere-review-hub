@@ -12,7 +12,7 @@ export const Route = createFileRoute("/current-issue")({
 
   head: () =>
     seo({
-      title: `Current Issue: Teacher Professional Development`,
+      title: `Current Issue: Teacher Professional Development | ${SITE_SHORT_NAME}`,
       ogTitle: "Current Issue — Volume 1, Issue 1",
       description:
         "Read the inaugural issue, Volume 1, Issue 1, in full: the Editorial, the Foreword, and the Leader's Toolkit — on teacher professional development, instructional leadership, and NEP 2020 in practice.",
@@ -50,7 +50,7 @@ function CurrentIssue() {
       {/* Table of Contents */}
       <section className="container-editorial mt-8 grid gap-6 rounded-2xl border border-border bg-card p-6 md:grid-cols-[200px_1fr] md:p-8">
         <img
-          src="/images/pdfs/volume-1-cover.jpg"
+          src="/images/pdfs/volume-1-cover.webp"
           alt="Volume 1, Issue 1 of The Venugopal Bere Educational Review"
           className="w-full rounded-lg border border-border object-cover"
         />

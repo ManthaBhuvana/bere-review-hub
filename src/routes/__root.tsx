@@ -78,7 +78,7 @@ const SITE_JSON_LD = {
       description:
         "Founder & Editor of The Venugopal Bere Educational Review; educational consultant and teacher trainer in Hyderabad.",
       url: `${SITE_URL}/about`,
-      image: `${SITE_URL}/author.jpg`,
+      image: `${SITE_URL}/author.webp`,
       homeLocation: {
         "@type": "Place",
         address: {
