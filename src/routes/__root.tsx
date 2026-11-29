@@ -221,13 +221,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           window.loadAnalytics = function () {
             if (window.__gaLoaded) return; window.__gaLoaded = true;
             var s = document.createElement('script'); s.async = true;
-            s.src = 'https://www.googletagmanager.com/gtag/js?id=G-L0296QWPTF';
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=G-J9MV5RHR67';
             document.head.appendChild(s);
           };
           if (c === 'granted') window.loadAnalytics();
           gtag('js', new Date());
           var u = new URL(location.href); u.searchParams.delete('preview');
-          gtag('config', 'G-L0296QWPTF', { page_location: u.toString() });
+          gtag('config', 'G-J9MV5RHR67', { page_location: u.toString() });
         `,
       },
     ],
