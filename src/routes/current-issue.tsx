@@ -1,3 +1,4 @@
+import { FrameLoader } from "@/components/site/Loaders";
 import { blurStyle } from "@/lib/blur-placeholders";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
@@ -23,19 +24,12 @@ export const Route = createFileRoute("/current-issue")({
     }),
 });
 
-const TAGS = [
-  "All",
-  "Review Issue",
-  "Editorial",
-  "Foreword",
-  "Leader's Toolkit",
-] as const;
+const TAGS = ["All", "Review Issue", "Editorial", "Foreword", "Leader's Toolkit"] as const;
 
 function CurrentIssue() {
   const [tag, setTag] = useState<(typeof TAGS)[number]>("All");
 
-  const shown =
-    tag === "All" ? ARTICLES : ARTICLES.filter((article) => article.tag === tag);
+  const shown = tag === "All" ? ARTICLES : ARTICLES.filter((article) => article.tag === tag);
 
   const featured = getFeaturedArticle();
 
@@ -58,23 +52,21 @@ function CurrentIssue() {
         />
 
         <div>
-          <h2 className="font-serif text-xl text-foreground">
-            Table of Contents
-          </h2>
+          <h2 className="font-serif text-xl text-foreground">Table of Contents</h2>
 
           <ol className="mt-3 space-y-2 list-decimal list-inside font-serif text-lg leading-relaxed text-foreground">
-  {ARTICLES.map((article) => (
-    <li key={article.slug}>
-      <Link
-        to="/articles/$slug"
-        params={{ slug: article.slug }}
-        className="hover:text-primary"
-      >
-        {article.shortTitle ?? article.title}
-      </Link>
-    </li>
-  ))}
-</ol>
+            {ARTICLES.map((article) => (
+              <li key={article.slug}>
+                <Link
+                  to="/articles/$slug"
+                  params={{ slug: article.slug }}
+                  className="hover:text-primary"
+                >
+                  {article.shortTitle ?? article.title}
+                </Link>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -112,15 +104,11 @@ function CurrentIssue() {
                 {featured.shortTitle ?? featured.title}
               </h2>
 
-              <p className="mt-4 text-sm text-muted-foreground">
-                By {featured.author}
-              </p>
+              <p className="mt-4 text-sm text-muted-foreground">By {featured.author}</p>
             </div>
 
             <div className="p-8 md:p-12">
-              <p className="text-base leading-relaxed text-foreground/90">
-                {featured.excerpt}
-              </p>
+              <p className="text-base leading-relaxed text-foreground/90">{featured.excerpt}</p>
 
               <Link
                 to="/articles/$slug"
@@ -137,11 +125,7 @@ function CurrentIssue() {
 
       {/* Filters and Articles */}
       <section className="container-editorial mt-16">
-        <div
-          className="flex flex-wrap gap-2"
-          role="group"
-          aria-label="Filter articles by category"
-        >
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter articles by category">
           {TAGS.map((currentTag) => (
             <button
               key={currentTag}
@@ -219,8 +203,7 @@ function CurrentIssue() {
           </h3>
 
           <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-            We welcome essays from practitioners and researchers. Please read
-            the{" "}
+            We welcome essays from practitioners and researchers. Please read the{" "}
             <Link to="/for-contributors" className="font-semibold text-primary hover:underline">
               submission guidelines and editorial policy
             </Link>{" "}
@@ -228,13 +211,17 @@ function CurrentIssue() {
           </p>
 
           <div className="mt-6 overflow-hidden rounded-lg border border-border/60 bg-background">
-            <iframe
-              id="jotform-submit-article"
-              title="Submit an Article"
-              src={SUBMISSION_FORM_URL}
-              className="h-[70vh] min-h-125 w-full border-0 md:min-h-175"
-              allow="geolocation; microphone; camera"
-            />
+            <FrameLoader label="Loading the submission form…">
+              {(onLoad) => (
+                <iframe
+                  id="jotform-submit-article"
+                  title="Submit an Article"
+                  src={SUBMISSION_FORM_URL}
+                  onLoad={onLoad}
+                  className="h-[70vh] min-h-125 w-full border-0 md:min-h-175"
+                />
+              )}
+            </FrameLoader>
           </div>
         </div>
       </section>

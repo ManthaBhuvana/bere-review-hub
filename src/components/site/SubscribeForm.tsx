@@ -1,8 +1,15 @@
+import { Spinner } from "@/components/site/Loaders";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { trackNewsletterSignup } from "@/lib/analytics";
 
-export function SubscribeForm({ className = "", location = "page" }: { className?: string; location?: string }) {
+export function SubscribeForm({
+  className = "",
+  location = "page",
+}: {
+  className?: string;
+  location?: string;
+}) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
@@ -45,7 +52,13 @@ export function SubscribeForm({ className = "", location = "page" }: { className
           disabled={status === "loading"}
           className="shrink-0 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-crimson-glow disabled:opacity-60"
         >
-          {status === "loading" ? "Subscribing…" : "Subscribe"}
+          {status === "loading" ? (
+            <span className="inline-flex items-center gap-2">
+              <Spinner /> Subscribing
+            </span>
+          ) : (
+            "Subscribe"
+          )}
         </button>
       </form>
       <p className="mt-2 text-xs text-muted-foreground">

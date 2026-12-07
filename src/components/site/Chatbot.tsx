@@ -1,3 +1,4 @@
+import { TypingDots } from "@/components/site/Loaders";
 import { useRef, useState } from "react";
 import { useCloseOnBack } from "@/hooks/use-close-on-back";
 import { MessageCircle, X, Send } from "lucide-react";
@@ -129,8 +130,8 @@ export function Chatbot() {
               </div>
             ))}
             {loading && (
-              <div className="card-ash mr-auto max-w-[85%] rounded-2xl rounded-bl-sm px-3 py-2 text-sm leading-relaxed text-muted-foreground">
-                Thinking…
+              <div className="card-ash mr-auto w-fit rounded-2xl rounded-bl-sm px-4 py-3 text-muted-foreground">
+                <TypingDots />
               </div>
             )}
           </div>

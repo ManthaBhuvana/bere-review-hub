@@ -1,3 +1,4 @@
+import { FrameLoader } from "@/components/site/Loaders";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHeader } from "../components/site/PageHeader";
@@ -148,12 +149,17 @@ function Contact() {
           </p>
 
           <div className="mt-6 overflow-hidden rounded-lg border border-border/60 bg-background">
-            <iframe
-              id="jotform-contact"
-              title="Contact the Review"
-              src={CONTACT_FORM_URL}
-              className="h-[70vh] min-h-100 w-full border-0 md:min-h-130"
-            />
+            <FrameLoader label="Loading the form…">
+              {(onLoad) => (
+                <iframe
+                  id="jotform-contact"
+                  title="Contact the Review"
+                  src={CONTACT_FORM_URL}
+                  onLoad={onLoad}
+                  className="h-[70vh] min-h-100 w-full border-0 md:min-h-130"
+                />
+              )}
+            </FrameLoader>
           </div>
         </div>
 
@@ -258,19 +264,26 @@ function MapEmbed() {
   const [show, setShow] = useState(false);
   if (show) {
     return (
-      <iframe
-        title="Map showing The Venugopal Bere Educational Review"
-        src={MAP_EMBED_URL}
-        className="h-64 w-full border-0"
-        allowFullScreen
-        loading="lazy"
-        referrerPolicy="strict-origin-when-cross-origin"
-      />
+      <FrameLoader label="Loading the map…">
+        {(onLoad) => (
+          <iframe
+            title="Map showing The Venugopal Bere Educational Review"
+            onLoad={onLoad}
+            src={MAP_EMBED_URL}
+            className="h-64 w-full border-0"
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        )}
+      </FrameLoader>
     );
   }
   return (
     <div className="flex h-64 w-full flex-col items-center justify-center gap-3 bg-accent/40 p-6 text-center">
-      <p className="text-sm text-foreground">The map is provided by Google, which may set cookies.</p>
+      <p className="text-sm text-foreground">
+        The map is provided by Google, which may set cookies.
+      </p>
       <button
         type="button"
         onClick={() => setShow(true)}

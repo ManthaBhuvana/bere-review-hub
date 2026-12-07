@@ -1,3 +1,4 @@
+import { Countdown, ProgressSteps, Spinner, StripedBar } from "@/components/site/Loaders";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowLeft, ExternalLink, Save } from "lucide-react";
@@ -150,6 +151,9 @@ function Editor({ role }: { role: Role }) {
 
   const previewUrl = absoluteUrl(`/articles/${a.slug}?preview=${a.preview_token}`);
   const st = statusOf(a);
+  const live = a.status === "approved" && new Date(a.publish_at) <= new Date();
+  const step = live ? 3 : a.status === "approved" ? 2 : a.status === "in_review" ? 1 : 0;
+  const busy = msg === "Saving…" || msg === "Uploading image…";
   const seoTitleLen = (a.seo_title ?? "").length;
   const seoDescLen = (a.seo_description ?? "").length;
 
@@ -169,13 +173,19 @@ function Editor({ role }: { role: Role }) {
         </span>
       </div>
 
+      <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
+        <ProgressSteps steps={["Draft", "Awaiting approval", "Approved", "Live"]} current={step} />
+        {a.status === "approved" && !live && <Countdown to={a.publish_at} />}
+      </div>
+
       {/* Action bar */}
       <div className="sticky top-16 z-20 mt-4 flex flex-wrap items-center gap-2 rounded-xl border border-border bg-background/95 p-3 backdrop-blur lg:top-20">
         <button
           onClick={() => save()}
-          className="inline-flex items-center gap-2 rounded-md bg-ink px-4 py-2 text-sm font-semibold text-white"
+          disabled={busy}
+          className="inline-flex items-center gap-2 rounded-md bg-ink px-4 py-2 text-sm font-semibold text-white disabled:opacity-70"
         >
-          <Save className="h-4 w-4" /> Save
+          {msg === "Saving…" ? <Spinner /> : <Save className="h-4 w-4" />} Save
         </button>
         {a.status === "draft" && (
           <button
@@ -221,7 +231,12 @@ function Editor({ role }: { role: Role }) {
         >
           <ExternalLink className="h-4 w-4" /> Open preview
         </a>
-        {msg && <span className="w-full text-xs text-muted-foreground">{msg}</span>}
+        {msg === "Uploading image…" ? (
+          <StripedBar label="Uploading image…" />
+        ) : (
+          msg &&
+          msg !== "Saving…" && <span className="w-full text-xs text-muted-foreground">{msg}</span>
+        )}
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">

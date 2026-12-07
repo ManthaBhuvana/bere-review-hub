@@ -1,3 +1,4 @@
+import { StripedBar } from "@/components/site/Loaders";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Copy, ExternalLink, Plus, Upload } from "lucide-react";
@@ -434,6 +435,7 @@ function ResourcesPanel({
           >
             <Upload className="h-4 w-4" /> {busy ? "Uploading…" : "Upload resource"}
           </button>
+          {busy && <StripedBar label="Uploading the PDF… keep this tab open." />}
         </div>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import { Spinner } from "@/components/site/Loaders";
 // Shared pieces for the /admin editorial area (client-only).
 import { useEffect, useState, type ReactNode } from "react";
 import type { Session } from "@supabase/supabase-js";
@@ -110,6 +111,7 @@ export function AdminGate({ children }: { children: (ctx: { role: Role }) => Rea
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [err, setErr] = useState<string | null>(null);
+  const [signingIn, setSigningIn] = useState(false);
 
   if (loading)
     return (
@@ -130,7 +132,9 @@ export function AdminGate({ children }: { children: (ctx: { role: Role }) => Rea
           onSubmit={async (e) => {
             e.preventDefault();
             setErr(null);
+            setSigningIn(true);
             const { error } = await supabase.auth.signInWithPassword({ email, password });
+            setSigningIn(false);
             if (error) setErr(error.message);
           }}
         >
@@ -155,8 +159,12 @@ export function AdminGate({ children }: { children: (ctx: { role: Role }) => Rea
             />
           </Field>
           {err && <p className="text-sm text-destructive">{err}</p>}
-          <button className="rounded-md bg-ink px-5 py-2.5 text-sm font-semibold text-white">
-            Sign in
+          <button
+            disabled={signingIn}
+            className="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-70"
+          >
+            {signingIn && <Spinner />}
+            {signingIn ? "Signing in" : "Sign in"}
           </button>
         </form>
       </div>

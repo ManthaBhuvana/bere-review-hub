@@ -1,3 +1,4 @@
+import { Spinner } from "@/components/site/Loaders";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Linkedin, Youtube, Mail, MapPin, Phone } from "lucide-react";
@@ -16,9 +17,7 @@ import {
 
 export function SiteFooter() {
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<
-    "idle" | "loading" | "success" | "error"
-  >("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
   const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -27,9 +26,7 @@ export function SiteFooter() {
 
     setStatus("loading");
 
-    const { error } = await supabase
-      .from("subscribers")
-      .insert({ email });
+    const { error } = await supabase.from("subscribers").insert({ email });
 
     if (error && error.code !== "23505") {
       setStatus("error");
@@ -55,20 +52,19 @@ export function SiteFooter() {
                   {FOOTER_TEXT.name}
                 </div>
                 <p className="mt-3 flex items-start gap-2 max-w-xl text-xs leading-relaxed text-foreground/65">
-  <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
-  <span>
-    Venugopal Bere – Educational Consultant &amp; Teacher Trainer,
-    Plot No: 59 &amp; 60, behind South India Shopping Mall,
-    A.S.Raju Nagar, Vivekananda Nagar, Kukatpally,
-    Hyderabad, Telangana 500072
-  </span>
-</p>
-<p className="mt-2 flex items-center gap-2 text-xs text-foreground/65">
-  <Phone className="h-4 w-4 shrink-0" />
-  <a href={BUSINESS_PHONE_LINK} className="hover:text-primary">
-    {BUSINESS_PHONE}
-  </a>
-</p>
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
+                  <span>
+                    Venugopal Bere – Educational Consultant &amp; Teacher Trainer, Plot No: 59 &amp;
+                    60, behind South India Shopping Mall, A.S.Raju Nagar, Vivekananda Nagar,
+                    Kukatpally, Hyderabad, Telangana 500072
+                  </span>
+                </p>
+                <p className="mt-2 flex items-center gap-2 text-xs text-foreground/65">
+                  <Phone className="h-4 w-4 shrink-0" />
+                  <a href={BUSINESS_PHONE_LINK} className="hover:text-primary">
+                    {BUSINESS_PHONE}
+                  </a>
+                </p>
               </div>
             </div>
 
@@ -83,10 +79,7 @@ export function SiteFooter() {
                 Stay informed about new issues, essays, and frameworks.
               </p>
 
-              <form
-                onSubmit={handleSubscribe}
-                className="flex max-w-lg flex-col gap-2 sm:flex-row"
-              >
+              <form onSubmit={handleSubscribe} className="flex max-w-lg flex-col gap-2 sm:flex-row">
                 <input
                   type="email"
                   required
@@ -104,14 +97,18 @@ export function SiteFooter() {
                   disabled={status === "loading"}
                   className="shrink-0 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-crimson-glow disabled:opacity-60"
                 >
-                  {status === "loading" ? "Subscribing…" : "Subscribe"}
+                  {status === "loading" ? (
+                    <span className="inline-flex items-center gap-2">
+                      <Spinner /> Subscribing
+                    </span>
+                  ) : (
+                    "Subscribe"
+                  )}
                 </button>
               </form>
 
               {status === "success" && (
-                <p className="mt-2 text-xs text-primary">
-                  You're subscribed. Thank you!
-                </p>
+                <p className="mt-2 text-xs text-primary">You're subscribed. Thank you!</p>
               )}
 
               {status === "error" && (
@@ -120,14 +117,13 @@ export function SiteFooter() {
                 </p>
               )}
 
-                            <p className="mt-2 text-[11px] leading-relaxed text-foreground/50">
+              <p className="mt-2 text-[11px] leading-relaxed text-foreground/50">
                 By subscribing you agree to our{" "}
                 <Link to="/privacy-policy" className="underline hover:text-primary">
                   Privacy Policy
                 </Link>
                 .
               </p>
-              
             </div>
           </div>
 
@@ -138,7 +134,7 @@ export function SiteFooter() {
             </h4>
 
             <ul className="space-y-2.5 text-sm text-foreground/75">
-                            {[
+              {[
                 ["/about", "About"],
                 ["/current-issue", "Current Issue"],
                 ["/publications", "Publications"],
@@ -149,10 +145,7 @@ export function SiteFooter() {
                 ["/contact", "Contact"],
               ].map(([to, label]) => (
                 <li key={label}>
-                  <Link
-                    to={to}
-                    className="transition-colors hover:text-primary"
-                  >
+                  <Link to={to} className="transition-colors hover:text-primary">
                     {label}
                   </Link>
                 </li>
@@ -203,67 +196,48 @@ export function SiteFooter() {
         </div>
       </div>
 
-      
-{/* ================= COPYRIGHT BAR ================= */}
-<div className="border-t border-border/40">
-  <div className="container-editorial flex flex-col items-center justify-center gap-3 py-6 text-center sm:py-7">
+      {/* ================= COPYRIGHT BAR ================= */}
+      <div className="border-t border-border/40">
+        <div className="container-editorial flex flex-col items-center justify-center gap-3 py-6 text-center sm:py-7">
+          {/* Copyright */}
+          <p className="text-sm leading-relaxed text-muted-foreground">{COPYRIGHT_NOTICE}</p>
 
-    {/* Copyright */}
-    <p className="text-sm leading-relaxed text-muted-foreground">
-      {COPYRIGHT_NOTICE}
-    </p>
+          {/* Legal Links */}
+          <nav
+            aria-label="Legal information"
+            className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-muted-foreground"
+          >
+            <Link
+              to="/privacy-policy"
+              className="transition-colors duration-200 hover:text-primary"
+            >
+              Privacy Policy
+            </Link>
 
-    {/* Legal Links */}
-    <nav
-      aria-label="Legal information"
-      className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-muted-foreground"
-    >
-      <Link
-        to="/privacy-policy"
-        className="transition-colors duration-200 hover:text-primary"
-      >
-        Privacy Policy
-      </Link>
+            <span aria-hidden="true" className="h-3 w-px bg-border" />
 
-      <span
-        aria-hidden="true"
-        className="h-3 w-px bg-border"
-      />
+            <Link to="/terms" className="transition-colors duration-200 hover:text-primary">
+              Terms of Use
+            </Link>
 
-      <Link
-        to="/terms"
-        className="transition-colors duration-200 hover:text-primary"
-      >
-        Terms of Use
-      </Link>
+            <span aria-hidden="true" className="h-3 w-px bg-border" />
 
-      <span
-        aria-hidden="true"
-        className="h-3 w-px bg-border"
-      />
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event("open-cookie-settings"))}
+              className="transition-colors duration-200 hover:text-primary"
+            >
+              Cookie settings
+            </button>
+          </nav>
 
-      <button
-        type="button"
-        onClick={() => window.dispatchEvent(new Event("open-cookie-settings"))}
-        className="transition-colors duration-200 hover:text-primary"
-      >
-        Cookie settings
-      </button>
-    </nav>
+          {/* Subtle Divider */}
+          <span aria-hidden="true" className="mt-1 h-px w-10 bg-primary/60" />
 
-    {/* Subtle Divider */}
-    <span
-      aria-hidden="true"
-      className="mt-1 h-px w-10 bg-primary/60"
-    />
-
-    {/* Developer Credit */}
-    <p className="text-xs leading-relaxed text-muted-foreground/80">
-      {DEVELOPER_CREDIT}
-    </p>
-
-  </div>
-</div>
+          {/* Developer Credit */}
+          <p className="text-xs leading-relaxed text-muted-foreground/80">{DEVELOPER_CREDIT}</p>
+        </div>
+      </div>
     </footer>
   );
 }
