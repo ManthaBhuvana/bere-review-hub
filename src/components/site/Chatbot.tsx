@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useCloseOnBack } from "@/hooks/use-close-on-back";
 import { MessageCircle, X, Send } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -12,6 +13,41 @@ export function Chatbot() {
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+
+  // Back gesture / Escape closes the chat instead of leaving the page.
+  useCloseOnBack(open, () => setOpen(false));
+
+  // Swipe-to-dismiss (phones): drag the header down to close. The panel follows
+  // the finger; letting go snaps it back or closes it. A CSS transition does the
+  // snapping, so a new drag can interrupt it at any point.
+  const [dragY, setDragY] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const drag = useRef<{ startY: number; lastY: number; lastT: number; v: number } | null>(null);
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (e.pointerType === "mouse" || (e.target as HTMLElement).closest("button")) return;
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    drag.current = { startY: e.clientY - dragY, lastY: e.clientY, lastT: e.timeStamp, v: 0 };
+    setDragging(true);
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    const d = drag.current;
+    if (!d) return;
+    const dt = Math.max(1, e.timeStamp - d.lastT);
+    d.v = (e.clientY - d.lastY) / dt;
+    d.lastY = e.clientY;
+    d.lastT = e.timeStamp;
+    setDragY(Math.max(0, e.clientY - d.startY));
+  };
+  const onPointerUp = () => {
+    const d = drag.current;
+    drag.current = null;
+    setDragging(false);
+    if (d && (dragY > 120 || d.v > 0.6)) {
+      setOpen(false);
+    }
+    setDragY(0);
+  };
 
   const send = async () => {
     const t = input.trim();
@@ -44,10 +80,25 @@ export function Chatbot() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 sm:bottom-6 sm:right-6">
+    <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-50 sm:bottom-6 sm:right-6">
       {open ? (
-        <div className="flex h-[70vh] max-h-130 w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
-          <div className="on-ink flex items-center justify-between border-b border-border bg-ink px-4 py-3">
+        <div
+          role="dialog"
+          aria-label="Ask the Review"
+          style={{
+            transform: dragY ? `translateY(${dragY}px)` : undefined,
+            transition: dragging ? "none" : "transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1)",
+          }}
+          className="flex h-[70vh] max-h-130 w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-2xl"
+        >
+          <div
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerUp}
+            onPointerCancel={onPointerUp}
+            className="on-ink relative flex touch-none items-center justify-between border-b border-border bg-ink px-4 py-3 sm:touch-auto"
+          >
+            <span aria-hidden="true" className="absolute left-1/2 top-1.5 h-1 w-10 -translate-x-1/2 rounded-full bg-white/30 sm:hidden" />
             <div>
               <div className="font-serif text-sm font-semibold text-foreground">
                 Ask the Review
@@ -59,7 +110,7 @@ export function Chatbot() {
             <button
               onClick={() => setOpen(false)}
               aria-label="Close chat"
-              className="grid h-8 w-8 place-items-center rounded-full text-foreground/70 hover:bg-secondary hover:text-primary"
+              className="hit-slop grid h-8 w-8 place-items-center rounded-full text-foreground/70 hover:bg-secondary hover:text-primary"
             >
               <X className="h-4 w-4" />
             </button>
@@ -94,6 +145,8 @@ export function Chatbot() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Type your question…"
+              aria-label="Your question"
+              enterKeyHint="send"
               disabled={loading}
               className="flex-1 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none disabled:opacity-60"
             />
@@ -111,7 +164,7 @@ export function Chatbot() {
         <button
           onClick={() => setOpen(true)}
           aria-label="Open chat"
-          className="group flex items-center gap-2 rounded-full border border-primary/40 bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-xl transition-all hover:bg-crimson-glow hover:shadow-2xl"
+          className="group flex items-center gap-2 rounded-full border border-primary/40 bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-xl transition-colors hover:bg-crimson-glow"
         >
           <MessageCircle className="h-5 w-5" />
           <span className="hidden sm:inline">Ask the Review</span>

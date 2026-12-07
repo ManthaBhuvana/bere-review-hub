@@ -172,7 +172,7 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
-                className="grid h-10 w-10 place-items-center rounded-full border border-border/70 text-foreground/70 transition-all duration-200 hover:border-primary hover:text-primary"
+                className="hit-slop grid h-10 w-10 place-items-center rounded-full border border-border/70 text-foreground/70 transition-colors duration-200 hover:border-primary hover:text-primary"
               >
                 <Linkedin className="h-4 w-4" />
               </a>
@@ -182,7 +182,7 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="YouTube"
-                className="grid h-10 w-10 place-items-center rounded-full border border-border/70 text-foreground/70 transition-all duration-200 hover:border-primary hover:text-primary"
+                className="hit-slop grid h-10 w-10 place-items-center rounded-full border border-border/70 text-foreground/70 transition-colors duration-200 hover:border-primary hover:text-primary"
               >
                 <Youtube className="h-4 w-4" />
               </a>
@@ -190,7 +190,7 @@ export function SiteFooter() {
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
                 aria-label="Email"
-                className="grid h-10 w-10 place-items-center rounded-full border border-border/70 text-foreground/70 transition-all duration-200 hover:border-primary hover:text-primary"
+                className="hit-slop grid h-10 w-10 place-items-center rounded-full border border-border/70 text-foreground/70 transition-colors duration-200 hover:border-primary hover:text-primary"
               >
                 <Mail className="h-4 w-4" />
               </a>

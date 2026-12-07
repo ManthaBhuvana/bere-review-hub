@@ -1,3 +1,4 @@
+import { blurStyle } from "@/lib/blur-placeholders";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
@@ -51,6 +52,7 @@ function CurrentIssue() {
       <section className="container-editorial mt-8 grid gap-6 rounded-2xl border border-border bg-card p-6 md:grid-cols-[200px_1fr] md:p-8">
         <img
           src="/images/pdfs/volume-1-cover.webp"
+          style={blurStyle("/images/pdfs/volume-1-cover.webp")}
           alt="Volume 1, Issue 1 of The Venugopal Bere Educational Review"
           className="w-full rounded-lg border border-border object-cover"
         />

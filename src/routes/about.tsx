@@ -1,3 +1,4 @@
+import { blurStyle } from "@/lib/blur-placeholders";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Award,
@@ -120,6 +121,7 @@ function About() {
             <div className="relative aspect-3/4 w-full overflow-hidden bg-ink">
               <img
                 src="/about-venugopal-bere.webp"
+                style={blurStyle("/about-venugopal-bere.webp")}
                 alt="Venugopal Bere"
                 width={900}
                 height={1200}
@@ -426,6 +428,7 @@ function About() {
                     >
                       <img
                         src={photo.src}
+                        style={blurStyle(photo.src)}
                         alt={photo.alt}
                         loading="lazy"
                         className="h-full w-full object-cover object-top"

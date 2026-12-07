@@ -1,3 +1,4 @@
+import { blurStyle } from "@/lib/blur-placeholders";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Award,
@@ -156,6 +157,7 @@ function Speaking() {
               >
                 <img
                   src={photo.src}
+                  style={blurStyle(photo.src)}
                   alt={photo.alt}
                   loading="lazy"
                   className="h-full w-full object-cover object-top"

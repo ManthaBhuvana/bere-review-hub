@@ -39,8 +39,27 @@ const SECURITY_HEADERS: Record<string, string> = {
   [CSP_ENFORCE ? "Content-Security-Policy" : "Content-Security-Policy-Report-Only"]: CSP,
 };
 
-function withSecurityHeaders(response: Response): Response {
+// Edge caching with stale-while-revalidate: each public page is rendered once
+// and served from the CDN; after 5 minutes the next visitor still gets the
+// saved copy instantly while a fresh one is rendered in the background.
+// Never cached: /admin, secret preview links, and anything that is not a 200.
+function cacheControlFor(request: Request, response: Response): string | null {
+  if (response.headers.has("cache-control")) return null;
+  const url = new URL(request.url);
+  const contentType = response.headers.get("content-type") ?? "";
+  if (url.pathname.startsWith("/admin") || url.searchParams.has("preview")) {
+    return "private, no-store";
+  }
+  if (request.method !== "GET" || response.status !== 200 || !contentType.includes("text/html")) {
+    return null;
+  }
+  return "public, max-age=0, s-maxage=300, stale-while-revalidate=86400";
+}
+
+function withSecurityHeaders(response: Response, request?: Request): Response {
   const headers = new Headers(response.headers);
+  const cache = request ? cacheControlFor(request, response) : null;
+  if (cache) headers.set("Cache-Control", cache);
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
   headers.delete("x-powered-by");
   return new Response(response.body, {
@@ -92,7 +111,7 @@ export default {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return withSecurityHeaders(await normalizeCatastrophicSsrResponse(response));
+      return withSecurityHeaders(await normalizeCatastrophicSsrResponse(response), request);
     } catch (error) {
       console.error(error);
       return withSecurityHeaders(

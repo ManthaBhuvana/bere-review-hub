@@ -1,3 +1,4 @@
+import { blurStyle } from "@/lib/blur-placeholders";
 import { Link } from "@tanstack/react-router";
 import { useEffect } from "react";
 import {
@@ -153,6 +154,7 @@ export function InsightArticlePage({
           <div className="mt-8 flex items-center gap-4">
             <img
               src="/author.webp"
+              style={blurStyle("/author.webp")}
               alt=""
               className="h-12 w-12 rounded-full border-2 border-primary object-cover"
             />

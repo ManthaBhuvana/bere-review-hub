@@ -112,7 +112,14 @@ export function AdminGate({ children }: { children: (ctx: { role: Role }) => Rea
   const [err, setErr] = useState<string | null>(null);
 
   if (loading)
-    return <div className="container-editorial py-20 text-sm text-muted-foreground">Loading…</div>;
+    return (
+      <div className="container-editorial max-w-md py-20" aria-busy="true" aria-label="Loading">
+        <div className="skeleton h-8 w-2/3" />
+        <div className="skeleton mt-6 h-10 w-full" />
+        <div className="skeleton mt-4 h-10 w-full" />
+        <div className="skeleton mt-4 h-10 w-28" />
+      </div>
+    );
 
   if (!session)
     return (
@@ -132,6 +139,7 @@ export function AdminGate({ children }: { children: (ctx: { role: Role }) => Rea
               className={inputCls}
               type="email"
               required
+              autoComplete="username"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
@@ -141,6 +149,7 @@ export function AdminGate({ children }: { children: (ctx: { role: Role }) => Rea
               className={inputCls}
               type="password"
               required
+              autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
@@ -168,5 +177,88 @@ export function AdminGate({ children }: { children: (ctx: { role: Role }) => Rea
       </div>
     );
 
-  return <>{children({ role })}</>;
+  return (
+    <>
+      {children({ role })}
+      <Toaster />
+    </>
+  );
+}
+
+/* ---------------------------------------------------------------------------
+   Undo toasts: a small message at the bottom of the screen with an "Undo"
+   button, shown after a change that has already been applied.
+   --------------------------------------------------------------------------- */
+
+type Toast = { id: number; text: string; undo?: () => void };
+let pushToast: ((t: Omit<Toast, "id">) => void) | null = null;
+
+export function toast(text: string, undo?: () => void) {
+  pushToast?.({ text, undo });
+}
+
+export function Toaster() {
+  const [items, setItems] = useState<Toast[]>([]);
+  useEffect(() => {
+    pushToast = (t) => {
+      const id = Date.now() + Math.random();
+      setItems((xs) => [...xs, { ...t, id }]);
+      setTimeout(() => setItems((xs) => xs.filter((x) => x.id !== id)), 6000);
+    };
+    return () => {
+      pushToast = null;
+    };
+  }, []);
+  const dismiss = (id: number) => setItems((xs) => xs.filter((x) => x.id !== id));
+  return (
+    <div
+      aria-live="polite"
+      className="fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-[70] flex flex-col items-center gap-2 px-4"
+    >
+      {items.map((t) => (
+        <div
+          key={t.id}
+          role="status"
+          className="flex items-center gap-4 rounded-lg bg-ink px-4 py-3 text-sm text-white shadow-xl"
+        >
+          <span>{t.text}</span>
+          {t.undo && (
+            <button
+              onClick={() => {
+                t.undo?.();
+                dismiss(t.id);
+              }}
+              className="font-semibold text-[var(--primary)] underline underline-offset-2"
+            >
+              Undo
+            </button>
+          )}
+          <button
+            onClick={() => dismiss(t.id)}
+            aria-label="Dismiss"
+            className="text-white/60 hover:text-white"
+          >
+            ×
+          </button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Grey placeholder rows shown while the dashboard tables load. */
+export function SkeletonRows({ rows = 4, cols = 6 }: { rows?: number; cols?: number }) {
+  return (
+    <>
+      {Array.from({ length: rows }).map((_, r) => (
+        <tr key={r} className="border-t border-border" aria-hidden="true">
+          {Array.from({ length: cols }).map((__, c) => (
+            <td key={c} className="px-3 py-3">
+              <div className="skeleton h-4" style={{ width: c === 3 ? "80%" : "60%" }} />
+            </td>
+          ))}
+        </tr>
+      ))}
+    </>
+  );
 }

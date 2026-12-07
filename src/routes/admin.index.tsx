@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Copy, ExternalLink, Plus, Upload } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { formatPublishDate, type Resource } from "@/lib/articles-db";
@@ -12,6 +12,8 @@ import {
   slugify,
   statusOf,
   toIstInput,
+  SkeletonRows,
+  toast,
   uploadFile,
 } from "../components/admin/admin-kit";
 
@@ -60,6 +62,7 @@ function Dashboard({ role }: { role: string }) {
   const [rows, setRows] = useState<Row[]>([]);
   const [resources, setResources] = useState<Resource[]>([]);
   const [copied, setCopied] = useState<string | null>(null);
+  const [loaded, setLoaded] = useState(false);
   const navigate = useNavigate();
 
   const load = useCallback(async () => {
@@ -72,12 +75,20 @@ function Dashboard({ role }: { role: string }) {
     ]);
     setRows((a.data as Row[]) ?? []);
     setResources((r.data as Resource[]) ?? []);
+    setLoaded(true);
   }, []);
   useEffect(() => void load(), [load]);
 
   const previewUrl = (r: Row) => absoluteUrl(`/articles/${r.slug}?preview=${r.preview_token}`);
 
+  // Idempotency: the new article's id is chosen here and kept until the insert
+  // succeeds, so a double-click or a retry after a network error can't create a
+  // second draft (the database rejects a repeated id).
+  const creating = useRef<string | null>(null);
   const newArticle = async () => {
+    if (creating.current) return;
+    const id = crypto.randomUUID();
+    creating.current = id;
     const last = rows[rows.length - 1];
     const nextMonday = last
       ? new Date(new Date(last.publish_at).getTime() + 7 * 864e5).toISOString()
@@ -86,6 +97,7 @@ function Dashboard({ role }: { role: string }) {
     const { data, error } = await supabase
       .from("articles")
       .insert({
+        id,
         title,
         slug: `${slugify(title)}-${Date.now()}`,
         publish_at: nextMonday,
@@ -93,6 +105,7 @@ function Dashboard({ role }: { role: string }) {
       })
       .select("id")
       .single();
+    creating.current = null;
     if (error) return alert(error.message);
     navigate({ to: "/admin/articles/$id", params: { id: data.id } });
   };
@@ -143,6 +156,7 @@ function Dashboard({ role }: { role: string }) {
             </tr>
           </thead>
           <tbody>
+            {!loaded && <SkeletonRows cols={7} />}
             {rows.map((r) => {
               const st = statusOf(r);
               return (
@@ -226,8 +240,14 @@ function ResourcesPanel({
   const [form, setForm] = useState(blank);
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
+  // Optimistic updates: Publish/Unpublish shows the new status at once and
+  // rolls back if the database refuses.
+  const [optimistic, setOptimistic] = useState<Record<string, "draft" | "published">>({});
+  // Idempotency key for the upload form: reused on retries until it succeeds.
+  const uploadId = useRef<string>(crypto.randomUUID());
 
   const save = async () => {
+    if (busy) return;
     if (!form.title || !file) return alert("A title and a PDF are required.");
     setBusy(true);
     try {
@@ -236,6 +256,7 @@ function ResourcesPanel({
       const { data, error } = await supabase
         .from("resources")
         .insert({
+          id: uploadId.current,
           slug,
           title: form.title,
           subtitle: form.subtitle || null,
@@ -256,6 +277,7 @@ function ResourcesPanel({
       // Link the article to this resource, so the article shows the download button.
       if (form.article_id)
         await supabase.from("articles").update({ resource_id: data.id }).eq("id", form.article_id);
+      uploadId.current = crypto.randomUUID();
       setForm(blank);
       setFile(null);
       onChange();
@@ -266,10 +288,31 @@ function ResourcesPanel({
     }
   };
 
-  const setStatus = async (r: Resource, status: "draft" | "published") => {
+  const resourceStatus = (r: Resource) => optimistic[r.id] ?? r.status;
+
+  const writeStatus = async (r: Resource, status: "draft" | "published") => {
+    setOptimistic((o) => ({ ...o, [r.id]: status }));
     const { error } = await supabase.from("resources").update({ status }).eq("id", r.id);
-    if (error) alert(error.message);
+    if (error) {
+      setOptimistic((o) => {
+        const { [r.id]: _, ...rest } = o;
+        return rest;
+      });
+      alert(`Couldn't save: ${error.message}`);
+      return false;
+    }
     onChange();
+    return true;
+  };
+
+  const setStatus = async (r: Resource, status: "draft" | "published") => {
+    const before = resourceStatus(r);
+    const ok = await writeStatus(r, status);
+    if (ok)
+      toast(
+        status === "published" ? `"${r.title}" published` : `"${r.title}" unpublished`,
+        () => void writeStatus(r, before),
+      );
   };
 
   return (
@@ -281,9 +324,9 @@ function ResourcesPanel({
             <span className="font-medium">{r.title}</span>
             <span className="text-xs text-muted-foreground">{r.categories.join(" / ")}</span>
             <span
-              className={`rounded-full px-2 py-0.5 text-xs font-semibold ${r.status === "published" ? "bg-emerald-100 text-emerald-900" : "bg-zinc-100 text-zinc-700"}`}
+              className={`rounded-full px-2 py-0.5 text-xs font-semibold ${resourceStatus(r) === "published" ? "bg-emerald-100 text-emerald-900" : "bg-zinc-100 text-zinc-700"}`}
             >
-              {r.status === "published"
+              {resourceStatus(r) === "published"
                 ? `Published from ${formatPublishDate(r.publish_at)}`
                 : "Draft"}
             </span>
@@ -296,10 +339,12 @@ function ResourcesPanel({
               Test PDF
             </a>
             <button
-              onClick={() => setStatus(r, r.status === "published" ? "draft" : "published")}
+              onClick={() =>
+                setStatus(r, resourceStatus(r) === "published" ? "draft" : "published")
+              }
               className="ml-auto text-xs text-primary underline"
             >
-              {r.status === "published" ? "Unpublish" : "Publish"}
+              {resourceStatus(r) === "published" ? "Unpublish" : "Publish"}
             </button>
           </li>
         ))}

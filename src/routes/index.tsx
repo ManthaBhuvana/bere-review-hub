@@ -1,3 +1,4 @@
+import { blurStyle } from "@/lib/blur-placeholders";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -369,7 +370,7 @@ function Home() {
       <section className="container-editorial mt-16">
         <div className="on-ink grid gap-8 rounded-2xl border border-border bg-ink p-8 md:grid-cols-[220px_1fr] md:items-center md:p-12">
           <div className="mx-auto aspect-3/4 w-48 overflow-hidden rounded-xl bg-ink ring-1 ring-primary/30 md:w-full">
-            <img src="/about-venugopal-bere.webp" alt="Venugopal Bere" width={900} height={1200} loading="lazy" className="h-full w-full object-cover object-top" />
+            <img src="/about-venugopal-bere.webp" style={blurStyle("/about-venugopal-bere.webp")} alt="Venugopal Bere" width={900} height={1200} loading="lazy" className="h-full w-full object-cover object-top" />
           </div>
 
           <div>
