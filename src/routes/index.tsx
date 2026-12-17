@@ -34,6 +34,30 @@ export const Route = createFileRoute("/")({
     }),
 });
 
+// Update this block every Friday.
+const FRIDAY_REFLECTION = {
+  title: "Feedback or Professional Growth?",
+  lead: [
+    "Telling a teacher what went wrong is relatively easy.",
+    "Helping a teacher understand why it happened requires professional insight.",
+    "Supporting the teacher in developing a better approach requires instructional leadership.",
+    "Returning to examine whether the change improved learning requires commitment.",
+  ],
+  highlight:
+    "That is the difference between delivering feedback and developing teachers.",
+  prompt: "This weekend, reflect on your most recent professional feedback conversation.",
+  question:
+    "Did it provide a judgement, a suggestion, or a meaningful pathway towards improvement?",
+  quote:
+    "Great educational leaders do not merely identify the distance between current practice and professional excellence. They help teachers bridge that distance.",
+  hashtags: [
+    "FridayReflection",
+    "InstructionalLeadership",
+    "TeacherGrowth",
+    "ProfessionalLearning",
+  ],
+};
+
 function Home() {
   const featured = getFeaturedArticle();
   const latest = ARTICLES.filter((a) => a.slug !== featured.slug).slice(0, 3);
@@ -196,6 +220,87 @@ function Home() {
         </section>
       )}
 
+          {/* Friday Reflection */}
+      <section className="container-editorial mt-16" aria-labelledby="friday-reflection">
+        <div className="on-ink relative overflow-hidden rounded-2xl border border-primary/30 bg-ink p-8 md:p-12">
+          <span
+            className="pointer-events-none absolute -right-2 -top-6 select-none font-serif text-[9rem] leading-none text-primary/10 md:text-[12rem]"
+            aria-hidden="true"
+          >
+            &rdquo;
+          </span>
+
+          <div className="relative grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
+            {/* Left: reflection */}
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
+                Friday Reflection
+              </div>
+              <h2
+                id="friday-reflection"
+                className="mt-3 font-serif text-3xl leading-tight text-foreground md:text-4xl"
+              >
+                {FRIDAY_REFLECTION.title}
+              </h2>
+
+              <div className="mt-6 space-y-3 text-base leading-relaxed text-foreground/85">
+                {FRIDAY_REFLECTION.lead.map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
+              </div>
+
+              <p className="mt-6 border-l-2 border-primary pl-4 font-serif text-lg italic text-foreground md:text-xl">
+                {FRIDAY_REFLECTION.highlight}
+              </p>
+            </div>
+
+            {/* Right: weekend prompt + quote */}
+            <div className="flex flex-col justify-between gap-8">
+              <div className="rounded-xl border border-border bg-card/60 p-6">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
+                  Pause &amp; Reflect
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {FRIDAY_REFLECTION.prompt}
+                </p>
+                <p className="mt-3 font-serif text-lg leading-snug text-foreground">
+                  {FRIDAY_REFLECTION.question}
+                </p>
+              </div>
+
+              <figure>
+                <blockquote className="font-serif text-lg italic leading-relaxed text-foreground/90">
+                  &ldquo;{FRIDAY_REFLECTION.quote}&rdquo;
+                </blockquote>
+                <figcaption className="mt-4">
+                  <span className="block h-px w-12 bg-primary" aria-hidden="true" />
+                  <span className="mt-3 block font-serif text-base text-foreground">
+                    Venugopal Bere
+                  </span>
+                  <span className="mt-0.5 block text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
+                    The Venugopal Bere Educational Review
+                  </span>
+                  <span className="mt-1 block text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+                    Research • Reflect • Lead • Transform
+                  </span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <ul className="relative mt-8 flex flex-wrap gap-2 border-t border-border/60 pt-6">
+            {FRIDAY_REFLECTION.hashtags.map((tag) => (
+              <li
+                key={tag}
+                className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
+              >
+                #{tag}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      
       {/* Principal Feature — Volume 1, Issue 1 */}
       <section className="container-editorial mt-16">
         <div className="mb-6 text-xs font-semibold uppercase tracking-[0.3em] text-primary">
