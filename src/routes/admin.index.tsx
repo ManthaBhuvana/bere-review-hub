@@ -17,6 +17,7 @@ import {
   toast,
   uploadFile,
 } from "../components/admin/admin-kit";
+import { ReflectionsPanel } from "../components/admin/ReflectionsPanel";
 
 export const Route = createFileRoute("/admin/")({
   ssr: false,
@@ -214,6 +215,8 @@ function Dashboard({ role }: { role: string }) {
           </tbody>
         </table>
       </div>
+
+      <ReflectionsPanel />
 
       <ResourcesPanel resources={resources} articles={rows} onChange={load} />
     </div>

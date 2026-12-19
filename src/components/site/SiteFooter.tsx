@@ -136,6 +136,8 @@ export function SiteFooter() {
             <ul className="space-y-2.5 text-sm text-foreground/75">
               {[
                 ["/about", "About"],
+                ["/articles", "Articles & Insights"],
+                ["/friday-reflection", "Friday Reflection"],
                 ["/current-issue", "Current Issue"],
                 ["/publications", "Publications"],
                 ["/frameworks", "Frameworks"],

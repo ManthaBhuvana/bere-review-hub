@@ -13,6 +13,7 @@ const LASTMOD = "2026-10-19";
 const STATIC_PAGES: [string, string, string, string][] = [
   ["/", "weekly", "1.0", LASTMOD],
   ["/articles", "weekly", "0.9", LASTMOD],
+  ["/friday-reflection", "weekly", "0.8", LASTMOD],
   ["/about", "monthly", "0.8", LASTMOD],
   ["/current-issue", "weekly", "0.9", ISSUE_DATE_ISO],
   ["/publications", "weekly", "0.8", ISSUE_DATE_ISO],
@@ -54,6 +55,21 @@ export const Route = createFileRoute("/sitemap.xml")({
           }
         } catch (e) {
           console.error("[sitemap] articles unavailable", e);
+        }
+
+        try {
+          const { data } = await supabase
+            .from("reflections")
+            .select("slug,publish_at,updated_at")
+            .eq("status", "approved")
+            .lte("publish_at", new Date().toISOString())
+            .order("publish_at", { ascending: false });
+          for (const r of data ?? []) {
+            const mod = r.updated_at > r.publish_at ? r.updated_at : r.publish_at;
+            pages.push([`/friday-reflection/${r.slug}`, "yearly", "0.6", String(mod).slice(0, 10)]);
+          }
+        } catch (e) {
+          console.error("[sitemap] reflections unavailable", e);
         }
 
         const body = `<?xml version="1.0" encoding="UTF-8"?>

@@ -49,6 +49,7 @@ try {
   const pages = [
     ["/", "weekly", "1.0", LASTMOD],
     ["/about", "monthly", "0.8", LASTMOD],
+    ["/friday-reflection", "weekly", "0.8", LASTMOD],
     ["/current-issue", "weekly", "0.9", ISSUE_DATE],
     ["/publications", "weekly", "0.8", ISSUE_DATE],
     ["/frameworks", "monthly", "0.8", LASTMOD],

@@ -9,18 +9,22 @@ const NAV = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/articles", label: "Articles & Insights", short: "Articles" },
+  { to: "/friday-reflection", label: "Friday Reflection", short: "Reflection" },
   { to: "/current-issue", label: "Current Issue" },
   { to: "/publications", label: "Publications" },
   { to: "/frameworks", label: "Frameworks" },
   { to: "/resources", label: "Resources" },
-  { to: "/speaking", label: "Speaking & Training", short: "Speaking" },
+  // Desktop menu always says "Speaking" (full name in the phone menu), so the
+  // logo keeps its room with nine items.
+  { to: "/speaking", label: "Speaking & Training", short: "Speaking", desktopShort: true },
   { to: "/contact", label: "Contact" },
-] as const satisfies readonly { to: string; label: string; short?: string }[];
+] as const satisfies readonly { to: string; label: string; short?: string; desktopShort?: boolean }[];
 
 // Static pages that aren't in ARTICLES but should still be searchable.
 const SEARCHABLE_PAGES = [
   { to: "/about", label: "About the Author", type: "Page" },
   { to: "/articles", label: "Articles & Insights", type: "Page" },
+  { to: "/friday-reflection", label: "Friday Reflection", type: "Page" },
   { to: "/current-issue", label: "Current Issue", type: "Page" },
   { to: "/publications", label: "Publications", type: "Page" },
   { to: "/frameworks", label: "Frameworks", type: "Page" },
@@ -162,10 +166,14 @@ export function SiteNav() {
               activeOptions={{ exact: false }}
             >
               {"short" in n ? (
-                <>
-                  <span className="xl:hidden">{n.short}</span>
-                  <span className="hidden xl:inline">{n.label}</span>
-                </>
+                "desktopShort" in n ? (
+                  n.short
+                ) : (
+                  <>
+                    <span className="xl:hidden">{n.short}</span>
+                    <span className="hidden xl:inline">{n.label}</span>
+                  </>
+                )
               ) : (
                 n.label
               )}

@@ -26,7 +26,10 @@ import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as ArticlesIndexRouteImport } from './routes/articles.index'
 import { Route as ArticlesSlugRouteImport } from './routes/articles.$slug'
 import { Route as FrameworksProfessionalLearningFrameworkRouteImport } from './routes/frameworks_.professional-learning-framework'
+import { Route as FridayReflectionIndexRouteImport } from './routes/friday-reflection.index'
+import { Route as FridayReflectionSlugRouteImport } from './routes/friday-reflection.$slug'
 import { Route as AdminArticlesIdRouteImport } from './routes/admin.articles.$id'
+import { Route as AdminReflectionsIdRouteImport } from './routes/admin.reflections.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -114,9 +117,24 @@ const FrameworksProfessionalLearningFrameworkRoute =
     path: '/frameworks/professional-learning-framework',
     getParentRoute: () => rootRouteImport,
   } as any)
+const FridayReflectionIndexRoute = FridayReflectionIndexRouteImport.update({
+  id: '/friday-reflection/',
+  path: '/friday-reflection/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FridayReflectionSlugRoute = FridayReflectionSlugRouteImport.update({
+  id: '/friday-reflection/$slug',
+  path: '/friday-reflection/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminArticlesIdRoute = AdminArticlesIdRouteImport.update({
   id: '/admin/articles/$id',
   path: '/admin/articles/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminReflectionsIdRoute = AdminReflectionsIdRouteImport.update({
+  id: '/admin/reflections/$id',
+  path: '/admin/reflections/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -136,9 +154,12 @@ export interface FileRoutesByFullPath {
   '/thank-you': typeof ThankYouRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/frameworks/professional-learning-framework': typeof FrameworksProfessionalLearningFrameworkRoute
+  '/friday-reflection/$slug': typeof FridayReflectionSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/articles/': typeof ArticlesIndexRoute
+  '/friday-reflection/': typeof FridayReflectionIndexRoute
   '/admin/articles/$id': typeof AdminArticlesIdRoute
+  '/admin/reflections/$id': typeof AdminReflectionsIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -156,9 +177,12 @@ export interface FileRoutesByTo {
   '/thank-you': typeof ThankYouRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/frameworks/professional-learning-framework': typeof FrameworksProfessionalLearningFrameworkRoute
+  '/friday-reflection/$slug': typeof FridayReflectionSlugRoute
   '/admin': typeof AdminIndexRoute
   '/articles': typeof ArticlesIndexRoute
+  '/friday-reflection': typeof FridayReflectionIndexRoute
   '/admin/articles/$id': typeof AdminArticlesIdRoute
+  '/admin/reflections/$id': typeof AdminReflectionsIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -177,9 +201,12 @@ export interface FileRoutesById {
   '/thank-you': typeof ThankYouRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/frameworks_/professional-learning-framework': typeof FrameworksProfessionalLearningFrameworkRoute
+  '/friday-reflection/$slug': typeof FridayReflectionSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/articles/': typeof ArticlesIndexRoute
+  '/friday-reflection/': typeof FridayReflectionIndexRoute
   '/admin/articles/$id': typeof AdminArticlesIdRoute
+  '/admin/reflections/$id': typeof AdminReflectionsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -199,9 +226,12 @@ export interface FileRouteTypes {
     | '/thank-you'
     | '/articles/$slug'
     | '/frameworks/professional-learning-framework'
+    | '/friday-reflection/$slug'
     | '/admin/'
     | '/articles/'
+    | '/friday-reflection/'
     | '/admin/articles/$id'
+    | '/admin/reflections/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -219,9 +249,12 @@ export interface FileRouteTypes {
     | '/thank-you'
     | '/articles/$slug'
     | '/frameworks/professional-learning-framework'
+    | '/friday-reflection/$slug'
     | '/admin'
     | '/articles'
+    | '/friday-reflection'
     | '/admin/articles/$id'
+    | '/admin/reflections/$id'
   id:
     | '__root__'
     | '/'
@@ -239,9 +272,12 @@ export interface FileRouteTypes {
     | '/thank-you'
     | '/articles/$slug'
     | '/frameworks_/professional-learning-framework'
+    | '/friday-reflection/$slug'
     | '/admin/'
     | '/articles/'
+    | '/friday-reflection/'
     | '/admin/articles/$id'
+    | '/admin/reflections/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -260,9 +296,12 @@ export interface RootRouteChildren {
   ThankYouRoute: typeof ThankYouRoute
   ArticlesSlugRoute: typeof ArticlesSlugRoute
   FrameworksProfessionalLearningFrameworkRoute: typeof FrameworksProfessionalLearningFrameworkRoute
+  FridayReflectionSlugRoute: typeof FridayReflectionSlugRoute
   AdminIndexRoute: typeof AdminIndexRoute
   ArticlesIndexRoute: typeof ArticlesIndexRoute
+  FridayReflectionIndexRoute: typeof FridayReflectionIndexRoute
   AdminArticlesIdRoute: typeof AdminArticlesIdRoute
+  AdminReflectionsIdRoute: typeof AdminReflectionsIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -386,11 +425,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FrameworksProfessionalLearningFrameworkRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/friday-reflection/': {
+      id: '/friday-reflection/'
+      path: '/friday-reflection'
+      fullPath: '/friday-reflection/'
+      preLoaderRoute: typeof FridayReflectionIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/friday-reflection/$slug': {
+      id: '/friday-reflection/$slug'
+      path: '/friday-reflection/$slug'
+      fullPath: '/friday-reflection/$slug'
+      preLoaderRoute: typeof FridayReflectionSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/articles/$id': {
       id: '/admin/articles/$id'
       path: '/admin/articles/$id'
       fullPath: '/admin/articles/$id'
       preLoaderRoute: typeof AdminArticlesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/reflections/$id': {
+      id: '/admin/reflections/$id'
+      path: '/admin/reflections/$id'
+      fullPath: '/admin/reflections/$id'
+      preLoaderRoute: typeof AdminReflectionsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -413,9 +473,12 @@ const rootRouteChildren: RootRouteChildren = {
   ArticlesSlugRoute: ArticlesSlugRoute,
   FrameworksProfessionalLearningFrameworkRoute:
     FrameworksProfessionalLearningFrameworkRoute,
+  FridayReflectionSlugRoute: FridayReflectionSlugRoute,
   AdminIndexRoute: AdminIndexRoute,
   ArticlesIndexRoute: ArticlesIndexRoute,
+  FridayReflectionIndexRoute: FridayReflectionIndexRoute,
   AdminArticlesIdRoute: AdminArticlesIdRoute,
+  AdminReflectionsIdRoute: AdminReflectionsIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
