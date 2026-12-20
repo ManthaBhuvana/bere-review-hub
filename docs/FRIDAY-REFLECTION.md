@@ -20,7 +20,28 @@ only the Editor can approve, and an approved reflection appears by itself at **0
    *Feedback or Professional Growth?* (Friday 18 December 2026) as already published. Safe to run again.
 3. Open `/friday-reflection` — the reflection is there. Open `/admin` — it is listed under *Friday Reflection*.
 
-Until step 2 is done, the site shows the 18 December reflection from a built-in copy, so nothing breaks.
+4. Then paste and run **`supabase/friday-reflections-oct-dec-2026.sql`** the same way. It loads the eight
+   earlier reflections (Fridays 23 October – 11 December 2026) as already published, each linked to the Monday
+   article it follows. Safe to run again.
+
+Until steps 2 and 4 are done, the site shows all nine reflections from a built-in copy, so nothing breaks.
+
+### Reflections loaded so far
+
+| Friday | Reflection | Follows the article |
+|---|---|---|
+| 23 Oct 2026 | From Training to Transformation | Why One-Day Teacher Training Rarely Transforms Classrooms |
+| 30 Oct 2026 | Administering or Leading? | From School Administrator to Instructional Leader |
+| 6 Nov 2026 | Observation or Inspection? | Classroom Observation: Inspection or Professional Growth? |
+| 13 Nov 2026 | Experience or Expertise? | Experience Does Not Automatically Become Expertise |
+| 20 Nov 2026 | Syllabus Completed. Learning Achieved? | From Completing the Syllabus to Building Competencies |
+| 27 Nov 2026 | What Do Marks Really Tell Us? | Beyond Marks: What Student Assessments Should Reveal |
+| 4 Dec 2026 | When Teachers Learn Together | Why Teachers Need to Learn Together |
+| 11 Dec 2026 | From Policy to Practice | NEP 2020 and NCF-SE 2023: Closing the Implementation Gap |
+| 18 Dec 2026 | Feedback or Professional Growth? | — |
+
+These posts end with "A QUESTION FOR EDUCATORS / TEACHERS / SCHOOL LEADERS" instead of "This weekend …":
+that heading goes in the *weekend prompt* field (shown above the question in *Pause & Reflect*).
 
 ## Every week
 

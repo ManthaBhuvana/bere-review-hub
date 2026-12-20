@@ -45,7 +45,10 @@ const PUBLIC_COLUMNS =
   "id,slug,title,body_md,key_insight,weekend_prompt,question,closing_quote,author,hashtags,image_url,image_alt,related_article_id,linkedin_url,seo_description,status,publish_at,updated_at";
 const SUMMARY_COLUMNS = "slug,title,body_md,key_insight,question,hashtags,publish_at";
 
-/** Shown only if the database is unreachable or has no live reflection yet. */
+/**
+ * Shown only if the database is unreachable or has no live reflection yet.
+ * Newest first: the first entry is the one the homepage shows.
+ */
 export const FALLBACK_REFLECTIONS: Reflection[] = [
   {
     id: "fallback-feedback-or-professional-growth",
@@ -79,6 +82,310 @@ export const FALLBACK_REFLECTIONS: Reflection[] = [
     status: "approved",
     publish_at: "2026-12-18T00:30:00.000Z", // Friday 18 December 2026, 06:00 IST
     updated_at: "2026-12-18T00:30:00.000Z",
+  },
+  {
+    id: "fallback-from-policy-to-practice",
+    slug: "from-policy-to-practice",
+    title: "From Policy to Practice",
+    body_md: [
+      "NEP 2020 has articulated an educational vision.",
+      "NCF-SE 2023 has provided a curricular direction.",
+      "Schools have conducted orientation programmes.",
+      "Teachers have attended workshops.",
+      "Institutional documents increasingly reflect the language of educational reform.",
+      "But the most important evidence of transformation is found in classrooms.",
+      "Are students asking meaningful questions?",
+      "Are they explaining their reasoning?",
+      "Are they applying their knowledge?",
+      "Are teachers responding to evidence of learning?",
+      "Are school leaders developing instructional capacity?",
+    ].join("\n\n"),
+    key_insight:
+      "Educational reform cannot be sustained through policy awareness, documentation and compliance alone. It requires professional understanding, purposeful implementation, continuous reflection and institutional commitment.",
+    weekend_prompt: "A question for school leaders",
+    question:
+      "If an educational observer visited your school without examining its policy documents, what classroom evidence would demonstrate that NEP 2020 and NCF-SE 2023 are influencing student learning?",
+    closing_quote:
+      "Educational transformation begins to acquire meaning when the everyday experience of learning begins to change.",
+    author: "Venugopal Bere",
+    hashtags: ["FridayReflection", "NEP2020", "NCFSE2023", "SchoolLeadership"],
+    image_url: null,
+    image_alt: null,
+    related_article_id: null,
+    linkedin_url: null,
+    seo_description:
+      "The real evidence of NEP 2020 and NCF-SE 2023 is in classrooms, not documents. A Friday Reflection for school leaders by Venugopal Bere.",
+    status: "approved",
+    publish_at: "2026-12-11T00:30:00.000Z",
+    updated_at: "2026-12-11T00:30:00.000Z",
+  },
+  {
+    id: "fallback-when-teachers-learn-together",
+    slug: "when-teachers-learn-together",
+    title: "When Teachers Learn Together",
+    body_md: [
+      "A teacher discovers an effective instructional strategy.",
+      "Another teacher identifies a recurring student misconception.",
+      "A third develops an innovative assessment task.",
+      "A fourth finds a better way to support struggling learners.",
+      "If these discoveries remain within individual classrooms, their influence remains limited.",
+      "When teachers share, examine, question and refine their practices collaboratively, individual professional insights can become collective instructional capacity.",
+      "However, meaningful collaboration requires more than attending staff meetings or exchanging teaching materials.",
+      "It requires a shared commitment to understanding and improving student learning.",
+    ].join("\n\n"),
+    key_insight:
+      "Professional learning communities become powerful when teachers move from discussing what they teach to investigating how students learn.",
+    weekend_prompt: "A question for educators",
+    question:
+      "When was the last time you and your colleagues examined students' work together, identified a shared learning challenge and collaboratively developed an instructional response?",
+    closing_quote:
+      "An effective teacher can transform a classroom. A community of continuously learning teachers can help transform a school.",
+    author: "Venugopal Bere",
+    hashtags: [
+      "FridayReflection",
+      "ProfessionalLearningCommunities",
+      "TeacherCollaboration",
+      "CollectiveLearning",
+      "SchoolImprovement",
+    ],
+    image_url: null,
+    image_alt: null,
+    related_article_id: null,
+    linkedin_url: null,
+    seo_description:
+      "When teachers examine student work together, individual insights become collective capacity. A Friday Reflection by Venugopal Bere.",
+    status: "approved",
+    publish_at: "2026-12-04T00:30:00.000Z",
+    updated_at: "2026-12-04T00:30:00.000Z",
+  },
+  {
+    id: "fallback-what-do-marks-really-tell-us",
+    slug: "what-do-marks-really-tell-us",
+    title: "What Do Marks Really Tell Us?",
+    body_md: [
+      "Two students score 70 marks in the same examination.",
+      "One understands the concepts but makes procedural errors.",
+      "The other remembers the answers but struggles to apply the concepts independently.",
+      "Their marks are identical.",
+      "Their learning needs are different.",
+      "An examination score provides useful information about performance, but it does not necessarily reveal the complete story of learning.",
+      "Effective assessment helps teachers identify misconceptions, recognise strengths, understand learning difficulties and determine appropriate instructional responses.",
+    ].join("\n\n"),
+    key_insight:
+      "The most valuable question after an examination is not simply, “How many marks did the student score?” It is, “What does this performance reveal about the student's learning, and what should happen next?”",
+    weekend_prompt: "A question for educators",
+    question:
+      "When you last evaluated an examination, did the students' responses influence the way you planned your subsequent lessons?",
+    closing_quote:
+      "Marks record performance. Thoughtful assessment reveals possibilities for improvement.",
+    author: "Venugopal Bere",
+    hashtags: [
+      "FridayReflection",
+      "AssessmentForLearning",
+      "FormativeAssessment",
+      "StudentLearning",
+      "EvidenceInformedTeaching",
+    ],
+    image_url: null,
+    image_alt: null,
+    related_article_id: null,
+    linkedin_url: null,
+    seo_description:
+      "Two students, the same 70 marks, very different learning needs. A Friday Reflection on assessment for learning by Venugopal Bere.",
+    status: "approved",
+    publish_at: "2026-11-27T00:30:00.000Z",
+    updated_at: "2026-11-27T00:30:00.000Z",
+  },
+  {
+    id: "fallback-syllabus-completed-learning-achieved",
+    slug: "syllabus-completed-learning-achieved",
+    title: "Syllabus Completed. Learning Achieved?",
+    body_md: [
+      "The chapter has been taught.",
+      "The exercises have been completed.",
+      "The notebooks have been corrected.",
+      "The syllabus is progressing according to schedule.",
+      "But can students explain what they have learned?",
+      "Can they apply their knowledge in unfamiliar situations?",
+      "Can they solve problems, justify their reasoning and make meaningful connections?",
+      "Completing the syllabus is an important professional responsibility. Ensuring that students develop meaningful understanding is a deeper educational responsibility.",
+      "The two must not be confused.",
+    ].join("\n\n"),
+    key_insight:
+      "Competency-based education invites teachers to look beyond the content they have delivered and examine what students are increasingly capable of doing with their learning.",
+    weekend_prompt: "A question for teachers",
+    question:
+      "If your students were given an unfamiliar problem based on the chapter you completed this week, how confidently could they apply their understanding?",
+    closing_quote:
+      "The success of a lesson is measured not merely by what the teacher has covered, but by what the learner can demonstrate.",
+    author: "Venugopal Bere",
+    hashtags: [
+      "FridayReflection",
+      "CompetencyBasedEducation",
+      "LearningOutcomes",
+      "MeaningfulLearning",
+    ],
+    image_url: null,
+    image_alt: null,
+    related_article_id: null,
+    linkedin_url: null,
+    seo_description:
+      "Completing the syllabus is not the same as students learning it. A Friday Reflection on competency-based education by Venugopal Bere.",
+    status: "approved",
+    publish_at: "2026-11-20T00:30:00.000Z",
+    updated_at: "2026-11-20T00:30:00.000Z",
+  },
+  {
+    id: "fallback-experience-or-expertise",
+    slug: "experience-or-expertise",
+    title: "Experience or Expertise?",
+    body_md: [
+      "Twenty years of teaching experience can represent twenty years of professional growth.",
+      "It can also represent the repetition of familiar practices for twenty years.",
+      "The difference lies in reflection.",
+      "Every lesson offers an opportunity to learn.",
+      "Every student misconception offers an opportunity to reconsider an explanation.",
+      "Every unsuccessful strategy offers an opportunity to explore a better approach.",
+      "But these opportunities become professionally valuable only when teachers consciously examine their experiences.",
+      "Experience provides the raw material for professional growth. Reflection helps transform it into expertise.",
+    ].join("\n\n"),
+    key_insight:
+      "Effective teachers do not merely accumulate years of service. They continually refine their professional judgement.",
+    weekend_prompt: "A question for teachers",
+    question:
+      "What is one teaching practice that you have changed during the past year because you recognised that there was a more effective way to help students learn?",
+    closing_quote:
+      "Experience tells us what we have done. Reflection helps us understand what we should do differently.",
+    author: "Venugopal Bere",
+    hashtags: [
+      "FridayReflection",
+      "ReflectivePractice",
+      "TeacherExpertise",
+      "ContinuousProfessionalLearning",
+    ],
+    image_url: null,
+    image_alt: null,
+    related_article_id: null,
+    linkedin_url: null,
+    seo_description:
+      "Twenty years of teaching can mean twenty years of growth, or one year repeated. Reflection makes the difference. A Friday Reflection by Venugopal Bere.",
+    status: "approved",
+    publish_at: "2026-11-13T00:30:00.000Z",
+    updated_at: "2026-11-13T00:30:00.000Z",
+  },
+  {
+    id: "fallback-observation-or-inspection",
+    slug: "observation-or-inspection",
+    title: "Observation or Inspection?",
+    body_md: [
+      "When a school leader enters a classroom, what does the teacher experience?",
+      "Anxiety or opportunity?",
+      "Judgement or professional support?",
+      "Inspection or an invitation to improve?",
+      "The answer reveals something important about the school's professional culture.",
+      "Classroom observations should help educators understand instructional practices, recognise strengths, identify learning challenges and explore opportunities for improvement.",
+      "An observation that merely produces a score may fulfil an administrative requirement.",
+      "An observation that initiates reflection, coaching and meaningful instructional action can contribute to professional growth.",
+    ].join("\n\n"),
+    key_insight:
+      "The difference lies not simply in the observation rubric but in the purpose behind its use.",
+    weekend_prompt: "A question for school leaders",
+    question:
+      "After your most recent classroom observation, did the teacher leave the feedback conversation with greater clarity, confidence and a specific direction for improvement?",
+    closing_quote:
+      "Enter a classroom not merely to evaluate the teacher who is teaching today, but to help develop the teacher who will teach tomorrow.",
+    author: "Venugopal Bere",
+    hashtags: [
+      "FridayReflection",
+      "ClassroomObservation",
+      "InstructionalCoaching",
+      "TeacherDevelopment",
+    ],
+    image_url: null,
+    image_alt: null,
+    related_article_id: null,
+    linkedin_url: null,
+    seo_description:
+      "Does a classroom observation feel like inspection or an invitation to improve? A Friday Reflection for school leaders by Venugopal Bere.",
+    status: "approved",
+    publish_at: "2026-11-06T00:30:00.000Z",
+    updated_at: "2026-11-06T00:30:00.000Z",
+  },
+  {
+    id: "fallback-administering-or-leading",
+    slug: "administering-or-leading",
+    title: "Administering or Leading?",
+    body_md: [
+      "A school administrator ensures that the timetable functions, records are maintained, examinations are conducted and institutional procedures are followed.",
+      "An instructional leader goes further.",
+      "An instructional leader asks:",
+      "What are students learning?",
+      "How effectively are teachers teaching?",
+      "Where are learners struggling?",
+      "What professional support do teachers need?",
+      "Administrative efficiency keeps a school functioning. Instructional leadership helps it improve.",
+      "Both are necessary, but one cannot substitute for the other.",
+    ].join("\n\n"),
+    key_insight:
+      "The most meaningful contribution of a school leader is not merely maintaining institutional order but developing the professional capacity of those who influence student learning every day.",
+    weekend_prompt: "A question for school leaders",
+    question:
+      "How much of your working week is devoted to managing the school, and how much is devoted to improving teaching and learning?",
+    closing_quote:
+      "Administration keeps a school running. Instructional leadership determines how far it can progress.",
+    author: "Venugopal Bere",
+    hashtags: [
+      "FridayReflection",
+      "InstructionalLeadership",
+      "SchoolLeadership",
+      "AcademicExcellence",
+    ],
+    image_url: null,
+    image_alt: null,
+    related_article_id: null,
+    linkedin_url: null,
+    seo_description:
+      "Administration keeps a school running; instructional leadership helps it improve. A Friday Reflection for school leaders by Venugopal Bere.",
+    status: "approved",
+    publish_at: "2026-10-30T00:30:00.000Z",
+    updated_at: "2026-10-30T00:30:00.000Z",
+  },
+  {
+    id: "fallback-from-training-to-transformation",
+    slug: "from-training-to-transformation",
+    title: "From Training to Transformation",
+    body_md: [
+      "A teacher attends a workshop.",
+      "Learns a new strategy.",
+      "Returns to school with enthusiasm.",
+      "But gradually, familiar classroom routines take over.",
+      "What went wrong?",
+      "Perhaps the problem was not the quality of the training but the absence of opportunities to implement, reflect, receive feedback and refine.",
+      "Professional development should not end when the training programme concludes. That is precisely where its most important phase begins.",
+    ].join("\n\n"),
+    key_insight:
+      "The true value of a workshop is not measured by the number of participants, certificates distributed or hours completed. It is reflected in the changes that subsequently occur in classrooms.",
+    weekend_prompt: "A question for educators",
+    question:
+      "What is one instructional practice from your most recent training programme that has become a permanent part of your teaching?",
+    closing_quote:
+      "Training introduces possibilities. Sustained professional learning transforms practice.",
+    author: "Venugopal Bere",
+    hashtags: [
+      "FridayReflection",
+      "TeacherProfessionalDevelopment",
+      "ProfessionalLearning",
+      "ClassroomTransformation",
+    ],
+    image_url: null,
+    image_alt: null,
+    related_article_id: null,
+    linkedin_url: null,
+    seo_description:
+      "A workshop's value shows in what changes in classrooms afterwards, not in certificates or hours. A Friday Reflection by Venugopal Bere.",
+    status: "approved",
+    publish_at: "2026-10-23T00:30:00.000Z",
+    updated_at: "2026-10-23T00:30:00.000Z",
   },
 ];
 
