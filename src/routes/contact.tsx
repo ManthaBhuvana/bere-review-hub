@@ -1,4 +1,5 @@
 import { FrameLoader } from "@/components/site/Loaders";
+import { JotformEmbed } from "@/components/site/JotformEmbed";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHeader } from "../components/site/PageHeader";
@@ -138,17 +139,12 @@ function Contact() {
           </p>
 
           <div className="mt-6 overflow-hidden rounded-lg border border-border/60 bg-background">
-            <FrameLoader label="Loading the form…">
-              {(onLoad) => (
-                <iframe
-                  id="jotform-contact"
-                  title="Contact the Review"
-                  src={CONTACT_FORM_URL}
-                  onLoad={onLoad}
-                  className="h-[70vh] min-h-100 w-full border-0 md:min-h-130"
-                />
-              )}
-            </FrameLoader>
+            <JotformEmbed
+              id="jotform-contact"
+              title="Contact the Review"
+              src={CONTACT_FORM_URL}
+              className="h-[70vh] min-h-100 w-full border-0 md:min-h-130"
+            />
           </div>
         </div>
 

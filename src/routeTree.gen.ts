@@ -15,6 +15,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CurrentIssueRouteImport } from './routes/current-issue'
 import { Route as ForContributorsRouteImport } from './routes/for-contributors'
 import { Route as FrameworksRouteImport } from './routes/frameworks'
+import { Route as LegalNoticeRouteImport } from './routes/legal-notice'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as PublicationsRouteImport } from './routes/publications'
 import { Route as ResourcesRouteImport } from './routes/resources'
@@ -22,6 +23,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SpeakingRouteImport } from './routes/speaking'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ThankYouRouteImport } from './routes/thank-you'
+import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as ArticlesIndexRouteImport } from './routes/articles.index'
 import { Route as ArticlesSlugRouteImport } from './routes/articles.$slug'
@@ -61,6 +63,11 @@ const FrameworksRoute = FrameworksRouteImport.update({
   path: '/frameworks',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LegalNoticeRoute = LegalNoticeRouteImport.update({
+  id: '/legal-notice',
+  path: '/legal-notice',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   id: '/privacy-policy',
   path: '/privacy-policy',
@@ -94,6 +101,11 @@ const TermsRoute = TermsRouteImport.update({
 const ThankYouRoute = ThankYouRouteImport.update({
   id: '/thank-you',
   path: '/thank-you',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UnsubscribeRoute = UnsubscribeRouteImport.update({
+  id: '/unsubscribe',
+  path: '/unsubscribe',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -145,6 +157,7 @@ export interface FileRoutesByFullPath {
   '/current-issue': typeof CurrentIssueRoute
   '/for-contributors': typeof ForContributorsRoute
   '/frameworks': typeof FrameworksRoute
+  '/legal-notice': typeof LegalNoticeRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/publications': typeof PublicationsRoute
   '/resources': typeof ResourcesRoute
@@ -152,6 +165,7 @@ export interface FileRoutesByFullPath {
   '/speaking': typeof SpeakingRoute
   '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/frameworks/professional-learning-framework': typeof FrameworksProfessionalLearningFrameworkRoute
   '/friday-reflection/$slug': typeof FridayReflectionSlugRoute
@@ -168,6 +182,7 @@ export interface FileRoutesByTo {
   '/current-issue': typeof CurrentIssueRoute
   '/for-contributors': typeof ForContributorsRoute
   '/frameworks': typeof FrameworksRoute
+  '/legal-notice': typeof LegalNoticeRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/publications': typeof PublicationsRoute
   '/resources': typeof ResourcesRoute
@@ -175,6 +190,7 @@ export interface FileRoutesByTo {
   '/speaking': typeof SpeakingRoute
   '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/frameworks/professional-learning-framework': typeof FrameworksProfessionalLearningFrameworkRoute
   '/friday-reflection/$slug': typeof FridayReflectionSlugRoute
@@ -192,6 +208,7 @@ export interface FileRoutesById {
   '/current-issue': typeof CurrentIssueRoute
   '/for-contributors': typeof ForContributorsRoute
   '/frameworks': typeof FrameworksRoute
+  '/legal-notice': typeof LegalNoticeRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/publications': typeof PublicationsRoute
   '/resources': typeof ResourcesRoute
@@ -199,6 +216,7 @@ export interface FileRoutesById {
   '/speaking': typeof SpeakingRoute
   '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/frameworks_/professional-learning-framework': typeof FrameworksProfessionalLearningFrameworkRoute
   '/friday-reflection/$slug': typeof FridayReflectionSlugRoute
@@ -217,6 +235,7 @@ export interface FileRouteTypes {
     | '/current-issue'
     | '/for-contributors'
     | '/frameworks'
+    | '/legal-notice'
     | '/privacy-policy'
     | '/publications'
     | '/resources'
@@ -224,6 +243,7 @@ export interface FileRouteTypes {
     | '/speaking'
     | '/terms'
     | '/thank-you'
+    | '/unsubscribe'
     | '/articles/$slug'
     | '/frameworks/professional-learning-framework'
     | '/friday-reflection/$slug'
@@ -240,6 +260,7 @@ export interface FileRouteTypes {
     | '/current-issue'
     | '/for-contributors'
     | '/frameworks'
+    | '/legal-notice'
     | '/privacy-policy'
     | '/publications'
     | '/resources'
@@ -247,6 +268,7 @@ export interface FileRouteTypes {
     | '/speaking'
     | '/terms'
     | '/thank-you'
+    | '/unsubscribe'
     | '/articles/$slug'
     | '/frameworks/professional-learning-framework'
     | '/friday-reflection/$slug'
@@ -263,6 +285,7 @@ export interface FileRouteTypes {
     | '/current-issue'
     | '/for-contributors'
     | '/frameworks'
+    | '/legal-notice'
     | '/privacy-policy'
     | '/publications'
     | '/resources'
@@ -270,6 +293,7 @@ export interface FileRouteTypes {
     | '/speaking'
     | '/terms'
     | '/thank-you'
+    | '/unsubscribe'
     | '/articles/$slug'
     | '/frameworks_/professional-learning-framework'
     | '/friday-reflection/$slug'
@@ -287,6 +311,7 @@ export interface RootRouteChildren {
   CurrentIssueRoute: typeof CurrentIssueRoute
   ForContributorsRoute: typeof ForContributorsRoute
   FrameworksRoute: typeof FrameworksRoute
+  LegalNoticeRoute: typeof LegalNoticeRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   PublicationsRoute: typeof PublicationsRoute
   ResourcesRoute: typeof ResourcesRoute
@@ -294,6 +319,7 @@ export interface RootRouteChildren {
   SpeakingRoute: typeof SpeakingRoute
   TermsRoute: typeof TermsRoute
   ThankYouRoute: typeof ThankYouRoute
+  UnsubscribeRoute: typeof UnsubscribeRoute
   ArticlesSlugRoute: typeof ArticlesSlugRoute
   FrameworksProfessionalLearningFrameworkRoute: typeof FrameworksProfessionalLearningFrameworkRoute
   FridayReflectionSlugRoute: typeof FridayReflectionSlugRoute
@@ -348,6 +374,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FrameworksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/legal-notice': {
+      id: '/legal-notice'
+      path: '/legal-notice'
+      fullPath: '/legal-notice'
+      preLoaderRoute: typeof LegalNoticeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy-policy': {
       id: '/privacy-policy'
       path: '/privacy-policy'
@@ -395,6 +428,13 @@ declare module '@tanstack/react-router' {
       path: '/thank-you'
       fullPath: '/thank-you'
       preLoaderRoute: typeof ThankYouRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/unsubscribe': {
+      id: '/unsubscribe'
+      path: '/unsubscribe'
+      fullPath: '/unsubscribe'
+      preLoaderRoute: typeof UnsubscribeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -463,6 +503,7 @@ const rootRouteChildren: RootRouteChildren = {
   CurrentIssueRoute: CurrentIssueRoute,
   ForContributorsRoute: ForContributorsRoute,
   FrameworksRoute: FrameworksRoute,
+  LegalNoticeRoute: LegalNoticeRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   PublicationsRoute: PublicationsRoute,
   ResourcesRoute: ResourcesRoute,
@@ -470,6 +511,7 @@ const rootRouteChildren: RootRouteChildren = {
   SpeakingRoute: SpeakingRoute,
   TermsRoute: TermsRoute,
   ThankYouRoute: ThankYouRoute,
+  UnsubscribeRoute: UnsubscribeRoute,
   ArticlesSlugRoute: ArticlesSlugRoute,
   FrameworksProfessionalLearningFrameworkRoute:
     FrameworksProfessionalLearningFrameworkRoute,

@@ -29,7 +29,10 @@ export function CookieBanner() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (readChoice() === null) setOpen(true);
+    // Visitors whose browser sends Global Privacy Control have already said no,
+    // so they are not asked; "Cookie settings" still lets them change it.
+    const gpc = (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl;
+    if (readChoice() === null && gpc !== true) setOpen(true);
     const reopen = () => setOpen(true);
     window.addEventListener("open-cookie-settings", reopen);
     return () => window.removeEventListener("open-cookie-settings", reopen);
@@ -57,8 +60,8 @@ export function CookieBanner() {
     >
       <div className="container-editorial flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm leading-relaxed text-foreground/80">
-          We use Google Analytics cookies to understand how the site is read. No advertising
-          cookies.{" "}
+          With your permission, we use Google Analytics cookies to count visits and see which pages
+          are read. Nothing is loaded until you choose. No advertising cookies.{" "}
           <Link to="/privacy-policy" className="underline underline-offset-2 hover:text-primary">
             Privacy Policy
           </Link>

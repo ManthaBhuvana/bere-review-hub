@@ -2,7 +2,10 @@ import { TypingDots } from "@/components/site/Loaders";
 import { useRef, useState } from "react";
 import { useCloseOnBack } from "@/hooks/use-close-on-back";
 import { MessageCircle, X, Send } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
+
+const CHAT_CONSENT_KEY = "chat-consent";
 
 export function Chatbot() {
   const [open, setOpen] = useState(false);
@@ -13,6 +16,24 @@ export function Chatbot() {
     },
   ]);
   const [input, setInput] = useState("");
+  // Nothing typed here is sent anywhere until the visitor has read the notice
+  // and pressed "Agree and start" (California CIPA s.631, GDPR, DPDP). The
+  // choice lasts for this browser tab only.
+  const [agreed, setAgreed] = useState(() => {
+    try {
+      return sessionStorage.getItem(CHAT_CONSENT_KEY) === "yes";
+    } catch {
+      return false;
+    }
+  });
+  const agree = () => {
+    try {
+      sessionStorage.setItem(CHAT_CONSENT_KEY, "yes");
+    } catch {
+      /* storage unavailable: consent applies until the chat is closed */
+    }
+    setAgreed(true);
+  };
   const [loading, setLoading] = useState(false);
 
   // Back gesture / Escape closes the chat instead of leaving the page.
@@ -52,7 +73,7 @@ export function Chatbot() {
 
   const send = async () => {
     const t = input.trim();
-    if (!t || loading) return;
+    if (!t || loading || !agreed) return;
 
     setMessages((m) => [...m, { role: "user", text: t }]);
     setInput("");
@@ -139,31 +160,52 @@ export function Chatbot() {
               </div>
             )}
           </div>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              send();
-            }}
-            className="on-ink flex items-center gap-2 border-t border-border bg-ink p-3"
-          >
-            <input
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder="Type your question…"
-              aria-label="Your question"
-              enterKeyHint="send"
-              disabled={loading}
-              className="flex-1 rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none disabled:opacity-60"
-            />
-            <button
-              type="submit"
-              aria-label="Send"
-              disabled={loading}
-              className="grid h-9 w-9 place-items-center rounded-full bg-primary text-primary-foreground hover:bg-crimson-glow disabled:opacity-60"
+          {!agreed ? (
+            <div className="on-ink border-t border-border bg-ink p-4 text-sm leading-relaxed">
+              <p className="text-foreground/85">
+                Your questions are sent to an AI service, which generates the answers, and may be
+                kept for a short time to run and improve this chat. Please do not type personal
+                details. See the{" "}
+                <Link to="/privacy-policy" hash="chat" className="text-primary underline">
+                  Privacy Policy
+                </Link>
+                .
+              </p>
+              <button
+                type="button"
+                onClick={agree}
+                className="mt-3 w-full rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-crimson-glow"
+              >
+                Agree and start
+              </button>
+            </div>
+          ) : (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                send();
+              }}
+              className="on-ink flex items-center gap-2 border-t border-border bg-ink p-3"
             >
-              <Send className="h-4 w-4" />
-            </button>
-          </form>
+              <input
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="Type your question…"
+                aria-label="Your question"
+                enterKeyHint="send"
+                disabled={loading}
+                className="flex-1 rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none disabled:opacity-60"
+              />
+              <button
+                type="submit"
+                aria-label="Send"
+                disabled={loading}
+                className="grid h-9 w-9 place-items-center rounded-full bg-primary text-primary-foreground hover:bg-crimson-glow disabled:opacity-60"
+              >
+                <Send className="h-4 w-4" />
+              </button>
+            </form>
+          )}
         </div>
       ) : (
         <button

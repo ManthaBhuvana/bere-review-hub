@@ -197,12 +197,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
       { rel: "manifest", href: "/site.webmanifest" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Source+Sans+3:wght@300;400;500;600;700&display=swap",
-      },
     ],
     scripts: [
       {
@@ -214,6 +208,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           var c = null; try { c = localStorage.getItem('cookie-consent'); } catch (e) {}
+          // Global Privacy Control: with no choice saved, a browser privacy signal counts as "Decline".
+          if (c === null && navigator.globalPrivacyControl === true) c = 'denied';
           gtag('consent', 'default', {
             analytics_storage: c === 'granted' ? 'granted' : 'denied',
             ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'

@@ -1,6 +1,6 @@
 import { Spinner } from "@/components/site/Loaders";
 import { useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { NEWSLETTER_CONSENT_TEXT, subscribeToNewsletter } from "@/lib/newsletter";
 import { trackNewsletterSignup } from "@/lib/analytics";
 
 export function SubscribeForm({
@@ -18,14 +18,13 @@ export function SubscribeForm({
     if (!email.trim()) return;
     setStatus("loading");
 
-    const { error } = await supabase.from("subscribers").insert({ email });
-
-    // Postgres 23505 = unique constraint violation, i.e. already subscribed — treat as success
-    if (error && error.code !== "23505") {
+    try {
+      await subscribeToNewsletter(email, location);
+    } catch {
       setStatus("error");
       return;
     }
-    if (!error) trackNewsletterSignup(location);
+    trackNewsletterSignup(location);
     setStatus("success");
     setEmail("");
   };
@@ -59,7 +58,7 @@ export function SubscribeForm({
         </button>
       </form>
       <p className="mt-2 text-xs text-muted-foreground">
-        We use your email only to send new issues. Unsubscribe any time.{" "}
+        By subscribing: {NEWSLETTER_CONSENT_TEXT}{" "}
         <a href="/privacy-policy" className="underline underline-offset-2 hover:text-primary">
           Privacy Policy
         </a>

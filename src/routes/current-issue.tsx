@@ -1,4 +1,4 @@
-import { FrameLoader } from "@/components/site/Loaders";
+import { JotformEmbed } from "@/components/site/JotformEmbed";
 import { blurStyle } from "@/lib/blur-placeholders";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
@@ -183,17 +183,12 @@ function CurrentIssue() {
           </p>
 
           <div className="mt-6 overflow-hidden rounded-lg border border-border/60 bg-background">
-            <FrameLoader label="Loading the submission form…">
-              {(onLoad) => (
-                <iframe
-                  id="jotform-submit-article"
-                  title="Submit an Article"
-                  src={SUBMISSION_FORM_URL}
-                  onLoad={onLoad}
-                  className="h-[70vh] min-h-125 w-full border-0 md:min-h-175"
-                />
-              )}
-            </FrameLoader>
+            <JotformEmbed
+              id="jotform-submit-article"
+              title="Submit an Article"
+              src={SUBMISSION_FORM_URL}
+              className="h-[70vh] min-h-125 w-full border-0 md:min-h-175"
+            />
           </div>
         </div>
       </section>

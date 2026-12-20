@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Linkedin, Youtube, Mail, MapPin, Phone } from "lucide-react";
 import { Crest } from "./Crest";
-import { supabase } from "@/integrations/supabase/client";
+import { NEWSLETTER_CONSENT_TEXT, subscribeToNewsletter } from "@/lib/newsletter";
 import {
   CONTACT_EMAIL,
   COPYRIGHT_NOTICE,
@@ -26,9 +26,9 @@ export function SiteFooter() {
 
     setStatus("loading");
 
-    const { error } = await supabase.from("subscribers").insert({ email });
-
-    if (error && error.code !== "23505") {
+    try {
+      await subscribeToNewsletter(email, "footer");
+    } catch {
       setStatus("error");
       return;
     }
@@ -118,7 +118,7 @@ export function SiteFooter() {
               )}
 
               <p className="mt-2 text-[11px] leading-relaxed text-foreground/50">
-                By subscribing you agree to our{" "}
+                By subscribing: {NEWSLETTER_CONSENT_TEXT}{" "}
                 <Link to="/privacy-policy" className="underline hover:text-primary">
                   Privacy Policy
                 </Link>
@@ -216,6 +216,18 @@ export function SiteFooter() {
 
             <Link to="/terms" className="transition-colors duration-200 hover:text-primary">
               Terms of Use
+            </Link>
+
+            <span aria-hidden="true" className="h-3 w-px bg-border" />
+
+            <Link to="/legal-notice" className="transition-colors duration-200 hover:text-primary">
+              Legal Notice
+            </Link>
+
+            <span aria-hidden="true" className="h-3 w-px bg-border" />
+
+            <Link to="/unsubscribe" className="transition-colors duration-200 hover:text-primary">
+              Unsubscribe
             </Link>
 
             <span aria-hidden="true" className="h-3 w-px bg-border" />
