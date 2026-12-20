@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { PageHeader } from "../components/site/PageHeader";
 import { FRAMEWORK_DESCRIPTOR, FrameworkCycle } from "../components/site/FrameworkCycle";
-import { Search, Target, Users, Download } from "lucide-react";
+import { Download } from "lucide-react";
 import { SITE_SHORT_NAME } from "@/lib/site";
 import { seo } from "@/lib/seo";
 
@@ -67,70 +67,44 @@ function Frameworks() {
     <>
       {/* Page Header */}
       <PageHeader
-        eyebrow="Practice-Informed Frameworks & Tools"
         title="Frameworks"
         lead="Practice-informed frameworks and tools developed from research and school-leadership practice, for professional learning, policy alignment, reflection, and leadership growth."
       />
 
       {/* Featured Framework */}
       <section className="container-editorial mt-12">
-        <div className="on-ink overflow-hidden rounded-2xl border border-primary/30 bg-ink">
-          <div className="grid gap-0">
-            {/* Framework Introduction */}
-            <div className="p-8 md:p-12">
-              <div className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
-                Featured Framework
-              </div>
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center">
+          <div>
+            <h2 className="font-serif text-4xl leading-tight text-foreground md:text-5xl">
+              The Bere Professional Learning Framework
+            </h2>
 
-              <h2 className="mt-3 font-serif text-4xl leading-tight text-foreground md:text-5xl">
-                The Bere Professional Learning Framework
-              </h2>
+            <p className="mt-5 text-base leading-relaxed text-foreground/90">
+              A {FRAMEWORK_DESCRIPTOR} connecting teacher professional learning with continuous
+              school improvement through eight interconnected stages. The cycle then continues:
+              Continuous School Improvement feeds back into School Vision.
+            </p>
 
-              <p className="mt-5 text-base leading-relaxed text-foreground/90">
-                A {FRAMEWORK_DESCRIPTOR} connecting teacher professional learning with continuous
-                school improvement through eight interconnected stages. The cycle then continues:
-                Continuous School Improvement feeds back into School Vision.
-              </p>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              It rests on three commitments: research should shape practice, people should be
+              developed before they are deployed, and student learning is the measure of success.
+            </p>
 
-              {/* Three Principles */}
-              <dl className="mt-8 grid gap-6 border-t border-border pt-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-border">
-                {[
-                  { title: "Evidence-Informed", description: "Research shapes practice" },
-                  { title: "People First", description: "Develop before deploy" },
-                  { title: "Student Learning", description: "The measure of success" },
-                ].map(({ title, description }) => (
-                  <div key={title} className="sm:px-6 sm:first:pl-0">
-                    <dt className="font-serif text-lg text-foreground">{title}</dt>
-                    <dd className="mt-1 text-sm text-muted-foreground">{description}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-
-            {/* Framework Diagram — the eight-stage cycle */}
-            <div className="border-t border-border px-4 pb-6 pt-8 md:px-12">
-              <div className="text-xs font-semibold uppercase tracking-[0.3em] text-primary md:px-0">
-                Framework Diagram
-              </div>
-              <FrameworkCycle />
-              <div className="text-center">
-                <Link
-                  to="/frameworks/professional-learning-framework"
-                  className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90"
-                >
-                  Explore the framework
-                </Link>
-              </div>
-            </div>
+            <Link
+              to="/frameworks/professional-learning-framework"
+              className="mt-6 inline-flex items-center rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-crimson-glow"
+            >
+              Explore the framework
+            </Link>
           </div>
+
+          <FrameworkCycle />
         </div>
 
         {/* Editorial pillars — kept distinct from the framework */}
-        <div className="mt-6 rounded-2xl border border-border bg-card p-6 md:p-8">
-          <div className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
-            Editorial Pillars of the Review
-          </div>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+        <div className="mt-12 border-t border-border pt-6">
+          <h3 className="font-serif text-lg text-foreground">Editorial pillars of the Review</h3>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
             <span className="font-semibold text-foreground">
               Research, Policy, Leadership and Practice
             </span>{" "}
@@ -144,16 +118,12 @@ function Frameworks() {
       {/* Alignment with National Frameworks */}
       <section className="container-editorial mt-16">
         <div className="mb-6">
-          <div className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
-            Alignment
-          </div>
-
           <h2 className="mt-2 font-serif text-3xl text-foreground md:text-4xl">
             Working with national frameworks
           </h2>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-x-10 gap-y-10 md:grid-cols-2">
           {[
             {
               title: "NEP 2020",
@@ -168,25 +138,23 @@ function Frameworks() {
               points: ["Learning Standards", "Pedagogical Practices", "School Culture"],
             },
           ].map((card) => (
-            <div key={card.title} className="rounded-2xl border border-border bg-card p-8 red-glow">
+            <div key={card.title} className="border-t border-border pt-6">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
                 <h3 className="font-serif text-2xl text-foreground">{card.title}</h3>
 
-                <span className="text-xs uppercase tracking-widest text-primary">{card.sub}</span>
+                <span className="text-sm text-muted-foreground">{card.sub}</span>
               </div>
 
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{card.body}</p>
 
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {card.points.map((point) => (
-                  <li
-                    key={point}
-                    className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
-                  >
-                    {point}
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-3 text-sm text-foreground/85">
+                <span className="font-semibold">Focus areas:</span>{" "}
+                {card.points
+                  .join(", ")
+                  .toLowerCase()
+                  .replace(/^./, (c) => c.toUpperCase())}
+                .
+              </p>
             </div>
           ))}
         </div>
@@ -195,10 +163,6 @@ function Frameworks() {
       {/* Framework Toolkit */}
       <section className="container-editorial mt-16 mb-8">
         <div className="mb-6">
-          <div className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
-            Framework Toolkit
-          </div>
-
           <h2 className="mt-2 font-serif text-3xl text-foreground md:text-4xl">
             Self-assessment tools for leaders
           </h2>
@@ -208,15 +172,12 @@ function Frameworks() {
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-x-10 gap-y-10 md:grid-cols-2">
           {POSTERS.map((poster) => {
             const frameworkLink = FRAMEWORK_LINKS[poster.title];
 
             return (
-              <div
-                key={poster.title}
-                className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 red-glow"
-              >
+              <div key={poster.title} className="flex h-full flex-col border-t border-border pt-6">
                 <h3 className="font-serif text-xl text-foreground">{poster.title}</h3>
 
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
@@ -244,7 +205,7 @@ function Frameworks() {
                   {frameworkLink ? (
                     <a
                       href={frameworkLink}
-                      className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+                      className="inline-flex items-center gap-2 rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
                     >
                       View Framework
                       <span className="sr-only">: {poster.title}</span>
@@ -254,7 +215,7 @@ function Frameworks() {
                       href={poster.img}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+                      className="inline-flex items-center gap-2 rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
                     >
                       View Framework
                       <span className="sr-only">: {poster.title}</span>
@@ -264,7 +225,7 @@ function Frameworks() {
                   <a
                     href={poster.img}
                     download
-                    className="inline-flex items-center gap-2 rounded-full border border-primary/40 px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                    className="inline-flex items-center gap-2 rounded-md border border-primary/40 px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
                   >
                     <Download className="h-3.5 w-3.5" />
                     Download
@@ -279,7 +240,7 @@ function Frameworks() {
 
       {/* Annual Professional Learning Calendar */}
       <section className="container-editorial mb-20">
-        <div className="rounded-2xl border border-border bg-card p-6 red-glow">
+        <div className="border-t border-border pt-6">
           <h3 className="font-serif text-xl text-foreground">
             Annual Professional Learning Calendar
           </h3>
@@ -292,7 +253,7 @@ function Frameworks() {
           <a
             href="/images/framework/annual-pl-calendar.webp"
             download
-            className="mt-4 inline-flex items-center gap-2 rounded-full border border-primary/40 px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+            className="mt-4 inline-flex items-center gap-2 rounded-md border border-primary/40 px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
           >
             <Download className="h-3.5 w-3.5" />
             Download

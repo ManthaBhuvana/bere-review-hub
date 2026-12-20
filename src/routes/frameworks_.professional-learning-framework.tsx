@@ -4,7 +4,7 @@
 // /frameworks route (which has no <Outlet />, so a nested page would never show).
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowLeft, Check, Copy, Download } from "lucide-react";
+import { Check, Copy, Download } from "lucide-react";
 import { PageHeader } from "../components/site/PageHeader";
 import {
   BERE_PLF_STAGES,
@@ -70,7 +70,7 @@ function CiteButton() {
           // Clipboard unavailable — citation remains visible for manual copying.
         }
       }}
-      className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-foreground/80 hover:border-primary hover:text-primary"
+      className="mt-3 inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-foreground/80 hover:border-primary hover:text-primary"
     >
       {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
       {copied ? "Copied" : "Copy citation"}
@@ -82,16 +82,14 @@ function ProfessionalLearningFramework() {
   return (
     <>
       <PageHeader
-        eyebrow={FRAMEWORK_DESCRIPTOR}
         title="The Bere Professional Learning Framework"
         lead="Eight interconnected stages connecting teacher professional learning with continuous school improvement, in a continuous cycle in which Continuous School Improvement feeds back into School Vision."
       >
         <Link
           to="/frameworks"
-          className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary hover:underline"
+          className="text-sm font-semibold text-primary underline-offset-4 hover:underline"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Back to Frameworks
+          All frameworks
         </Link>
       </PageHeader>
 
@@ -126,14 +124,14 @@ function ProfessionalLearningFramework() {
         {/* Diagram */}
         <div id="diagram" className="scroll-mt-24">
           <h2 className="font-serif text-2xl text-foreground">Diagram</h2>
-          <div className="on-ink mt-4 max-w-3xl overflow-hidden rounded-2xl border border-primary/40 bg-ink">
+          <div className="on-ink mt-4 max-w-3xl overflow-hidden rounded-xl bg-ink">
             <FrameworkCycle svgId="plf-diagram" />
           </div>
         </div>
 
         {/* Editorial pillars — kept distinct from the framework */}
         <div id="editorial-pillars" className="scroll-mt-24">
-          <div className="max-w-3xl rounded-2xl border border-border bg-card p-6">
+          <div className="max-w-3xl border-t border-border pt-6">
             <h2 className="font-serif text-xl text-foreground">The Review’s editorial pillars</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               <span className="font-semibold text-foreground">
@@ -173,19 +171,10 @@ function ProfessionalLearningFramework() {
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
             Schools typically apply the framework in five overlapping steps:
           </p>
-          <ol className="mt-5 max-w-3xl space-y-4">
-            {APPLICATION_STEPS.map((step, i) => (
-              <li
-                key={step.title}
-                className="flex gap-4 rounded-xl border border-border bg-card p-4"
-              >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
-                  {i + 1}
-                </span>
-                <div>
-                  <div className="text-sm font-semibold text-foreground">{step.title}</div>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
-                </div>
+          <ol className="mt-4 max-w-3xl list-decimal space-y-3 pl-5 marker:text-muted-foreground">
+            {APPLICATION_STEPS.map((step) => (
+              <li key={step.title} className="pl-1 text-sm leading-relaxed text-muted-foreground">
+                <span className="font-semibold text-foreground">{step.title}.</span> {step.body}
               </li>
             ))}
           </ol>
@@ -217,7 +206,7 @@ function ProfessionalLearningFramework() {
         {/* Download & Cite */}
         <div
           id="download-cite"
-          className="rounded-2xl border border-border bg-card p-6 md:flex md:items-start md:justify-between md:gap-8"
+          className="border-t border-border pt-6 md:flex md:items-start md:justify-between md:gap-8"
         >
           <div>
             <button
@@ -232,9 +221,7 @@ function ProfessionalLearningFramework() {
           </div>
 
           <div className="mt-6 md:mt-0">
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-primary">
-              How to Cite
-            </h3>
+            <h3 className="text-sm font-semibold text-foreground">How to cite</h3>
             <p className="mt-1 max-w-md text-sm text-muted-foreground">{CITATION}</p>
             <CiteButton />
           </div>

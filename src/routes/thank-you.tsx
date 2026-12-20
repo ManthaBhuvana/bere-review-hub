@@ -18,12 +18,13 @@ function ThankYou() {
   return (
     <>
       <PageHeader
-        eyebrow="Message received"
         title="Thank you for writing"
         lead="Your message has reached us. We usually reply within two working days."
       />
       <section className="container-editorial mb-20 mt-10 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-        <p>While you wait, you may like to read the current issue or browse the resource library.</p>
+        <p>
+          While you wait, you may like to read the current issue or browse the resource library.
+        </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             to="/current-issue"

@@ -19,7 +19,6 @@ function Terms() {
   return (
     <>
       <PageHeader
-        eyebrow="Legal"
         title="Terms of Use"
         lead="Please read these terms before using this website. Last updated: October 2026."
       />
@@ -36,9 +35,9 @@ function Terms() {
         <div>
           <h2 className="font-serif text-xl text-foreground">Use of content</h2>
           <p className="mt-3">
-            The material is provided for educational and professional-learning purposes. It
-            reflects the author's views and practice-informed frameworks, and is not a substitute
-            for official guidance from regulatory bodies.
+            The material is provided for educational and professional-learning purposes. It reflects
+            the author's views and practice-informed frameworks, and is not a substitute for
+            official guidance from regulatory bodies.
           </p>
         </div>
 

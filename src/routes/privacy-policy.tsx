@@ -44,7 +44,6 @@ function PrivacyPolicy() {
   return (
     <>
       <PageHeader
-        eyebrow="Legal"
         title="Privacy Policy"
         lead="How this website collects, uses and protects your information. Last updated: 29 November 2026."
       />
@@ -52,8 +51,8 @@ function PrivacyPolicy() {
       <section className="container-editorial mb-20 mt-10 max-w-3xl space-y-8 text-sm leading-relaxed text-muted-foreground">
         <Section title="Who we are">
           <p>
-            {SITE_NAME} is published by {FOUNDER_NAME}, {ADDRESS_LINE}. We decide how your
-            personal data is used on this website. Contact: <Email />, {BUSINESS_PHONE}.
+            {SITE_NAME} is published by {FOUNDER_NAME}, {ADDRESS_LINE}. We decide how your personal
+            data is used on this website. Contact: <Email />, {BUSINESS_PHONE}.
           </p>
           <p>
             This policy is written to meet India's Digital Personal Data Protection Act, 2023 and
@@ -192,9 +191,9 @@ function PrivacyPolicy() {
 
         <Section title="Security">
           <p>
-            Data is sent over encrypted connections (HTTPS). Access to stored data is limited to
-            the editorial team and protected by passwords and database access rules. If a breach
-            affects your data, we will inform you as the law requires.
+            Data is sent over encrypted connections (HTTPS). Access to stored data is limited to the
+            editorial team and protected by passwords and database access rules. If a breach affects
+            your data, we will inform you as the law requires.
           </p>
         </Section>
 

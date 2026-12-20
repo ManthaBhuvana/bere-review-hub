@@ -49,7 +49,7 @@
   --background: oklch(0.99 0.002 250);       /* white, faint cool tint */
   --foreground: oklch(0.22 0.02 255);         /* near-black oxford ink text */
   --ink: oklch(0.20 0.07 255);                /* Oxford Blue — dark panel surface */
-  --ash: oklch(0.97 0.015 85);                /* pale gold parchment surface */
+  --ash: oklch(0.965 0.006 255);              /* pale cool grey surface */
   --ash-foreground: oklch(0.22 0.02 255);     /* dark text on ash */
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.22 0.02 255);
@@ -64,7 +64,7 @@
   --secondary-foreground: oklch(0.22 0.02 255);
   --muted: oklch(0.95 0.01 255);
   --muted-foreground: oklch(0.45 0.02 255);
-  --accent: oklch(0.94 0.03 85);              /* pale gold tint */
+  --accent: oklch(0.95 0.008 255);            /* pale cool grey tint */
   --accent-foreground: oklch(0.22 0.02 255);
   --destructive: oklch(0.55 0.2 25);          /* error/destructive only — not a brand colour */
   --destructive-foreground: oklch(0.98 0.005 90);
@@ -172,14 +172,6 @@
   }
 }
 
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@utility animate-fade-up {
-  animation: fade-up 0.7s ease-out both;
-}
-
 /* Accessibility: gold text on light backgrounds was 2:1 contrast. These rules sit
    outside @layer so they win over Tailwind's utilities. Inside dark (navy)
    panels --gold-text is the bright gold again (see .on-ink / .bg-ink above). */
@@ -263,7 +255,6 @@ kbd {
   ::view-transition-new(root) {
     animation: none;
   }
-  .animate-fade-up,
   .skeleton {
     animation: none;
   }

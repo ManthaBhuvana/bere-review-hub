@@ -1,16 +1,13 @@
 import { blurStyle } from "@/lib/blur-placeholders";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Award, BookOpen, Building2, GraduationCap, Users } from "lucide-react";
 import {
-  Award,
-  BookOpen,
-  Building2,
-  Camera,
-  GraduationCap,
-  Search,
-  Target,
-  Users,
-} from "lucide-react";
-import { FOUNDER_NAME, FOUNDER_TITLE, LINKEDIN_URL, BUSINESS_PROFILE_URL,SITE_SHORT_NAME } from "@/lib/site";
+  FOUNDER_NAME,
+  FOUNDER_TITLE,
+  LINKEDIN_URL,
+  BUSINESS_PROFILE_URL,
+  SITE_SHORT_NAME,
+} from "@/lib/site";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
@@ -26,7 +23,6 @@ export const Route = createFileRoute("/about")({
       path: "/about",
     }),
 });
-
 
 const TRAINING_PHOTOS = [
   {
@@ -117,7 +113,7 @@ function About() {
         {/* Sidebar */}
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
           {/* Author Image */}
-          <div className="overflow-hidden rounded-2xl border border-border bg-card">
+          <div className="overflow-hidden rounded-lg">
             <div className="relative aspect-3/4 w-full overflow-hidden bg-ink">
               <img
                 src="/about-venugopal-bere.webp"
@@ -129,67 +125,47 @@ function About() {
               />
 
               <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink via-ink/70 to-transparent p-5 pt-10">
-                <div className="font-serif text-lg font-semibold text-white">
-                  {FOUNDER_NAME}
-                </div>
+                <div className="font-serif text-lg font-semibold text-white">{FOUNDER_NAME}</div>
 
-                <div className="text-[11px] font-semibold uppercase tracking-widest text-[oklch(0.82_0.13_85)]">
-                  {FOUNDER_TITLE}
-                </div>
+                <div className="text-sm text-white/80">{FOUNDER_TITLE}</div>
               </div>
             </div>
           </div>
 
           {/* Credentials */}
-          <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
-            {CREDENTIALS.map(({ icon: I, label, sub }) => (
-              <li
-                key={label}
-                className="flex items-center gap-4 p-4"
-              >
-
+          <ul className="divide-y divide-border border-y border-border">
+            {CREDENTIALS.map(({ label, sub }) => (
+              <li key={label} className="py-3">
                 <div className="min-w-0">
-                  <div className="truncate text-sm font-semibold text-foreground">
-                    {label}
-                  </div>
+                  <div className="truncate text-sm font-semibold text-foreground">{label}</div>
 
-                  <div className="truncate text-xs text-muted-foreground">
-                    {sub}
-                  </div>
+                  <div className="truncate text-xs text-muted-foreground">{sub}</div>
                 </div>
               </li>
             ))}
           </ul>
 
           {/* LinkedIn */}
-          <div className="on-ink rounded-2xl border border-primary/40 bg-ink p-5 text-center">
-            <div className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">
-              Connect With Me
-            </div>
-
-            <p className="mt-2 text-xs text-muted-foreground">
-              View my professional profile, publications, and educational
-              initiatives on LinkedIn.
+          <div>
+            <h2 className="text-sm font-semibold text-foreground">LinkedIn</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Professional profile, publications and educational initiatives.
             </p>
-
             <a
               href={LINKEDIN_URL}
               target="_blank"
               rel="noreferrer"
-              className="mt-4 inline-block break-all rounded-full bg-primary px-3 py-2 text-[11px] font-semibold text-primary-foreground hover:bg-crimson-glow"
+              className="mt-2 inline-block break-all text-sm font-semibold text-primary underline-offset-4 hover:underline"
             >
               linkedin.com/in/bere-venu-gopal-lordven111
             </a>
           </div>
 
           {/* Full Profile */}
-          <div className="rounded-2xl border border-border bg-card p-5 text-center">
-            <div className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">
-              Full Profile
-            </div>
-            <p className="mt-2 text-xs text-muted-foreground">
-              Download a printable profile summarising credentials, philosophy,
-              and contact details.
+          <div className="border-t border-border pt-6">
+            <h2 className="text-sm font-semibold text-foreground">Full profile</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Download a printable profile summarising credentials, philosophy, and contact details.
             </p>
 
             <a
@@ -197,7 +173,7 @@ function About() {
               download
               target="_blank"
               rel="noreferrer"
-              className="mt-4 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-crimson-glow"
+              className="mt-4 inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-crimson-glow"
             >
               Download PDF Profile
             </a>
@@ -207,130 +183,96 @@ function About() {
         {/* Main Content */}
         <article className="min-w-0">
           {/* Header */}
-          <div className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
-            About the Founder &amp; Editor
-          </div>
-
           <h1 className="mt-3 font-serif text-4xl leading-tight text-foreground md:text-6xl">
             Venugopal Bere
           </h1>
 
-          <p className="mt-2 text-lg text-primary">
-            Educational Leader · Teacher Educator · CBSE Resource Person ·
-            Practitioner-Scholar
+          <p className="mt-2 text-lg text-muted-foreground">
+            Educational leader, teacher educator, CBSE Resource Person and practitioner-scholar
           </p>
-<p className="mt-4 text-sm text-muted-foreground">
-  Venugopal Bere is the Founder &amp; Editor of The Venugopal Bere Educational Review, based in Kukatpally,
-  Hyderabad.{" "}
-  <a href={BUSINESS_PROFILE_URL} target="_blank" rel="noreferrer" className="text-primary underline">
-    Find us on Google
-  </a>
-</p>
+          <p className="mt-4 text-sm text-muted-foreground">
+            Venugopal Bere is the Founder &amp; Editor of The Venugopal Bere Educational Review,
+            based in Kukatpally, Hyderabad.{" "}
+            <a
+              href={BUSINESS_PROFILE_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="text-primary underline"
+            >
+              Find us on Google
+            </a>
+          </p>
           {/* Introduction */}
           <h2 className="mt-10 font-serif text-2xl text-primary md:text-3xl">
-            Bridging Educational Research with School Leadership and Classroom
-            Practice
+            Bridging Educational Research with School Leadership and Classroom Practice
           </h2>
 
           {/* Introduction */}
-<div className="prose-lg mt-6 space-y-5 text-base leading-relaxed text-left text-foreground/90 md:text-justify">
-  <p>
-    <strong className="font-semibold text-foreground">
-      Venugopal Bere
-    </strong>{" "}
-    is an educational leader with more than three decades of
-    experience in school education, teacher development, academic
-    leadership, and instructional improvement. Throughout his
-    professional journey as a teacher, principal, academic
-    administrator, and teacher educator, he has remained committed to
-    strengthening the quality of teaching and learning through
-    evidence-informed educational practice.
-  </p>
+          <div className="prose-lg mt-6 space-y-5 text-base leading-relaxed text-left text-foreground/90 md:text-justify">
+            <p>
+              <strong className="font-semibold text-foreground">Venugopal Bere</strong> is an
+              educational leader with more than three decades of experience in school education,
+              teacher development, academic leadership, and instructional improvement. Throughout
+              his professional journey as a teacher, principal, academic administrator, and teacher
+              educator, he has remained committed to strengthening the quality of teaching and
+              learning through evidence-informed educational practice.
+            </p>
 
-  <p>
-    He currently serves as Academic Director, providing academic
-    leadership across multiple school campuses. In this role, he
-    works closely with principals, coordinators, and teachers to
-    enhance instructional quality, promote competency-based
-    education, strengthen assessment practices, and cultivate
-    professional learning cultures aligned with the vision of the
-    National Education Policy (NEP) 2020 and the National Curriculum
-    Framework for School Education (NCF-SE 2023).
-  </p>
+            <p>
+              He currently serves as Academic Director, providing academic leadership across
+              multiple school campuses. In this role, he works closely with principals,
+              coordinators, and teachers to enhance instructional quality, promote competency-based
+              education, strengthen assessment practices, and cultivate professional learning
+              cultures aligned with the vision of the National Education Policy (NEP) 2020 and the
+              National Curriculum Framework for School Education (NCF-SE 2023).
+            </p>
 
-  <p>
-    As a CBSE Resource Person, he has facilitated Capacity Building
-    Programmes for school leaders and teachers on themes including
-    instructional leadership, learning outcomes, competency-based
-    education, assessment reform, cyber safety, digital citizenship,
-    and teacher professional development. His workshops emphasise
-    the practical application of educational research within
-    authentic classroom and school contexts.
-  </p>
+            <p>
+              As a CBSE Resource Person, he has facilitated Capacity Building Programmes for school
+              leaders and teachers on themes including instructional leadership, learning outcomes,
+              competency-based education, assessment reform, cyber safety, digital citizenship, and
+              teacher professional development. His workshops emphasise the practical application of
+              educational research within authentic classroom and school contexts.
+            </p>
 
-  <p>
-    A strong advocate of lifelong learning, Venugopal Bere believes
-    that sustainable school improvement begins with the continuous
-    professional growth of educators. His leadership philosophy is
-    grounded in three interconnected principles:
-  </p>
-</div>
-
-          {/* Principles */}
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
-            {[
-              {
-                icon: Search,
-                t: "Evidence should inform educational practice.",
-              },
-              {
-                icon: Users,
-                t: "Leadership should develop people before programmes.",
-              },
-              {
-                icon: Target,
-                t: "Professional learning should ultimately improve student learning.",
-              },
-            ].map(({ icon: I, t }) => (
-              <div
-                key={t}
-                className="rounded-xl card-ash p-5"
-              >
-
-                <p className="mt-4 text-sm font-medium leading-relaxed text-ash-foreground">
-                  {t}
-                </p>
-              </div>
-            ))}
+            <p>
+              A strong advocate of lifelong learning, Venugopal Bere believes that sustainable
+              school improvement begins with the continuous professional growth of educators. His
+              leadership philosophy is grounded in three interconnected principles:
+            </p>
           </div>
 
-          {/* Framework */}
-<div className="prose-lg mt-8 space-y-5 text-base leading-relaxed text-left text-foreground/90 md:text-justify">
-  <p>
-    These principles have shaped both his leadership practice and the
-    development of the{" "}
-    <strong className="font-semibold text-primary">
-      Bere Professional Learning Framework
-    </strong>
-    , a Practice-Informed Conceptual Framework presented in this
-    inaugural issue. The framework integrates insights from
-    educational research, national policy, instructional leadership,
-    and classroom practice into a coherent model for continuous
-    school improvement.
-  </p>
+          {/* Principles */}
+          <ul className="mt-6 list-disc space-y-2 pl-5 font-serif text-lg leading-relaxed text-foreground marker:text-primary">
+            <li>Evidence should inform educational practice.</li>
+            <li>Leadership should develop people before programmes.</li>
+            <li>Professional learning should ultimately improve student learning.</li>
+          </ul>
 
-  <p>
-    Beyond institutional leadership, Venugopal Bere actively
-    contributes to teacher education through professional learning
-    programmes, leadership mentoring, educational writing, and the
-    development of practical tools that support teachers and school
-    leaders in translating research into action.
-  </p>
-</div>
+          {/* Framework */}
+          <div className="prose-lg mt-8 space-y-5 text-base leading-relaxed text-left text-foreground/90 md:text-justify">
+            <p>
+              These principles have shaped both his leadership practice and the development of the{" "}
+              <strong className="font-semibold text-primary">
+                Bere Professional Learning Framework
+              </strong>
+              , a Practice-Informed Conceptual Framework presented in this inaugural issue. The
+              framework integrates insights from educational research, national policy,
+              instructional leadership, and classroom practice into a coherent model for continuous
+              school improvement.
+            </p>
+
+            <p>
+              Beyond institutional leadership, Venugopal Bere actively contributes to teacher
+              education through professional learning programmes, leadership mentoring, educational
+              writing, and the development of practical tools that support teachers and school
+              leaders in translating research into action.
+            </p>
+          </div>
 
           {/* Research & Professional Interests */}
           <div className="mt-12">
-            <h3 className="font-serif text-xl uppercase tracking-widest text-primary">
+            <h3 className="font-serif text-xl text-primary">
               Research &amp; Professional Interests
             </h3>
 
@@ -338,10 +280,7 @@ function About() {
 
             <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
               {INTERESTS.map((interest) => (
-                <li
-                  key={interest}
-                  className="flex items-start gap-3 text-sm text-foreground/90"
-                >
+                <li key={interest} className="flex items-start gap-3 text-sm text-foreground/90">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                   {interest}
                 </li>
@@ -350,35 +289,29 @@ function About() {
           </div>
 
           {/* Scholarly Work */}
-<div className="prose-lg mt-10 space-y-5 text-base leading-relaxed text-left text-foreground/90 md:text-justify">
-  <p>
-    His current scholarly interests focus on educational leadership,
-    teacher professional development, competency-based education, and
-    evidence-informed school improvement.
-  </p>
+          <div className="prose-lg mt-10 space-y-5 text-base leading-relaxed text-left text-foreground/90 md:text-justify">
+            <p>
+              His current scholarly interests focus on educational leadership, teacher professional
+              development, competency-based education, and evidence-informed school improvement.
+            </p>
 
-  <p>
-    Through <em>The Venugopal Bere Educational Review</em>, he seeks
-    to create a platform where educational research, policy,
-    leadership, and classroom practice converge to support meaningful
-    dialogue and continuous improvement within schools.
-  </p>
-</div>
+            <p>
+              Through <em>The Venugopal Bere Educational Review</em>, he seeks to create a platform
+              where educational research, policy, leadership, and classroom practice converge to
+              support meaningful dialogue and continuous improvement within schools.
+            </p>
+          </div>
 
           {/* Professional Impact */}
           <div className="mt-14">
-            <h3 className="font-serif text-xl uppercase tracking-widest text-primary">
-              Professional Impact
-            </h3>
+            <h3 className="font-serif text-xl text-primary">Professional Impact</h3>
 
             <div className="mt-5 h-px w-16 bg-primary" />
 
             <div className="mt-8 grid gap-8 md:grid-cols-2">
               {/* Programmes */}
               <div>
-                <h4 className="text-sm font-semibold uppercase tracking-widest text-foreground/80">
-                  Programmes Conducted
-                </h4>
+                <h4 className="text-sm font-semibold text-foreground/80">Programmes Conducted</h4>
 
                 <ul className="mt-4 space-y-2.5">
                   {PROGRAMMES.map((programme) => (
@@ -395,7 +328,7 @@ function About() {
 
               {/* Engagements */}
               <div>
-                <h4 className="text-sm font-semibold uppercase tracking-widest text-foreground/80">
+                <h4 className="text-sm font-semibold text-foreground/80">
                   Professional Engagements
                 </h4>
 
@@ -415,9 +348,7 @@ function About() {
 
             {/* Training Photographs */}
             <div className="mt-10">
-              <h4 className="text-sm font-semibold uppercase tracking-widest text-foreground/80">
-                From Recent Sessions
-              </h4>
+              <h4 className="text-sm font-semibold text-foreground/80">From Recent Sessions</h4>
 
               {TRAINING_PHOTOS.length > 0 ? (
                 <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -436,65 +367,21 @@ function About() {
                     </div>
                   ))}
                 </div>
-              ) : (
-                <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  {[1, 2, 3, 4].map((n) => (
-                    <div
-                      key={n}
-                      className="flex aspect-square flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-card text-center text-muted-foreground"
-                    >
-                      <Camera className="h-5 w-5" />
-
-                      <span className="px-2 text-[10px] leading-tight">
-                        Add training photo
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
+              ) : null}
             </div>
           </div>
 
           {/* Professional Philosophy */}
-          <figure className="mt-12 overflow-hidden rounded-2xl border border-primary/30 card-ash p-8">
-            <div className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
-              Educational Philosophy
-            </div>
-
-            {/* Professional Philosophy quote */}
-            <blockquote className="mt-5 font-serif text-2xl italic leading-relaxed text-left text-ash-foreground md:text-justify md:text-3xl">
-              <span className="mr-1 font-serif text-4xl text-primary">
-                “
-              </span>
-              Educational excellence is not achieved through isolated
-              initiatives. It is built when schools create cultures where
-              teachers continue to learn, leaders continue to support, and
-              students continue to thrive.
-              <span className="ml-1 font-serif text-4xl text-primary">
-                ”
-              </span>
+          <figure className="mt-14 border-y border-border py-10">
+            <h3 className="font-serif text-xl text-primary">Educational philosophy</h3>
+            <blockquote className="mt-5 font-serif text-2xl italic leading-relaxed text-foreground md:text-3xl">
+              &ldquo;Educational excellence is not achieved through isolated initiatives. It is
+              built when schools create cultures where teachers continue to learn, leaders continue
+              to support, and students continue to thrive.&rdquo;
             </blockquote>
-
-            <figcaption className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-ash-foreground/15 pt-5 sm:flex-row sm:items-center">
-              <div>
-                <div className="font-serif text-lg text-ash-foreground">
-                  Venugopal Bere
-                </div>
-
-                <div className="text-xs text-ash-foreground/70">
-                  Educational Leader | Teacher Educator | CBSE Resource Person |
-                  Practitioner-Scholar
-                </div>
-              </div>
-
-              <div
-                className="font-serif text-3xl italic text-primary"
-                style={{
-                  fontFamily: "'Playfair Display', serif",
-                }}
-              >
-                Venugopal Bere
-              </div>
+            <figcaption className="mt-6 text-sm text-muted-foreground">
+              <span className="font-semibold text-foreground">Venugopal Bere</span>, educational
+              leader, teacher educator, CBSE Resource Person and practitioner-scholar
             </figcaption>
           </figure>
 
@@ -502,47 +389,46 @@ function About() {
           <div className="mt-10 flex flex-wrap gap-3">
             <Link
               to="/speaking"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90"
             >
               Invite for a Workshop
             </Link>
 
             <Link
               to="/resources"
-              className="inline-flex items-center gap-2 rounded-full border border-primary/40 px-5 py-2.5 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
+              className="inline-flex items-center gap-2 rounded-md border border-primary/40 px-5 py-2.5 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
             >
               Explore Resources
             </Link>
 
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground/85 hover:border-primary hover:text-primary"
+              className="inline-flex items-center gap-2 rounded-md border border-border px-5 py-2.5 text-sm font-semibold text-foreground/85 hover:border-primary hover:text-primary"
             >
               Collaborate
             </Link>
           </div>
 
           {/* Frameworks & Tools */}
-          <section className="container-editorial mt-16">
-            <h2 className="font-serif text-2xl">
-              Frameworks &amp; Tools
-            </h2>
-
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <section className="mt-16 border-t border-border pt-8">
+            <h2 className="font-serif text-2xl text-foreground">Frameworks and tools</h2>
+            <p className="mt-3 text-base text-muted-foreground">
+              See{" "}
               <Link
                 to="/frameworks"
-                className="rounded-xl border border-border p-5 hover:border-primary"
+                className="font-semibold text-primary underline-offset-4 hover:underline"
               >
-                Explore all Frameworks →
-              </Link>
-
+                all frameworks
+              </Link>{" "}
+              or browse the{" "}
               <Link
                 to="/publications"
-                className="rounded-xl border border-border p-5 hover:border-primary"
+                className="font-semibold text-primary underline-offset-4 hover:underline"
               >
-                View Publications →
+                publications
               </Link>
-            </div>
+              .
+            </p>
           </section>
         </article>
       </div>

@@ -114,7 +114,7 @@ export const FALLBACK_REFLECTIONS: Reflection[] = [
     related_article_id: null,
     linkedin_url: null,
     seo_description:
-      "The real evidence of NEP 2020 and NCF-SE 2023 is in classrooms, not documents. A Friday Reflection for school leaders by Venugopal Bere.",
+      "Evidence that NEP 2020 and NCF-SE 2023 are working shows in classrooms, not documents. A Friday Reflection for school leaders by Venugopal Bere.",
     status: "approved",
     publish_at: "2026-12-11T00:30:00.000Z",
     updated_at: "2026-12-11T00:30:00.000Z",

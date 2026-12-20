@@ -9,7 +9,7 @@ export function Chatbot() {
   const [messages, setMessages] = useState<{ role: "bot" | "user"; text: string }[]>([
     {
       role: "bot",
-      text: "Hello! I'm the Review's assistant. Ask me about articles, frameworks, or resources.",
+      text: "Hello, I'm the Review's assistant. Ask me about articles, frameworks, or resources.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -73,7 +73,10 @@ export function Chatbot() {
       console.error("ask-review error:", err);
       setMessages((m) => [
         ...m,
-        { role: "bot", text: "Something went wrong reaching the assistant. Please try again in a moment." },
+        {
+          role: "bot",
+          text: "Something went wrong reaching the assistant. Please try again in a moment.",
+        },
       ]);
     } finally {
       setLoading(false);
@@ -99,13 +102,14 @@ export function Chatbot() {
             onPointerCancel={onPointerUp}
             className="on-ink relative flex touch-none items-center justify-between border-b border-border bg-ink px-4 py-3 sm:touch-auto"
           >
-            <span aria-hidden="true" className="absolute left-1/2 top-1.5 h-1 w-10 -translate-x-1/2 rounded-full bg-white/30 sm:hidden" />
+            <span
+              aria-hidden="true"
+              className="absolute left-1/2 top-1.5 h-1 w-10 -translate-x-1/2 rounded-full bg-white/30 sm:hidden"
+            />
             <div>
-              <div className="font-serif text-sm font-semibold text-foreground">
-                Ask the Review
-              </div>
-              <div className="text-[10px] uppercase tracking-widest text-primary">
-                Online · typically replies quickly
+              <div className="font-serif text-sm font-semibold text-foreground">Ask the Review</div>
+              <div className="text-xs text-muted-foreground">
+                Questions about the Review and its resources
               </div>
             </div>
             <button
@@ -149,7 +153,7 @@ export function Chatbot() {
               aria-label="Your question"
               enterKeyHint="send"
               disabled={loading}
-              className="flex-1 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none disabled:opacity-60"
+              className="flex-1 rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none disabled:opacity-60"
             />
             <button
               type="submit"
@@ -165,7 +169,7 @@ export function Chatbot() {
         <button
           onClick={() => setOpen(true)}
           aria-label="Open chat"
-          className="group flex items-center gap-2 rounded-full border border-primary/40 bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-xl transition-colors hover:bg-crimson-glow"
+          className="group flex items-center gap-2 rounded-md border border-primary/40 bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-xl transition-colors hover:bg-crimson-glow"
         >
           <MessageCircle className="h-5 w-5" />
           <span className="hidden sm:inline">Ask the Review</span>

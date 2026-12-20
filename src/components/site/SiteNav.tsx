@@ -18,7 +18,12 @@ const NAV = [
   // logo keeps its room with nine items.
   { to: "/speaking", label: "Speaking & Training", short: "Speaking", desktopShort: true },
   { to: "/contact", label: "Contact" },
-] as const satisfies readonly { to: string; label: string; short?: string; desktopShort?: boolean }[];
+] as const satisfies readonly {
+  to: string;
+  label: string;
+  short?: string;
+  desktopShort?: boolean;
+}[];
 
 // Static pages that aren't in ARTICLES but should still be searchable.
 const SEARCHABLE_PAGES = [
@@ -149,7 +154,7 @@ export function SiteNav() {
             <div className="truncate font-serif text-sm font-bold tracking-tight text-foreground sm:text-base lg:text-lg">
               The Venugopal Bere
             </div>
-            <div className="truncate text-[10px] uppercase tracking-[0.2em] text-primary sm:text-[11px]">
+            <div className="truncate font-serif text-xs text-primary sm:text-sm">
               Educational Review
             </div>
           </div>
@@ -226,16 +231,14 @@ export function SiteNav() {
               <button
                 type="button"
                 onClick={closeSearch}
-                className="shrink-0 text-xs uppercase tracking-widest text-muted-foreground hover:text-primary"
+                className="shrink-0 text-sm text-muted-foreground hover:text-primary"
               >
                 Close
               </button>
             </form>
 
             {query.trim() === "" && (
-              <div className="mt-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                Go to
-              </div>
+              <div className="mt-3 text-xs font-semibold text-muted-foreground">Go to</div>
             )}
             <ul
               id="site-search-results"
@@ -259,7 +262,7 @@ export function SiteNav() {
                       }`}
                     >
                       <span className="truncate">{r.label}</span>
-                      <span className="shrink-0 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                      <span className="shrink-0 text-xs capitalize text-muted-foreground">
                         {r.type}
                       </span>
                     </Link>

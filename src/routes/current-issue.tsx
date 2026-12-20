@@ -2,7 +2,6 @@ import { FrameLoader } from "@/components/site/Loaders";
 import { blurStyle } from "@/lib/blur-placeholders";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowRight } from "lucide-react";
 
 import { PageHeader } from "../components/site/PageHeader";
 import { ARTICLES, getFeaturedArticle } from "../data/articles";
@@ -37,13 +36,12 @@ function CurrentIssue() {
     <>
       {/* Page Header */}
       <PageHeader
-        eyebrow="Volume 1, Issue 1 · Inaugural Issue"
         title="Current Issue"
-        lead="The Editorial, the Foreword, and the Leader's Toolkit from the inaugural issue, in full below."
+        lead="Volume 1, Issue 1 is the inaugural issue. The Editorial, the Foreword, and the Leader's Toolkit are in full below."
       />
 
       {/* Table of Contents */}
-      <section className="container-editorial mt-8 grid gap-6 rounded-2xl border border-border bg-card p-6 md:grid-cols-[200px_1fr] md:p-8">
+      <section className="container-editorial mt-12 grid gap-8 md:grid-cols-[200px_1fr]">
         <img
           src="/images/pdfs/volume-1-cover.webp"
           style={blurStyle("/images/pdfs/volume-1-cover.webp")}
@@ -75,48 +73,40 @@ function CurrentIssue() {
         <Link
           to="/articles/$slug"
           params={{ slug: "editorial" }}
-          className="inline-flex items-center gap-2 rounded-full border border-primary/40 px-4 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+          className="inline-flex items-center gap-2 rounded-md border border-primary/40 px-4 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
         >
           Read the Editorial
-          <ArrowRight className="h-3.5 w-3.5" />
         </Link>
 
         <Link
           to="/articles/$slug"
           params={{ slug: "foreword" }}
-          className="inline-flex items-center gap-2 rounded-full border border-primary/40 px-4 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+          className="inline-flex items-center gap-2 rounded-md border border-primary/40 px-4 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
         >
           Read the Foreword
-          <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>
 
       {/* Featured Article */}
       {featured && (
         <section className="container-editorial mt-12">
-          <article className="grid gap-0 overflow-hidden rounded-2xl border border-border bg-card md:grid-cols-2">
-            <div className="bg-linear-to-br from-primary/40 via-primary/15 to-transparent p-10 md:p-14">
-              <div className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
-                Feature · {featured.tag}
-              </div>
-
-              <h2 className="mt-4 font-serif text-3xl leading-tight text-foreground md:text-5xl">
+          <article className="grid gap-8 border-t border-border pt-10 md:grid-cols-2 md:gap-14">
+            <div>
+              <h2 className="font-serif text-3xl leading-tight text-foreground md:text-5xl">
                 {featured.shortTitle ?? featured.title}
               </h2>
-
               <p className="mt-4 text-sm text-muted-foreground">By {featured.author}</p>
             </div>
 
-            <div className="p-8 md:p-12">
+            <div>
               <p className="text-base leading-relaxed text-foreground/90">{featured.excerpt}</p>
 
               <Link
                 to="/articles/$slug"
                 params={{ slug: featured.slug }}
-                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+                className="mt-6 inline-block text-sm font-semibold text-primary underline-offset-4 hover:underline"
               >
                 Read in full
-                <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </article>
@@ -132,7 +122,7 @@ function CurrentIssue() {
               type="button"
               onClick={() => setTag(currentTag)}
               aria-pressed={tag === currentTag}
-              className={`rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-widest transition-colors ${
+              className={`rounded-md border px-3 py-1.5 text-sm font-medium transition-colors ${
                 tag === currentTag
                   ? "border-primary bg-primary text-primary-foreground"
                   : "border-border text-foreground/80 hover:border-primary hover:text-primary"
@@ -143,18 +133,14 @@ function CurrentIssue() {
           ))}
         </div>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
           {shown.length > 0 ? (
             shown.map((article) => (
               <article
                 key={article.slug}
-                className="flex h-full flex-col rounded-xl border border-border bg-card p-6 red-glow"
+                className="flex h-full flex-col border-t border-border pt-6"
               >
-                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
-                  {article.tag}
-                </span>
-
-                <h3 className="mt-3 line-clamp-2 font-serif text-lg leading-snug text-foreground">
+                <h3 className="line-clamp-2 font-serif text-lg leading-snug text-foreground">
                   <Link
                     to="/articles/$slug"
                     params={{ slug: article.slug }}
@@ -168,21 +154,11 @@ function CurrentIssue() {
                   {article.excerpt}
                 </p>
 
-                <div className="mt-5 flex items-center justify-between gap-4 text-xs text-muted-foreground">
-                  <span className="line-clamp-1">{article.author}</span>
-
-                  <Link
-                    to="/articles/$slug"
-                    params={{ slug: article.slug }}
-                    className="shrink-0 font-semibold text-primary hover:underline"
-                  >
-                    Read more →
-                  </Link>
-                </div>
+                <p className="mt-4 line-clamp-1 text-xs text-muted-foreground">{article.author}</p>
               </article>
             ))
           ) : (
-            <div className="col-span-full rounded-xl border border-border bg-card p-8 text-center">
+            <div className="col-span-full border-t border-border pt-6 text-center">
               <p className="text-sm text-muted-foreground">
                 No articles are available in this category yet.
               </p>
@@ -193,14 +169,10 @@ function CurrentIssue() {
 
       {/* Submit an Article */}
       <section id="submit-article" className="container-editorial mt-20 scroll-mt-24">
-        <div className="on-ink rounded-2xl border border-border bg-ink p-8 md:p-12">
-          <div className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
-            Submit an Article
-          </div>
-
-          <h3 className="mt-2 font-serif text-2xl text-foreground md:text-3xl">
+        <div className="border-t border-border pt-10">
+          <h2 className="font-serif text-2xl text-foreground md:text-3xl">
             Contribute to the next issue
-          </h3>
+          </h2>
 
           <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
             We welcome essays from practitioners and researchers. Please read the{" "}

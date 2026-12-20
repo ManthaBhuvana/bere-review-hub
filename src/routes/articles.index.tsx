@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { ArrowRight } from "lucide-react";
 import { PageHeader } from "../components/site/PageHeader";
 import { ArticleCard } from "../components/site/ArticleCard";
 import { SubscribeForm } from "../components/site/SubscribeForm";
@@ -43,7 +42,6 @@ function ArticlesArchive() {
   return (
     <>
       <PageHeader
-        eyebrow="Articles & Insights"
         title="Research to Classroom Practice"
         lead="A new research-informed article every Monday on teacher professional development, instructional leadership, assessment and school improvement, with practical tools to take each idea into the classroom."
       />
@@ -57,7 +55,7 @@ function ArticlesArchive() {
                 type="button"
                 onClick={() => setCategory(c)}
                 aria-pressed={category === c}
-                className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${
+                className={`rounded-md border px-3 py-1.5 text-sm font-medium transition-colors ${
                   category === c
                     ? "border-ink bg-ink text-white"
                     : "border-border text-foreground/80 hover:border-primary hover:text-primary"
@@ -70,13 +68,13 @@ function ArticlesArchive() {
         )}
 
         {shown.length > 0 ? (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
             {shown.map((a) => (
               <ArticleCard key={a.slug} article={a} />
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl border border-border bg-card p-10 text-center">
+          <div className="border-y border-border py-10 text-center">
             <h2 className="font-serif text-2xl text-foreground">
               {failed
                 ? "Articles are temporarily unavailable"
@@ -92,21 +90,17 @@ function ArticlesArchive() {
 
       {/* The four pieces of Volume 1, Issue 1 */}
       <section className="container-editorial mb-20">
-        <div className="rounded-2xl border border-border bg-card p-6 md:p-8">
-          <div className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
-            Also from the Review
-          </div>
-          <h2 className="mt-2 font-serif text-2xl text-foreground">Volume 1, Issue 1 (2026)</h2>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+        <div className="border-t border-border pt-6">
+          <h2 className="font-serif text-2xl text-foreground">Volume 1, Issue 1 (2026)</h2>
+          <ul className="mt-4 grid gap-x-10 gap-y-2 sm:grid-cols-2">
             {ARTICLES.map((a) => (
               <li key={a.slug}>
                 <Link
                   to="/articles/$slug"
                   params={{ slug: a.slug }}
-                  className="group flex items-center justify-between gap-3 rounded-xl border border-border/70 px-4 py-3 text-sm text-foreground/90 hover:border-primary hover:text-primary"
+                  className="text-base text-foreground/90 underline-offset-4 hover:text-primary hover:underline"
                 >
                   <span>{a.shortTitle ?? a.title}</span>
-                  <ArrowRight className="h-4 w-4 shrink-0" />
                 </Link>
               </li>
             ))}

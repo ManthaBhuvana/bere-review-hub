@@ -23,7 +23,7 @@ const SECTIONS = [
     title: "Scope",
     body: [
       "The Venugopal Bere Educational Review welcomes original, practice-informed writing on teacher professional development, instructional leadership, school improvement, competency-based education, assessment, educational policy (including NEP 2020 and NCF-SE 2023), and classroom practice.",
-      "We are particularly interested in work that connects educational research or policy with real, actionable school and classroom practice: case studies, frameworks, toolkits, and reflective essays from practising educators are all welcome alongside more conventional research writing.",
+      "We are particularly interested in work that connects educational research or policy with practical school and classroom practice: case studies, frameworks, toolkits, and reflective essays from practising educators are all welcome alongside more conventional research writing.",
     ],
   },
   {
@@ -116,7 +116,6 @@ function ForContributors() {
   return (
     <>
       <PageHeader
-        eyebrow="Contribute"
         title="For Contributors"
         lead="Before submitting, please review the scope, guidelines, and editorial process below."
       />
@@ -127,9 +126,7 @@ function ForContributors() {
           aria-label="On this page"
           className="hidden lg:sticky lg:top-24 lg:block lg:h-fit lg:self-start"
         >
-          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-            On this page
-          </div>
+          <div className="text-sm font-semibold text-foreground">On this page</div>
           <ul className="mt-4 space-y-2 text-sm">
             {SECTIONS.map((s) => (
               <li key={s.id}>
@@ -154,23 +151,23 @@ function ForContributors() {
             </div>
           ))}
 
-          <div className="on-ink rounded-2xl border border-primary/30 bg-ink p-6 md:p-8">
-            <h3 className="font-serif text-xl text-foreground">Ready to submit?</h3>
+          <div className="border-t border-border pt-8">
+            <h3 className="font-serif text-xl text-foreground">Submitting your manuscript</h3>
             <p className="mt-2 max-w-xl text-sm text-muted-foreground">
-              Head to the Current Issue page to use the submission form, or write to the
-              editorial team directly.
+              Head to the Current Issue page to use the submission form, or write to the editorial
+              team directly.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link
                 to="/current-issue"
                 hash="submit-article"
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90"
               >
                 Go to Submission Form
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-full border border-primary/40 px-5 py-2.5 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
+                className="inline-flex items-center gap-2 rounded-md border border-primary/40 px-5 py-2.5 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
               >
                 Contact the Editor
               </Link>

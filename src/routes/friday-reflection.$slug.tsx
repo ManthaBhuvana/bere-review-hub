@@ -1,7 +1,7 @@
 import { safeJsonLd } from "@/lib/json-ld";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, Eye, Lightbulb, Linkedin } from "lucide-react";
+import { Eye } from "lucide-react";
 import { ShareButtons } from "../components/site/ShareButtons";
 import { SubscribeForm } from "../components/site/SubscribeForm";
 import {
@@ -14,14 +14,7 @@ import {
   type Reflection,
 } from "@/lib/reflections-db";
 import { track } from "@/lib/analytics";
-import {
-  COPYRIGHT_NOTICE,
-  FOOTER_TEXT,
-  SITE_NAME,
-  SITE_SHORT_NAME,
-  SITE_URL,
-  absoluteUrl,
-} from "@/lib/site";
+import { COPYRIGHT_NOTICE, SITE_NAME, SITE_SHORT_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
 import { seo } from "@/lib/seo";
 
 type Neighbour = { slug: string; title: string; publish_at: string } | null;
@@ -130,7 +123,7 @@ function ReflectionPage() {
             <Eye className="h-4 w-4" />
             <strong>Editorial preview, not public.</strong>
             <span>
-              Status: <b>{r.status.replace("_", " ")}</b> · Scheduled for{" "}
+              Status: <b>{r.status.replace("_", " ")}</b>. Scheduled for{" "}
               {formatReflectionDate(r.publish_at)}, 6:00 am IST{isLive ? " (already live)" : ""}
             </span>
           </div>
@@ -140,21 +133,20 @@ function ReflectionPage() {
       {/* Header */}
       <header className="on-ink border-b border-border/50 bg-ink">
         <div className="container-editorial py-12 md:py-16">
-          <Link
-            to="/friday-reflection"
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary hover:underline"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Friday Reflection
-          </Link>
-          <div className="mt-6 text-xs font-semibold uppercase tracking-[0.25em] text-primary">
-            <time dateTime={r.publish_at}>{formatReflectionDate(r.publish_at)}</time>
-          </div>
-          <h1 className="mt-4 max-w-4xl font-serif text-3xl leading-tight text-foreground sm:text-4xl md:text-5xl">
+          <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
+            <Link
+              to="/friday-reflection"
+              className="font-semibold text-primary underline-offset-4 hover:underline"
+            >
+              Friday Reflection
+            </Link>
+          </nav>
+          <h1 className="mt-6 max-w-4xl font-serif text-3xl leading-tight text-foreground sm:text-4xl md:text-5xl">
             {r.title}
           </h1>
           <p className="mt-5 text-sm text-muted-foreground">
-            By <span className="font-semibold text-foreground">{r.author}</span>
+            By <span className="font-semibold text-foreground">{r.author}</span>,{" "}
+            <time dateTime={r.publish_at}>{formatReflectionDate(r.publish_at)}</time>
           </p>
         </div>
       </header>
@@ -182,22 +174,26 @@ function ReflectionPage() {
           </div>
 
           {r.key_insight && (
-            <p className="mt-10 border-l-4 border-primary pl-5 font-serif text-2xl font-semibold italic leading-snug text-foreground md:text-3xl">
+            <p className="mt-10 font-serif text-2xl font-semibold leading-snug text-foreground md:text-3xl">
               {r.key_insight}
             </p>
           )}
 
           {/* Pause & Reflect */}
           {(r.weekend_prompt || r.question) && (
-            <section className="mt-12 rounded-2xl border border-primary/40 bg-ink p-6 text-white md:p-8">
-              <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-primary">
-                <Lightbulb className="h-4 w-4" /> Pause &amp; Reflect
-              </div>
+            <section
+              className="mt-12 border-y border-border py-8"
+              aria-label="Question to reflect on"
+            >
               {r.weekend_prompt && (
-                <p className="mt-3 text-base leading-relaxed text-white/80">{r.weekend_prompt}</p>
+                <p className="text-base leading-relaxed text-muted-foreground">
+                  {r.weekend_prompt}
+                </p>
               )}
               {r.question && (
-                <p className="mt-3 font-serif text-xl leading-relaxed md:text-2xl">{r.question}</p>
+                <p className="mt-2 font-serif text-xl leading-relaxed text-foreground md:text-2xl">
+                  {r.question}
+                </p>
               )}
             </section>
           )}
@@ -208,81 +204,53 @@ function ReflectionPage() {
               <blockquote className="mx-auto max-w-2xl font-serif text-xl italic leading-relaxed text-foreground md:text-2xl">
                 &ldquo;{r.closing_quote}&rdquo;
               </blockquote>
-              <figcaption className="mt-5">
-                <span className="mx-auto block h-px w-12 bg-primary" aria-hidden="true" />
-                <span className="mt-3 block font-serif text-lg text-foreground">— {r.author}</span>
-                <span className="mt-1 block text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
-                  {SITE_NAME}
-                </span>
-                <span className="mt-1 block text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-                  {FOOTER_TEXT.motto}
-                </span>
+              <figcaption className="mt-4 text-sm text-muted-foreground">
+                <span className="font-semibold text-foreground">{r.author}</span>, {SITE_NAME}
               </figcaption>
             </figure>
           )}
 
           {r.hashtags.length > 0 && (
-            <ul className="mt-10 flex flex-wrap justify-center gap-2" aria-label="Hashtags">
-              {r.hashtags.map((tag) => (
-                <li
-                  key={tag}
-                  className="rounded-full border border-primary/40 bg-accent px-3 py-1 text-xs font-medium text-foreground/80"
-                >
-                  #{tag}
-                </li>
-              ))}
-            </ul>
+            <p className="mt-8 text-center text-xs text-muted-foreground" aria-label="Hashtags">
+              {r.hashtags.map((tag) => `#${tag}`).join(" ")}
+            </p>
           )}
 
           {/* Related article / LinkedIn */}
           {(r.related_article || r.linkedin_url) && (
-            <div className="mt-12 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-12 space-y-2 text-base">
               {r.related_article && (
-                <Link
-                  to="/articles/$slug"
-                  params={{ slug: r.related_article.slug }}
-                  className="group flex items-start gap-3 rounded-xl border border-border bg-card p-4 hover:border-primary"
-                >
-                  <BookOpen className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-                  <span className="min-w-0">
-                    <span className="block text-[10px] font-semibold uppercase tracking-[0.25em] text-muted-foreground">
-                      Read this week's article
-                    </span>
-                    <span className="mt-1 block font-serif text-base leading-snug text-foreground group-hover:text-primary">
-                      {r.related_article.title}
-                    </span>
-                  </span>
-                  <ArrowRight className="ml-auto mt-1 h-4 w-4 shrink-0 text-primary" />
-                </Link>
+                <li>
+                  This reflection follows the article{" "}
+                  <Link
+                    to="/articles/$slug"
+                    params={{ slug: r.related_article.slug }}
+                    className="font-semibold text-primary underline-offset-4 hover:underline"
+                  >
+                    {r.related_article.title}
+                  </Link>
+                  .
+                </li>
               )}
               {r.linkedin_url && (
-                <a
-                  href={r.linkedin_url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex items-start gap-3 rounded-xl border border-border bg-card p-4 hover:border-primary"
-                >
-                  <Linkedin className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-                  <span className="min-w-0">
-                    <span className="block text-[10px] font-semibold uppercase tracking-[0.25em] text-muted-foreground">
-                      Join the conversation
-                    </span>
-                    <span className="mt-1 block font-serif text-base leading-snug text-foreground group-hover:text-primary">
-                      Discuss this reflection on LinkedIn
-                    </span>
-                  </span>
-                  <ArrowRight className="ml-auto mt-1 h-4 w-4 shrink-0 text-primary" />
-                </a>
+                <li>
+                  <a
+                    href={r.linkedin_url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-semibold text-primary underline-offset-4 hover:underline"
+                  >
+                    Discuss this reflection on LinkedIn
+                  </a>
+                </li>
               )}
-            </div>
+            </ul>
           )}
 
           {/* Share */}
-          <section className="mt-12 rounded-2xl border border-border bg-card p-5 text-center">
-            <div className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">
-              Share this reflection
-            </div>
-            <div className="mt-4 flex justify-center">
+          <section className="mt-12 flex flex-wrap items-center gap-4 border-t border-border pt-6">
+            <h2 className="text-sm font-semibold text-foreground">Share this reflection</h2>
+            <div>
               <ShareButtons url={url} title={`Friday Reflection: ${r.title}`} slug={r.slug} />
             </div>
           </section>
@@ -305,18 +273,18 @@ function ReflectionPage() {
           <div className="mt-8">
             <Link
               to="/friday-reflection"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+              className="text-sm font-semibold text-primary underline-offset-4 hover:underline"
             >
-              <ArrowLeft className="h-4 w-4" /> All Friday Reflections
+              All Friday Reflections
             </Link>
           </div>
 
-          <section className="mt-12 rounded-2xl border border-primary/30 bg-card p-6 text-center">
+          <section className="mt-12 border-t border-border pt-8">
             <h2 className="font-serif text-xl text-foreground">A new reflection every Friday</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               Subscribe to receive each reflection and Monday's article as they are published.
             </p>
-            <SubscribeForm className="mx-auto mt-4 max-w-md" location="friday_reflection" />
+            <SubscribeForm className="mt-4 max-w-md" location="friday_reflection" />
           </section>
 
           <p className="mt-10 border-t border-border/60 pt-5 text-xs text-muted-foreground">
@@ -333,24 +301,12 @@ function NeighbourLink({ n, dir }: { n: NonNullable<Neighbour>; dir: "prev" | "n
     <Link
       to="/friday-reflection/$slug"
       params={{ slug: n.slug }}
-      className={`group rounded-xl border border-border p-4 hover:border-primary ${dir === "next" ? "text-right" : ""}`}
+      className={`group block ${dir === "next" ? "sm:text-right" : ""}`}
     >
-      <span
-        className={`flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.25em] text-muted-foreground ${dir === "next" ? "justify-end" : ""}`}
-      >
-        {dir === "prev" ? (
-          <>
-            <ArrowLeft className="h-3.5 w-3.5" /> Previous ·{" "}
-            {formatReflectionDate(n.publish_at, false)}
-          </>
-        ) : (
-          <>
-            Next · {formatReflectionDate(n.publish_at, false)}{" "}
-            <ArrowRight className="h-3.5 w-3.5" />
-          </>
-        )}
+      <span className="block text-xs text-muted-foreground">
+        {dir === "prev" ? "Previous" : "Next"}, {formatReflectionDate(n.publish_at, false)}
       </span>
-      <span className="mt-1 block font-serif text-base text-foreground group-hover:text-primary">
+      <span className="mt-1 block font-serif text-lg text-foreground group-hover:text-primary">
         {n.title}
       </span>
     </Link>

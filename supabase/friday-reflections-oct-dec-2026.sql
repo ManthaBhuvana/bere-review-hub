@@ -201,7 +201,7 @@ values
     'Educational transformation begins to acquire meaning when the everyday experience of learning begins to change.',
     array['FridayReflection', 'NEP2020', 'NCFSE2023', 'SchoolLeadership'],
     (select id from public.articles where slug = 'nep-2020-and-ncf-se-2023-closing-the-implementation-gap'),
-    'The real evidence of NEP 2020 and NCF-SE 2023 is in classrooms, not documents. A Friday Reflection for school leaders by Venugopal Bere.',
+    'Evidence that NEP 2020 and NCF-SE 2023 are working shows in classrooms, not documents. A Friday Reflection for school leaders by Venugopal Bere.',
     'approved',
     '2026-12-11 06:00+05:30',
     now()

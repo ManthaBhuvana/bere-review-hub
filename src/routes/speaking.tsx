@@ -1,14 +1,6 @@
 import { blurStyle } from "@/lib/blur-placeholders";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  Award,
-  Camera,
-  Handshake,
-  Mic,
-  School,
-  Sparkles,
-  Users,
-} from "lucide-react";
+import { School } from "lucide-react";
 import { PageHeader } from "../components/site/PageHeader";
 import { SITE_NAME, SITE_SHORT_NAME } from "@/lib/site";
 import { seo } from "@/lib/seo";
@@ -38,32 +30,26 @@ const GALLERY_PHOTOS = [
 
 const ENGAGEMENTS = [
   {
-    icon: Mic,
     title: "Keynote Speaking",
     desc: "Conference and convocation keynotes on instructional leadership, teacher professional growth, and school improvement in the NEP 2020 era.",
   },
   {
-    icon: Award,
     title: "CBSE Capacity Building Programmes",
     desc: "Facilitation of CBSE-affiliated capacity building sessions for principals, coordinators, and teachers on learning outcomes, competency-based education, and assessment reform.",
   },
   {
-    icon: Users,
     title: "Teacher Training",
     desc: "Multi-day or single-session training on instructional strategies, formative assessment, classroom management, and professional learning community design.",
   },
   {
-    icon: School,
     title: "School Leadership Workshops",
     desc: "Workshops for principals and academic leaders on instructional leadership, classroom observation, coaching coordinators, and building a culture of continuous improvement.",
   },
   {
-    icon: Handshake,
     title: "Parent Education",
     desc: "Sessions that help parents understand competency-based education, assessment reform, and how to partner effectively with schools in a child's learning journey.",
   },
   {
-    icon: Sparkles,
     title: "Other Professional Engagements",
     desc: "Panel discussions, curriculum review consultations, school audits, and bespoke professional learning design for school systems and education trusts.",
   },
@@ -84,20 +70,19 @@ function Speaking() {
   return (
     <>
       <PageHeader
-        eyebrow="Speaking & Training"
         title="Keynotes, Capacity Building & Workshops"
         lead="Venugopal Bere works with schools, school systems, and CBSE regions to design and deliver keynotes, capacity building programmes, and hands-on workshops for leaders, teachers, and parents."
       >
         <div className="flex flex-wrap gap-3">
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90"
+            className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90"
           >
             Invite for a Programme
           </Link>
           <Link
             to="/resources"
-            className="inline-flex items-center gap-2 rounded-full border border-primary/40 px-6 py-3 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
+            className="inline-flex items-center gap-2 rounded-md border border-primary/40 px-6 py-3 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
           >
             Explore Resources
           </Link>
@@ -105,10 +90,10 @@ function Speaking() {
       </PageHeader>
 
       {/* Engagement types */}
-      <section className="container-editorial mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {ENGAGEMENTS.map(({ icon: I, title, desc }) => (
-          <div key={title} className="flex flex-col rounded-2xl border border-border bg-card p-6 red-glow">
-            <h3 className="mt-4 font-serif text-lg leading-tight text-foreground">{title}</h3>
+      <section className="container-editorial mt-14 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+        {ENGAGEMENTS.map(({ title, desc }) => (
+          <div key={title} className="flex flex-col border-t border-border pt-5">
+            <h3 className="font-serif text-lg leading-tight text-foreground">{title}</h3>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{desc}</p>
           </div>
         ))}
@@ -116,22 +101,14 @@ function Speaking() {
 
       {/* Areas of expertise */}
       <section className="container-editorial mt-16">
-        <div className="on-ink rounded-2xl border border-border bg-ink p-8 md:p-12">
-          <div className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
-            Areas of Expertise
-          </div>
-          <h2 className="mt-2 font-serif text-2xl text-white md:text-3xl">Themes for a session or series</h2>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {AREAS.map((a) => (
-              <span
-                key={a}
-                className="rounded-full border border-primary/30 bg-white/10 px-4 py-2 text-xs font-semibold text-foreground/85"
-              >
-                {a}
-              </span>
-            ))}
-          </div>
-        </div>
+        <h2 className="font-serif text-2xl text-foreground md:text-3xl">
+          Themes for a session or series
+        </h2>
+        <ul className="mt-6 grid gap-x-10 gap-y-2 text-base text-foreground/85 sm:grid-cols-2 lg:grid-cols-4">
+          {AREAS.map((a) => (
+            <li key={a}>{a}</li>
+          ))}
+        </ul>
       </section>
 
       {/* Gallery — sourced from GALLERY_PHOTOS above. Add more files to
@@ -139,13 +116,10 @@ function Speaking() {
           automatically. */}
       <section className="container-editorial mt-16">
         <div className="mb-6">
-          <div className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
-            Gallery
-          </div>
           <h2 className="mt-2 font-serif text-3xl md:text-4xl">From workshops & sessions</h2>
           <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-            Photographs from keynotes, capacity building programmes, and school workshops,
-            added as sessions are documented.
+            Photographs from keynotes, capacity building programmes, and school workshops, added as
+            sessions are documented.
           </p>
         </div>
         {GALLERY_PHOTOS.length > 0 ? (
@@ -171,12 +145,9 @@ function Speaking() {
       {/* How it works */}
       <section className="container-editorial mt-16 mb-20">
         <div className="mb-6">
-          <div className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
-            How a Programme Comes Together
-          </div>
           <h2 className="mt-2 font-serif text-3xl md:text-4xl">From enquiry to delivery</h2>
         </div>
-        <div className="grid gap-6 md:grid-cols-3">
+        <ol className="max-w-3xl list-decimal space-y-4 pl-5 marker:text-muted-foreground">
           {[
             {
               step: "1",
@@ -194,18 +165,16 @@ function Speaking() {
               desc: "Delivery is followed by practical takeaways and, where useful, a short follow-up check-in with participants.",
             },
           ].map((s) => (
-            <div key={s.step} className="rounded-xl border border-border bg-card p-6">
-              <div className="font-serif text-3xl text-primary">{s.step}</div>
-              <h3 className="mt-3 font-serif text-lg text-foreground">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-            </div>
+            <li key={s.step} className="pl-1 text-base leading-relaxed text-muted-foreground">
+              <span className="font-semibold text-foreground">{s.title}.</span> {s.desc}
+            </li>
           ))}
-        </div>
+        </ol>
 
         <div className="mt-10 flex flex-wrap gap-3">
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90"
+            className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90"
           >
             Invite for a Programme
           </Link>

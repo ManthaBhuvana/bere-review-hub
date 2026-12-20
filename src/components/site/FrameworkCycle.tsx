@@ -57,7 +57,7 @@ function arcPath(fromIdx: number, toIdx: number) {
   const pad = 8;
   const a0 =
     angleOf(fromIdx) + ((halfExtentAlongTangent(angleOf(fromIdx)) + pad) / R) * (180 / Math.PI);
-  const toAngle = toIdx === 0 ? 270 : angleOf(toIdx); // 8 → 1 continues clockwise past 360°
+  const toAngle = toIdx === 0 ? 270 : angleOf(toIdx); // 8 1 continues clockwise past 360°
   const a1 = toAngle - ((halfExtentAlongTangent(toAngle) + pad + 4) / R) * (180 / Math.PI);
   const p = (a: number) =>
     `${(C + R * Math.cos(rad(a))).toFixed(1)} ${(C + R * Math.sin(rad(a))).toFixed(1)}`;
@@ -131,7 +131,7 @@ export function FrameworkDiagram({ id, className = "" }: { id?: string; classNam
           markerEnd={`url(#${arrow})`}
         />
       ))}
-      {/* the feedback loop 8 → 1, emphasised */}
+      {/* the feedback loop 8 1, emphasised */}
       <path
         d={arcPath(7, 0)}
         fill="none"

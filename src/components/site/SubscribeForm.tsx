@@ -32,10 +32,7 @@ export function SubscribeForm({
 
   return (
     <div className={className}>
-      <form
-        onSubmit={handleSubscribe}
-        className="flex flex-col gap-3 rounded-xl border border-border bg-background p-4 sm:flex-row"
-      >
+      <form onSubmit={handleSubscribe} className="flex flex-col gap-3 sm:flex-row">
         <input
           type="email"
           required
@@ -68,7 +65,9 @@ export function SubscribeForm({
         </a>
       </p>
       {status === "success" && (
-        <p className="mt-2 text-xs text-primary">You're subscribed. Thank you!</p>
+        <p className="mt-2 text-xs text-primary">
+          Thanks for subscribing. New issues will arrive in your inbox.
+        </p>
       )}
       {status === "error" && (
         <p className="mt-2 text-xs text-destructive">Something went wrong. Please try again.</p>

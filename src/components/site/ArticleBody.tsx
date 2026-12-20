@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ArrowRight, Compass, Download, FileText } from "lucide-react";
+import { Download } from "lucide-react";
 import { downloadAttr, downloadUrl, type InsightArticle, type Resource } from "@/lib/articles-db";
 import { trackArticleToResource, trackResourceDownload } from "@/lib/analytics";
 import { FrameworkCycle } from "./FrameworkCycle";
@@ -31,8 +31,8 @@ export function InlineMd({ children }: { children: string }) {
 
 // The manuscript is stored as Markdown. Two shortcodes may be placed on a line
 // of their own, exactly where the Editor wants them to appear:
-//   [[FRAMEWORK]]  → the Bere Professional Learning Framework panel
-//   [[DOWNLOAD]]   → the "DOWNLOAD CHECKLIST (PDF)" call to action
+//   [[FRAMEWORK]]  the Bere Professional Learning Framework panel
+//   [[DOWNLOAD]]   the "DOWNLOAD CHECKLIST (PDF)" call to action
 // If a shortcode isn't used, the website adds that block automatically
 // (framework after the body, download after the framework).
 const SHORTCODE = /^\s*\[\[(FRAMEWORK|DOWNLOAD)\]\]\s*$/m;
@@ -46,11 +46,7 @@ const md: Components = {
     </h2>
   ),
   h3: ({ children }) => <h3 className="mt-8 font-serif text-xl text-foreground">{children}</h3>,
-  h4: ({ children }) => (
-    <h4 className="mt-6 text-sm font-semibold uppercase tracking-[0.15em] text-foreground">
-      {children}
-    </h4>
-  ),
+  h4: ({ children }) => <h4 className="mt-6 text-sm font-semibold text-foreground">{children}</h4>,
   p: ({ children }) => (
     <p className="mt-5 text-[1.0625rem] leading-[1.8] text-foreground/90">{children}</p>
   ),
@@ -65,7 +61,7 @@ const md: Components = {
     </ol>
   ),
   blockquote: ({ children }) => (
-    <blockquote className="my-8 border-l-4 border-primary bg-accent/50 px-6 py-4 font-serif text-xl italic leading-relaxed text-foreground [&_p]:mt-0 [&_p]:text-xl [&_p]:leading-relaxed">
+    <blockquote className="my-10 px-4 font-serif text-xl italic md:px-10 leading-relaxed text-foreground [&_p]:mt-0 [&_p]:text-xl [&_p]:leading-relaxed">
       {children}
     </blockquote>
   ),
@@ -117,18 +113,12 @@ export function FrameworkPanel({ article }: { article: InsightArticle }) {
   return (
     <section
       aria-labelledby="framework-heading"
-      className="on-ink my-12 overflow-hidden rounded-2xl border border-primary/40 bg-ink"
+      className="on-ink my-12 overflow-hidden rounded-xl bg-ink"
     >
-      <div className="flex items-center gap-3 border-b border-white/10 px-6 py-4">
-        <Compass className="h-5 w-5 text-primary" />
-        <div>
-          <div className="text-[10px] font-semibold uppercase tracking-[0.3em] text-primary">
-            Practice-Informed Conceptual Framework
-          </div>
-          <h2 id="framework-heading" className="font-serif text-xl text-foreground md:text-2xl">
-            The Bere Professional Learning Framework
-          </h2>
-        </div>
+      <div className="border-b border-white/10 px-6 py-4">
+        <h2 id="framework-heading" className="font-serif text-xl text-foreground md:text-2xl">
+          The Bere Professional Learning Framework
+        </h2>
       </div>
       {article.framework_image_url ? (
         <a
@@ -160,9 +150,9 @@ export function FrameworkPanel({ article }: { article: InsightArticle }) {
               kind: "framework",
             })
           }
-          className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
+          className="inline-flex items-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-crimson-glow"
         >
-          View the framework <ArrowRight className="h-3.5 w-3.5" />
+          View the framework
         </Link>
       </div>
     </section>
@@ -188,47 +178,35 @@ export function DownloadCta({
     });
 
   return (
-    <section className="my-12 rounded-2xl border-2 border-primary bg-accent/60 p-6 md:p-8">
-      <div className="flex items-start gap-4">
-        <div className="hidden h-12 w-12 shrink-0 place-items-center rounded-full bg-ink text-primary sm:grid">
-          <FileText className="h-6 w-6" />
-        </div>
-        <div className="min-w-0">
-          <div className="text-[10px] font-semibold uppercase tracking-[0.3em] text-foreground/70">
-            Practical Resource
-          </div>
-          <h2 className="mt-1 font-serif text-xl leading-snug text-foreground md:text-2xl">
-            {resource.title}
-          </h2>
-          {resource.subtitle && (
-            <p className="mt-1 text-sm font-medium text-foreground/80">{resource.subtitle}</p>
-          )}
-          {resource.description && (
-            <p className="mt-3 text-sm leading-relaxed text-foreground/80">
-              {resource.description}
-            </p>
-          )}
-          <div className="mt-5 flex flex-wrap gap-3">
-            <a
-              href={downloadUrl(resource)}
-              download={downloadAttr(resource)}
-              onClick={onDownload}
-              className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-bold uppercase tracking-wider text-white hover:opacity-90"
-            >
-              <Download className="h-4 w-4 text-primary" />
-              Download Checklist (PDF)
-            </a>
-            <a
-              href={resource.file_url}
-              target="_blank"
-              rel="noreferrer"
-              onClick={onDownload}
-              className="inline-flex items-center gap-2 rounded-full border border-ink/30 px-5 py-3 text-sm font-semibold text-foreground hover:border-ink"
-            >
-              View online
-            </a>
-          </div>
-        </div>
+    <section className="my-12 border-y-2 border-primary py-8">
+      <h2 className="font-serif text-xl leading-snug text-foreground md:text-2xl">
+        {resource.title}
+      </h2>
+      {resource.subtitle && (
+        <p className="mt-1 text-sm font-medium text-foreground/80">{resource.subtitle}</p>
+      )}
+      {resource.description && (
+        <p className="mt-3 text-sm leading-relaxed text-foreground/80">{resource.description}</p>
+      )}
+      <div className="mt-5 flex flex-wrap items-center gap-4">
+        <a
+          href={downloadUrl(resource)}
+          download={downloadAttr(resource)}
+          onClick={onDownload}
+          className="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90"
+        >
+          <Download className="h-4 w-4 text-primary" />
+          Download checklist (PDF)
+        </a>
+        <a
+          href={resource.file_url}
+          target="_blank"
+          rel="noreferrer"
+          onClick={onDownload}
+          className="text-sm font-semibold text-foreground underline-offset-4 hover:underline"
+        >
+          View online
+        </a>
       </div>
     </section>
   );

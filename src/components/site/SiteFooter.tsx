@@ -69,9 +69,7 @@ export function SiteFooter() {
             </div>
 
             {/* Motto */}
-            <p className="mt-6 font-serif text-sm tracking-[0.18em] text-primary sm:text-base">
-              {FOOTER_TEXT.motto}
-            </p>
+            <p className="mt-6 font-serif text-sm text-primary sm:text-base">{FOOTER_TEXT.motto}</p>
 
             {/* Newsletter */}
             <div className="mt-6 max-w-xl">
@@ -108,7 +106,9 @@ export function SiteFooter() {
               </form>
 
               {status === "success" && (
-                <p className="mt-2 text-xs text-primary">You're subscribed. Thank you!</p>
+                <p className="mt-2 text-xs text-primary">
+                  Thanks for subscribing. New issues will arrive in your inbox.
+                </p>
               )}
 
               {status === "error" && (
@@ -129,9 +129,7 @@ export function SiteFooter() {
 
           {/* ================= EXPLORE ================= */}
           <div className="md:col-span-3">
-            <h4 className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-primary">
-              Explore
-            </h4>
+            <h4 className="mb-4 font-serif text-base text-foreground">Explore</h4>
 
             <ul className="space-y-2.5 text-sm text-foreground/75">
               {[
@@ -157,9 +155,7 @@ export function SiteFooter() {
 
           {/* ================= CONNECT ================= */}
           <div className="md:col-span-2">
-            <h4 className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-primary">
-              Connect
-            </h4>
+            <h4 className="mb-4 font-serif text-base text-foreground">Connect</h4>
 
             <div className="flex gap-3">
               <a

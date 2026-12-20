@@ -2,17 +2,7 @@ import { FrameLoader } from "@/components/site/Loaders";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHeader } from "../components/site/PageHeader";
-import {
-  ArrowUpRight,
-  BookOpen,
-  FileText,
-  GraduationCap,
-  Linkedin,
-  Mail,
-  Mic,
-  MapPin,
-  Youtube,
-} from "lucide-react";
+import { BookOpen, FileText, GraduationCap, Linkedin, Mail, Mic, Youtube } from "lucide-react";
 import {
   CONTACT_EMAIL,
   CONTACT_FORM_URL,
@@ -91,7 +81,6 @@ function Contact() {
   return (
     <>
       <PageHeader
-        eyebrow="Get in Touch"
         title="Contact"
         lead="Editorial enquiries, article submissions, speaking and training requests, and research or academic collaboration are all welcome."
       />
@@ -106,20 +95,20 @@ function Contact() {
           filled in.
         </p>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {ENQUIRY_CATEGORIES.map(({ id, icon: Icon, title, desc, subject, link }) => (
+        <div className="mt-6 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {ENQUIRY_CATEGORIES.map(({ id, title, desc, subject, link }) => (
             <article
               key={id}
               id={id}
-              className="flex h-full scroll-mt-24 flex-col rounded-2xl border border-border bg-card p-5 red-glow"
+              className="flex h-full scroll-mt-24 flex-col border-t border-border pt-5"
             >
-              <h3 className="mt-4 font-serif text-lg leading-tight text-foreground">{title}</h3>
+              <h3 className="font-serif text-lg leading-tight text-foreground">{title}</h3>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{desc}</p>
 
               <div className="mt-5 flex flex-wrap items-center gap-2">
                 <a
                   href={mailtoLink(subject)}
-                  className="inline-flex items-center gap-2 rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:opacity-90"
+                  className="inline-flex items-center gap-2 rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:opacity-90"
                 >
                   <Mail className="h-3.5 w-3.5" />
                   Email
@@ -127,7 +116,7 @@ function Contact() {
                 <Link
                   to={link.to}
                   hash={"hash" in link ? link.hash : undefined}
-                  className="inline-flex items-center gap-2 rounded-full border border-primary/40 px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                  className="inline-flex items-center gap-2 rounded-md border border-primary/40 px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
                 >
                   {link.label}
                 </Link>
@@ -140,7 +129,7 @@ function Contact() {
       {/* Main Contact Section */}
       <section className="container-editorial mt-10 mb-20 grid gap-8 lg:grid-cols-[1fr_360px]">
         {/* Contact Form */}
-        <div className="rounded-2xl border border-border bg-card p-6 md:p-8">
+        <div>
           <h2 className="font-serif text-2xl">Send a message</h2>
 
           <p className="mt-2 text-sm text-muted-foreground">
@@ -166,8 +155,8 @@ function Contact() {
         {/* Contact Sidebar */}
         <aside className="space-y-6">
           {/* Reach us */}
-          <div className="on-ink rounded-2xl border border-border bg-ink p-6">
-            <h3 className="font-serif text-primary text-lg">Reach us</h3>
+          <div className="border-t border-border pt-6">
+            <h3 className="font-serif text-lg text-foreground">Reach us</h3>
 
             <ul className="mt-4 space-y-4 text-sm">
               {/* Email */}
@@ -210,14 +199,10 @@ function Contact() {
           </div>
 
           {/* Find us — Google Map */}
-          <div className="on-ink rounded-2xl border border-border bg-ink p-6">
-            <h3 className="font-serif text-primary text-lg">Find us</h3>
+          <div className="border-t border-border pt-6">
+            <h3 className="font-serif text-lg text-foreground">Find us</h3>
 
-            <div className="mt-4 flex items-start gap-3">
-              <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-primary/40 bg-primary/10 text-primary">
-                <MapPin className="h-4 w-4" />
-              </div>
-
+            <div className="mt-4">
               <address className="not-italic text-sm leading-relaxed">
                 <p className="font-semibold text-foreground">Venugopal Bere</p>
                 <p className="text-foreground/70">Educational Consultant & Teacher Trainer</p>
@@ -247,10 +232,9 @@ function Contact() {
               href={MAP_LINK_URL}
               target="_blank"
               rel="noreferrer"
-              className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+              className="mt-4 inline-block text-sm font-semibold text-primary underline-offset-4 hover:underline"
             >
               Open in Google Maps
-              <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
         </aside>
