@@ -90,10 +90,11 @@ function PrivacyPolicy() {
             </li>
             <li id="chat" className="scroll-mt-24">
               <strong className="text-foreground">&ldquo;Ask the Review&rdquo; chat.</strong> The
-              questions you type are sent to an AI service, which generates the answer, and may be
-              kept for a short time to run and improve the chat. Nothing is sent until you press
-              &ldquo;Agree and start&rdquo;. Please do not type personal information into the chat.
-              Basis: your consent (DPDP Act s.6; GDPR Art. 6(1)(a)).
+              questions you type are sent to Google Gemini (Google LLC), which generates the answer.
+              We use Gemini&rsquo;s paid service, under which Google does not use your questions to
+              improve its products. Nothing is sent until you press &ldquo;Agree and start&rdquo;.
+              Please do not type personal information into the chat. Basis: your consent (DPDP Act
+              s.6; GDPR Art. 6(1)(a)).
             </li>
             <li>
               <strong className="text-foreground">Visit statistics.</strong> Pages viewed, device
@@ -148,9 +149,8 @@ function PrivacyPolicy() {
           <p>
             We use these service providers, who process data on our behalf and only for the purposes
             above: our website host, Supabase (newsletter list and website database), Jotform
-            (forms), Google (Google Analytics, YouTube videos and Google Maps), and an AI service
-            that answers chat questions. We share data with authorities only when the law requires
-            it.
+            (forms) and Google (Google Analytics, YouTube videos, Google Maps, and Google Gemini for
+            the chat). We share data with authorities only when the law requires it.
           </p>
           <p>
             Some of these providers store data outside India and outside the European Union,
@@ -251,9 +251,10 @@ function PrivacyPolicy() {
         <Section title="Emails we send">
           <p>
             Every newsletter email names {SITE_NAME} as the sender, has a subject line that
-            describes its content, gives our postal address and includes a one-click unsubscribe
-            link that works without logging in. Unsubscribing takes effect immediately and is always
-            honoured within 10 business days. We never sell or pass on email addresses.
+            describes its content, gives our postal address and includes an unsubscribe link that
+            works without logging in. Unsubscribing on the website takes effect immediately;
+            requests made by replying to an email are always honoured within 10 business days. We
+            never sell or pass on email addresses.
           </p>
         </Section>
 

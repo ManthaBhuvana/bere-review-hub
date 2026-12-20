@@ -163,9 +163,8 @@ export function Chatbot() {
           {!agreed ? (
             <div className="on-ink border-t border-border bg-ink p-4 text-sm leading-relaxed">
               <p className="text-foreground/85">
-                Your questions are sent to an AI service, which generates the answers, and may be
-                kept for a short time to run and improve this chat. Please do not type personal
-                details. See the{" "}
+                Your questions are sent to Google Gemini, an AI service, which generates the
+                answers. Please do not type personal details. See the{" "}
                 <Link to="/privacy-policy" hash="chat" className="text-primary underline">
                   Privacy Policy
                 </Link>
