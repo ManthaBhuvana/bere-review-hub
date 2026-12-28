@@ -1,15 +1,16 @@
-import { Spinner } from "@/components/site/Loaders";
 // Shared pieces for the /admin editorial area (client-only).
 import { useEffect, useState, type ReactNode } from "react";
+import { Navigate } from "@tanstack/react-router";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 
 export type Role = "editor" | "developer";
 
 export function useEditor() {
-  const [session, setSession] = useState<Session | null>(null);
-  const [role, setRole] = useState<Role | null>(null);
-  const [loading, setLoading] = useState(true);
+  // undefined = Supabase has not answered yet, so nobody is sent away too early.
+  const [session, setSession] = useState<Session | null | undefined>(undefined);
+  // The role is kept with the user it belongs to, so it never applies to another account.
+  const [checked, setChecked] = useState<{ userId: string; role: Role | null } | null>(null);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
@@ -17,25 +18,32 @@ export function useEditor() {
     return () => sub.subscription.unsubscribe();
   }, []);
 
+  // Depends on the user, not the session: Supabase sends a new session object
+  // each time the browser tab is opened again or the login is renewed. Checking
+  // the role again then would close the editor and lose unsaved text.
+  const userId = session?.user.id;
   useEffect(() => {
-    if (!session) {
-      setRole(null);
-      setLoading(false);
-      return;
-    }
-    setLoading(true);
+    if (!userId) return setChecked(null);
+    let current = true;
     supabase
       .from("editors")
       .select("role")
-      .eq("user_id", session.user.id)
+      .eq("user_id", userId)
       .maybeSingle()
       .then(({ data }) => {
-        setRole((data?.role as Role) ?? null);
-        setLoading(false);
+        if (current) setChecked({ userId, role: (data?.role as Role) ?? null });
       });
-  }, [session]);
+    return () => {
+      current = false;
+    };
+  }, [userId]);
 
-  return { session, role, loading };
+  const roleKnown = !!userId && checked?.userId === userId;
+  return {
+    session: session ?? null,
+    role: roleKnown ? checked.role : null,
+    loading: session === undefined || (!!userId && !roleKnown),
+  };
 }
 
 /** ISO → "2026-10-19T06:00" in Indian Standard Time (for <input type="datetime-local">). */
@@ -108,11 +116,6 @@ export function Field({
 
 export function AdminGate({ children }: { children: (ctx: { role: Role }) => ReactNode }) {
   const { session, role, loading } = useEditor();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [err, setErr] = useState<string | null>(null);
-  const [signingIn, setSigningIn] = useState(false);
-
   if (loading)
     return (
       <div className="container-editorial max-w-md py-20" aria-busy="true" aria-label="Loading">
@@ -123,52 +126,8 @@ export function AdminGate({ children }: { children: (ctx: { role: Role }) => Rea
       </div>
     );
 
-  if (!session)
-    return (
-      <div className="container-editorial max-w-md py-20">
-        <h1 className="font-serif text-3xl text-foreground">Editorial sign-in</h1>
-        <form
-          className="mt-6 space-y-4"
-          onSubmit={async (e) => {
-            e.preventDefault();
-            setErr(null);
-            setSigningIn(true);
-            const { error } = await supabase.auth.signInWithPassword({ email, password });
-            setSigningIn(false);
-            if (error) setErr(error.message);
-          }}
-        >
-          <Field label="Email">
-            <input
-              className={inputCls}
-              type="email"
-              required
-              autoComplete="username"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </Field>
-          <Field label="Password">
-            <input
-              className={inputCls}
-              type="password"
-              required
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </Field>
-          {err && <p className="text-sm text-destructive">{err}</p>}
-          <button
-            disabled={signingIn}
-            className="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-70"
-          >
-            {signingIn && <Spinner />}
-            {signingIn ? "Signing in" : "Sign in"}
-          </button>
-        </form>
-      </div>
-    );
+  // Signed out: nothing of the editorial desk is shown. Sign in at /admin/login.
+  if (!session) return <Navigate to="/" replace />;
 
   if (!role)
     return (

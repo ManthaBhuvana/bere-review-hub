@@ -12,6 +12,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { reportError, startErrorTracking } from "../lib/error-tracking";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteNav } from "../components/site/SiteNav";
 import { SiteFooter } from "../components/site/SiteFooter";
@@ -127,6 +128,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
+    reportError(error);
     reportLovableError(error instanceof Error ? error : new Error(String(error)), {
       boundary: "tanstack_root_error_component",
     });
@@ -250,6 +252,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useEffect(() => startErrorTracking(), []);
 
   return (
     <QueryClientProvider client={queryClient}>

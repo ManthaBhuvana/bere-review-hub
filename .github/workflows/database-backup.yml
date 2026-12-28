@@ -1,0 +1,57 @@
+# Weekly encrypted backup of the website database (articles, reflections,
+# resources, subscribers, editors).
+#
+# The repository is public, so anyone with a GitHub account can download the
+# backup file. It is encrypted with BACKUP_PASSPHRASE and is useless without it:
+# use a long, random passphrase and keep it in a password manager.
+#
+# Not included: uploaded images and PDFs (Supabase Storage) and login accounts.
+#
+# Setup: Settings → Secrets and variables → Actions → New repository secret
+#   SUPABASE_DB_URL    Supabase → Connect → Session pooler → URI, with the password filled in
+#   BACKUP_PASSPHRASE  at least 20 characters
+#
+# To open a backup:  gpg --decrypt database.dump.gpg > database.dump
+name: Database backup
+
+on:
+  schedule:
+    - cron: "30 20 * * 0" # Sunday 20:30 UTC = Monday 02:00 IST
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Dump and encrypt
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          if [ -z "$SUPABASE_DB_URL" ]; then echo "::error::Add the SUPABASE_DB_URL secret."; exit 1; fi
+          if [ "${#BACKUP_PASSPHRASE}" -lt 20 ]; then echo "::error::BACKUP_PASSPHRASE must have at least 20 characters."; exit 1; fi
+
+          # The unencrypted dump is never written to disk.
+          docker run --rm -e SUPABASE_DB_URL -e PGSSLMODE=require postgres:18 \
+            sh -c 'exec pg_dump "$SUPABASE_DB_URL" --format=custom --no-owner --schema=public --schema=private' \
+            | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 3 \
+                --symmetric --cipher-algo AES256 --output database.dump.gpg 3<<<"$BACKUP_PASSPHRASE"
+
+          # Check that the file opens again and contains the main tables.
+          gpg --batch --quiet --pinentry-mode loopback --passphrase-fd 3 \
+              --decrypt database.dump.gpg 3<<<"$BACKUP_PASSPHRASE" \
+            | docker run --rm -i postgres:18 pg_restore --list > contents.txt
+          for t in articles reflections subscribers; do
+            grep -q "TABLE DATA public $t " contents.txt || { echo "::error::Table $t is missing from the backup."; exit 1; }
+          done
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: database-backup
+          path: database.dump.gpg
+          retention-days: 90
+          if-no-files-found: error

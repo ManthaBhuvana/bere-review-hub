@@ -25,6 +25,8 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ThankYouRouteImport } from './routes/thank-you'
 import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminLoginRouteImport } from './routes/admin.login'
+import { Route as AdminResetPasswordRouteImport } from './routes/admin.reset-password'
 import { Route as ArticlesIndexRouteImport } from './routes/articles.index'
 import { Route as ArticlesSlugRouteImport } from './routes/articles.$slug'
 import { Route as FrameworksProfessionalLearningFrameworkRouteImport } from './routes/frameworks_.professional-learning-framework'
@@ -113,6 +115,16 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/admin/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin/login',
+  path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminResetPasswordRoute = AdminResetPasswordRouteImport.update({
+  id: '/admin/reset-password',
+  path: '/admin/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ArticlesIndexRoute = ArticlesIndexRouteImport.update({
   id: '/articles/',
   path: '/articles/',
@@ -166,6 +178,8 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
   '/unsubscribe': typeof UnsubscribeRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/reset-password': typeof AdminResetPasswordRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/frameworks/professional-learning-framework': typeof FrameworksProfessionalLearningFrameworkRoute
   '/friday-reflection/$slug': typeof FridayReflectionSlugRoute
@@ -191,6 +205,8 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
   '/unsubscribe': typeof UnsubscribeRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/reset-password': typeof AdminResetPasswordRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/frameworks/professional-learning-framework': typeof FrameworksProfessionalLearningFrameworkRoute
   '/friday-reflection/$slug': typeof FridayReflectionSlugRoute
@@ -217,6 +233,8 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
   '/unsubscribe': typeof UnsubscribeRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/reset-password': typeof AdminResetPasswordRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/frameworks_/professional-learning-framework': typeof FrameworksProfessionalLearningFrameworkRoute
   '/friday-reflection/$slug': typeof FridayReflectionSlugRoute
@@ -244,6 +262,8 @@ export interface FileRouteTypes {
     | '/terms'
     | '/thank-you'
     | '/unsubscribe'
+    | '/admin/login'
+    | '/admin/reset-password'
     | '/articles/$slug'
     | '/frameworks/professional-learning-framework'
     | '/friday-reflection/$slug'
@@ -269,6 +289,8 @@ export interface FileRouteTypes {
     | '/terms'
     | '/thank-you'
     | '/unsubscribe'
+    | '/admin/login'
+    | '/admin/reset-password'
     | '/articles/$slug'
     | '/frameworks/professional-learning-framework'
     | '/friday-reflection/$slug'
@@ -294,6 +316,8 @@ export interface FileRouteTypes {
     | '/terms'
     | '/thank-you'
     | '/unsubscribe'
+    | '/admin/login'
+    | '/admin/reset-password'
     | '/articles/$slug'
     | '/frameworks_/professional-learning-framework'
     | '/friday-reflection/$slug'
@@ -320,6 +344,8 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   ThankYouRoute: typeof ThankYouRoute
   UnsubscribeRoute: typeof UnsubscribeRoute
+  AdminLoginRoute: typeof AdminLoginRoute
+  AdminResetPasswordRoute: typeof AdminResetPasswordRoute
   ArticlesSlugRoute: typeof ArticlesSlugRoute
   FrameworksProfessionalLearningFrameworkRoute: typeof FrameworksProfessionalLearningFrameworkRoute
   FridayReflectionSlugRoute: typeof FridayReflectionSlugRoute
@@ -444,6 +470,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/reset-password': {
+      id: '/admin/reset-password'
+      path: '/admin/reset-password'
+      fullPath: '/admin/reset-password'
+      preLoaderRoute: typeof AdminResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/articles/': {
       id: '/articles/'
       path: '/articles'
@@ -512,6 +552,8 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   ThankYouRoute: ThankYouRoute,
   UnsubscribeRoute: UnsubscribeRoute,
+  AdminLoginRoute: AdminLoginRoute,
+  AdminResetPasswordRoute: AdminResetPasswordRoute,
   ArticlesSlugRoute: ArticlesSlugRoute,
   FrameworksProfessionalLearningFrameworkRoute:
     FrameworksProfessionalLearningFrameworkRoute,

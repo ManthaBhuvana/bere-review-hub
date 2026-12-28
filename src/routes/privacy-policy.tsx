@@ -102,6 +102,12 @@ function PrivacyPolicy() {
               &ldquo;Accept&rdquo; in the cookie notice. Basis: your consent (DPDP Act s.6; GDPR
               Art. 6(1)(a); German TDDDG s.25).
             </li>
+            <li>
+              <strong className="text-foreground">Error reports.</strong> If a page fails to work, a
+              technical report (the error, the page address and your browser type) may be sent to
+              Sentry, so that we can fix it. It contains no cookies and nothing you typed into a
+              form. Basis: our legitimate interest in a working, secure website (GDPR Art. 6(1)(f)).
+            </li>
           </ul>
           <p>
             We collect only what each purpose needs. We do not sell or rent your personal data, we
@@ -149,8 +155,9 @@ function PrivacyPolicy() {
           <p>
             We use these service providers, who process data on our behalf and only for the purposes
             above: our website host, Supabase (newsletter list and website database), Jotform
-            (forms) and Google (Google Analytics, YouTube videos, Google Maps, and Google Gemini for
-            the chat). We share data with authorities only when the law requires it.
+            (forms), Sentry (error reports) and Google (Google Analytics, YouTube videos, Google
+            Maps, and Google Gemini for the chat). We share data with authorities only when the law
+            requires it.
           </p>
           <p>
             Some of these providers store data outside India and outside the European Union,
