@@ -32,7 +32,7 @@ export function InlineMd({ children }: { children: string }) {
 // The manuscript is stored as Markdown. Two shortcodes may be placed on a line
 // of their own, exactly where the Editor wants them to appear:
 //   [[FRAMEWORK]]  the Bere Professional Learning Framework panel
-//   [[DOWNLOAD]]   the "DOWNLOAD CHECKLIST (PDF)" call to action
+//   [[DOWNLOAD]]   the "Download (PDF)" call to action
 // If a shortcode isn't used, the website adds that block automatically
 // (framework after the body, download after the framework).
 const SHORTCODE = /^\s*\[\[(FRAMEWORK|DOWNLOAD)\]\]\s*$/m;
@@ -196,7 +196,7 @@ export function DownloadCta({
           className="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90"
         >
           <Download className="h-4 w-4 text-primary" />
-          Download checklist (PDF)
+          Download (PDF)
         </a>
         <a
           href={resource.file_url}

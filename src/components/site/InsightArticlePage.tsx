@@ -289,7 +289,7 @@ export function InsightArticlePage({
                 }
                 className="mt-4 flex items-center justify-center gap-2 rounded-md bg-ink px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90"
               >
-                <Download className="h-4 w-4 text-primary" /> Download Checklist (PDF)
+                <Download className="h-4 w-4 text-primary" /> Download (PDF)
               </a>
             </div>
           )}

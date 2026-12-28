@@ -45,7 +45,7 @@ function PrivacyPolicy() {
     <>
       <PageHeader
         title="Privacy Policy"
-        lead="How this website collects, uses and protects your information. Last updated: 21 December 2026."
+        lead="How this website collects, uses and protects your information. Last updated: 28 December 2026."
       />
 
       <section className="container-editorial mb-20 mt-10 max-w-3xl space-y-8 text-sm leading-relaxed text-muted-foreground">

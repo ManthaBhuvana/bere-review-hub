@@ -37,6 +37,8 @@ function load() {
         httpBodies: [],
         urlQueryParams: false,
       },
+      // Harmless: the browser skips the page fade when the tab is in the background.
+      ignoreErrors: [/Transition was (aborted|skipped)/],
       integrations: (defaults) => defaults.filter((i) => i.name !== "BrowserSession"),
       beforeBreadcrumb: (crumb) => (crumb.category === "console" ? null : clean(crumb)),
       beforeSend: (event) => ({

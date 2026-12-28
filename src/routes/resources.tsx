@@ -293,7 +293,7 @@ function Resources() {
             return (
               <article
                 key={category.name}
-                className="flex h-full flex-col border-t border-border pt-6"
+                className="flex h-full min-w-0 flex-col border-t border-border pt-6"
               >
                 <div className="flex items-center gap-3">
                   <h3 className="font-serif text-lg leading-tight text-foreground">
@@ -445,8 +445,8 @@ function Resources() {
             ))}
           </CarouselContent>
 
-          <CarouselPrevious className="hidden sm:flex" />
-          <CarouselNext className="hidden sm:flex" />
+          <CarouselPrevious className="-left-4 hidden sm:flex 2xl:-left-12" />
+          <CarouselNext className="-right-4 hidden sm:flex 2xl:-right-12" />
         </Carousel>
       </section>
 

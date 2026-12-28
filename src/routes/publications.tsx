@@ -89,7 +89,7 @@ function CiteButton({ citation }: { citation: string }) {
     <button
       type="button"
       onClick={handleCopy}
-      aria-label={copied ? "Citation copied" : "Copy citation"}
+      aria-label={copied ? "Copied" : "Cite: copy citation"}
       className="inline-flex items-center gap-1.5 self-start rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-foreground/80 transition-colors hover:border-primary hover:text-primary"
     >
       {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
