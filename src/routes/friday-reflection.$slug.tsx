@@ -1,3 +1,4 @@
+import { Orbit } from "@/components/site/Orbit";
 import { safeJsonLd } from "@/lib/json-ld";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect } from "react";
@@ -131,8 +132,9 @@ function ReflectionPage() {
       )}
 
       {/* Header */}
-      <header className="on-ink border-b border-border/50 bg-ink">
-        <div className="container-editorial py-12 md:py-16">
+      <header className="on-ink relative overflow-hidden bg-ink">
+        <Orbit className="absolute -right-40 -top-44 h-[34rem] w-[34rem] text-primary md:-right-24" />
+        <div className="container-editorial relative py-12 md:py-20">
           <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
             <Link
               to="/friday-reflection"

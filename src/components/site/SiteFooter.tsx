@@ -40,7 +40,11 @@ export function SiteFooter() {
   return (
     <footer className="on-ink mt-20 border-t border-border/60 bg-ink text-foreground">
       {/* ================= MAIN FOOTER ================= */}
-      <div className="container-editorial py-10 md:py-12">
+      <div className="container-editorial py-12 md:py-16">
+        {/* Motto */}
+        <p className="mb-10 border-b border-border pb-8 font-serif text-[clamp(1.5rem,4.4vw,3.5rem)] italic leading-tight text-primary md:mb-14 md:pb-12">
+          {FOOTER_TEXT.motto}
+        </p>
         <div className="grid gap-10 md:grid-cols-12 md:gap-8">
           {/* ================= BRAND ================= */}
           <div className="md:col-span-7">
@@ -67,9 +71,6 @@ export function SiteFooter() {
                 </p>
               </div>
             </div>
-
-            {/* Motto */}
-            <p className="mt-6 font-serif text-sm text-primary sm:text-base">{FOOTER_TEXT.motto}</p>
 
             {/* Newsletter */}
             <div className="mt-6 max-w-xl">

@@ -6,14 +6,25 @@ import {
   type ArticleSummary,
 } from "@/lib/articles-db";
 
-/** One article in a grid: image, title, summary and a line of details. No box around it. */
-export function ArticleCard({ article }: { article: ArticleSummary }) {
+/**
+ * One article in a grid: image, title, summary and a line of details. No box
+ * around it. `lead` is the large version for the newest article.
+ */
+export function ArticleCard({
+  article,
+  lead = false,
+}: {
+  article: ArticleSummary;
+  lead?: boolean;
+}) {
   return (
     <article className="group flex h-full flex-col">
       <Link
         to="/articles/$slug"
         params={{ slug: article.slug }}
-        className="block aspect-[1200/630] overflow-hidden rounded-lg bg-ink"
+        className={`block overflow-hidden rounded-lg bg-ink ${
+          lead ? "aspect-[1200/630] lg:aspect-[4/3]" : "aspect-[1200/630]"
+        }`}
         tabIndex={-1}
         aria-hidden="true"
       >
@@ -21,8 +32,11 @@ export function ArticleCard({ article }: { article: ArticleSummary }) {
           <img
             src={article.featured_image_url}
             alt=""
+            width={1200}
+            height={630}
             loading="lazy"
-            className="h-full w-full object-cover"
+            decoding="async"
+            className="card-image h-full w-full object-cover"
           />
         ) : (
           <div className="grid h-full w-full place-items-center font-serif text-3xl text-primary/70">
@@ -30,7 +44,11 @@ export function ArticleCard({ article }: { article: ArticleSummary }) {
           </div>
         )}
       </Link>
-      <h3 className="mt-5 font-serif text-xl leading-snug text-foreground">
+      <h3
+        className={`mt-5 font-serif text-foreground ${
+          lead ? "text-2xl leading-tight md:text-4xl" : "text-xl leading-snug"
+        }`}
+      >
         <Link
           to="/articles/$slug"
           params={{ slug: article.slug }}
@@ -39,7 +57,11 @@ export function ArticleCard({ article }: { article: ArticleSummary }) {
           {article.title}
         </Link>
       </h3>
-      <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+      <p
+        className={`mt-2 line-clamp-3 leading-relaxed text-muted-foreground ${
+          lead ? "max-w-2xl text-base" : "flex-1 text-sm"
+        }`}
+      >
         {summaryText(article)}
       </p>
       <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">

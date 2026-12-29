@@ -143,8 +143,8 @@ export function SiteNav() {
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b border-border/60 backdrop-blur transition-colors ${
-        scrolled ? "bg-background/95" : "bg-background/80"
+      className={`sticky top-0 z-40 border-b bg-background transition-colors ${
+        scrolled ? "border-border" : "border-transparent"
       }`}
     >
       <div className="container-editorial flex h-16 items-center gap-4 lg:h-20">
@@ -166,7 +166,7 @@ export function SiteNav() {
             <Link
               key={n.to}
               to={n.to}
-              className="link-underline link-underline-hover whitespace-nowrap text-[13px] font-medium xl:text-sm text-foreground/85 transition-colors hover:text-primary [&.active]:text-primary"
+              className="link-underline link-underline-hover whitespace-nowrap text-[13px] font-medium xl:text-sm text-foreground/85 transition-colors hover:text-primary [&.active]:bg-[length:100%_1px] [&.active]:text-primary"
               activeProps={{ className: "active" }}
               activeOptions={{ exact: false }}
             >

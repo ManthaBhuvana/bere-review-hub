@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { Orbit } from "./Orbit";
 import {
   formatReflectionDate,
   reflectionParagraphs,
@@ -26,13 +27,14 @@ export function ReflectionFeature({
   const lines = reflectionParagraphs(reflection.body_md);
 
   return (
-    <div className="on-ink rounded-xl bg-ink p-6 sm:p-8 md:p-12">
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
+    <div className="on-ink relative overflow-hidden rounded-xl bg-ink p-6 sm:p-8 md:p-14">
+      <Orbit className="absolute -bottom-56 -right-56 h-[36rem] w-[36rem] text-primary" />
+      <div className="relative grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
         {/* Left: reflection */}
         <div>
           <h2
             id={headingId}
-            className="font-serif text-3xl leading-tight text-foreground md:text-4xl"
+            className="font-serif text-3xl leading-[1.08] text-foreground md:text-5xl"
           >
             {reflection.title}
           </h2>
@@ -66,7 +68,7 @@ export function ReflectionFeature({
                 </p>
               )}
               {reflection.question && (
-                <p className="mt-2 font-serif text-xl leading-snug text-foreground">
+                <p className="mt-3 font-serif text-2xl leading-snug text-foreground md:text-3xl">
                   {reflection.question}
                 </p>
               )}
@@ -87,7 +89,7 @@ export function ReflectionFeature({
         </div>
       </div>
 
-      <div className="mt-10 flex flex-col gap-5 border-t border-border pt-6 md:flex-row md:items-center md:justify-between">
+      <div className="relative mt-10 flex flex-col gap-5 border-t border-border pt-6 md:flex-row md:items-center md:justify-between">
         {reflection.hashtags.length > 0 ? (
           <p className="text-xs text-muted-foreground" aria-label="Hashtags">
             {reflection.hashtags.map((tag) => `#${tag}`).join(" ")}

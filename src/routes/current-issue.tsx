@@ -1,5 +1,5 @@
 import { JotformEmbed } from "@/components/site/JotformEmbed";
-import { blurStyle } from "@/lib/blur-placeholders";
+import { IssueBook } from "@/components/site/IssueBook";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 
@@ -41,13 +41,8 @@ function CurrentIssue() {
       />
 
       {/* Table of Contents */}
-      <section className="container-editorial mt-12 grid gap-8 md:grid-cols-[200px_1fr]">
-        <img
-          src="/images/pdfs/volume-1-cover.webp"
-          style={blurStyle("/images/pdfs/volume-1-cover.webp")}
-          alt="Volume 1, Issue 1 of The Venugopal Bere Educational Review"
-          className="w-full rounded-lg border border-border object-cover"
-        />
+      <section className="container-editorial mt-12 grid gap-8 md:grid-cols-[260px_1fr] md:items-center md:gap-16">
+        <IssueBook className="mx-auto w-52 md:w-60" />
 
         <div>
           <h2 className="font-serif text-xl text-foreground">Table of Contents</h2>
