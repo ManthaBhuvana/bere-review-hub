@@ -304,7 +304,7 @@ function IssueArticlePage({ article }: { article: Article }) {
       {/* Article Header */}
       <div className="reading-progress" aria-hidden="true" />
       <section className="on-ink relative overflow-hidden bg-ink">
-        <Orbit className="absolute -right-40 -top-44 h-[34rem] w-[34rem] text-primary md:-right-24" />
+        <Orbit className="absolute -right-40 -top-44 h-136 w-136 text-primary md:-right-24" />
         <div className="container-editorial relative py-12 md:py-20">
           <nav aria-label="Breadcrumb" className="text-sm">
             <Link

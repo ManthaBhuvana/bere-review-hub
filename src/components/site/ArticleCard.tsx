@@ -23,7 +23,7 @@ export function ArticleCard({
         to="/articles/$slug"
         params={{ slug: article.slug }}
         className={`block overflow-hidden rounded-lg bg-ink ${
-          lead ? "aspect-[1200/630] lg:aspect-[4/3]" : "aspect-[1200/630]"
+          lead ? "aspect-1200/630 lg:aspect-4/3" : "aspect-1200/630"
         }`}
         tabIndex={-1}
         aria-hidden="true"

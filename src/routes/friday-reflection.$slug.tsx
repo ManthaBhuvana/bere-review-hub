@@ -133,7 +133,7 @@ function ReflectionPage() {
 
       {/* Header */}
       <header className="on-ink relative overflow-hidden bg-ink">
-        <Orbit className="absolute -right-40 -top-44 h-[34rem] w-[34rem] text-primary md:-right-24" />
+        <Orbit className="absolute -right-40 -top-44 h-136 w-136 text-primary md:-right-24" />
         <div className="container-editorial relative py-12 md:py-20">
           <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
             <Link
@@ -159,7 +159,7 @@ function ReflectionPage() {
             <img
               src={r.image_url}
               alt={r.image_alt ?? ""}
-              className="aspect-[1200/630] w-full object-cover"
+              className="aspect-1200/630 w-full object-cover"
               fetchPriority="high"
             />
           </figure>

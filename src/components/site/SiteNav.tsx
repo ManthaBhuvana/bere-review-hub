@@ -166,7 +166,7 @@ export function SiteNav() {
             <Link
               key={n.to}
               to={n.to}
-              className="link-underline link-underline-hover whitespace-nowrap text-[13px] font-medium xl:text-sm text-foreground/85 transition-colors hover:text-primary [&.active]:bg-[length:100%_1px] [&.active]:text-primary"
+              className="link-underline link-underline-hover whitespace-nowrap text-[13px] font-medium xl:text-sm text-foreground/85 transition-colors hover:text-primary [&.active]:bg-size-[100%_1px] [&.active]:text-primary"
               activeProps={{ className: "active" }}
               activeOptions={{ exact: false }}
             >

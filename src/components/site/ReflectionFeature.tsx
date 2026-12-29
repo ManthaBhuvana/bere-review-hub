@@ -28,7 +28,7 @@ export function ReflectionFeature({
 
   return (
     <div className="on-ink relative overflow-hidden rounded-xl bg-ink p-6 sm:p-8 md:p-14">
-      <Orbit className="absolute -bottom-56 -right-56 h-[36rem] w-[36rem] text-primary" />
+      <Orbit className="absolute -bottom-56 -right-56 h-144 w-xl text-primary" />
       <div className="relative grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
         {/* Left: reflection */}
         <div>
