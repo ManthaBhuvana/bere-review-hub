@@ -34,7 +34,7 @@ export function ReflectionFeature({
         <div>
           <h2
             id={headingId}
-            className="font-serif text-3xl leading-[1.08] text-foreground md:text-5xl"
+            className="font-serif text-3xl leading-[1.08] text-foreground md:text-4xl"
           >
             {reflection.title}
           </h2>
@@ -68,7 +68,7 @@ export function ReflectionFeature({
                 </p>
               )}
               {reflection.question && (
-                <p className="mt-3 font-serif text-2xl leading-snug text-foreground md:text-3xl">
+                <p className="mt-3 font-serif text-xl leading-snug text-foreground md:text-2xl">
                   {reflection.question}
                 </p>
               )}

@@ -109,23 +109,23 @@ function Home() {
         <div className="container-editorial relative grid pt-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-6 lg:pt-0">
           <div className="lg:self-center lg:py-12">
             <h1 className="enter font-serif text-foreground">
-              <span className="block text-[clamp(1.5rem,3.1vw,2.75rem)] leading-tight">
+              <span className="block text-[clamp(1.25rem,2vw,1.75rem)] leading-tight">
                 The Venugopal Bere{" "}
               </span>
-              <span className="mt-1 block text-[clamp(3.5rem,9vw,8rem)] italic leading-[0.92] tracking-[-0.03em] text-primary">
+              <span className="mt-1 block text-[clamp(2.75rem,5.6vw,4.75rem)] italic leading-[0.98] tracking-[-0.02em] text-primary">
                 Educational <br />
                 Review
               </span>
             </h1>
 
-            <p className="enter enter-2 mt-6 max-w-xl text-lg leading-relaxed text-foreground/90 md:mt-8 md:text-xl">
+            <p className="enter enter-2 mt-6 max-w-lg text-base leading-relaxed text-foreground/90 md:text-lg">
               {SITE_DESCRIPTION}
             </p>
 
             <div className="enter enter-3 mt-7 flex flex-wrap items-center gap-3 md:mt-9">
               <Link
                 to="/current-issue"
-                className="inline-flex items-center rounded-md bg-primary px-6 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-crimson-glow"
+                className="inline-flex items-center rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-crimson-glow"
               >
                 Read Volume 1, Issue 1
               </Link>
@@ -135,7 +135,7 @@ function Home() {
                   href={featured.pdfUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md border border-foreground/30 px-6 py-3 text-base font-semibold text-foreground transition-colors hover:border-primary"
+                  className="inline-flex items-center gap-2 rounded-md border border-foreground/30 px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-primary"
                 >
                   <Download className="h-4 w-4" />
                   Download the full issue
@@ -145,7 +145,7 @@ function Home() {
           </div>
 
           {/* Founder portrait, fading into the banner */}
-          <figure className="relative mx-auto mt-8 w-full max-w-80 self-end sm:max-w-96 lg:mr-0 lg:mt-10 lg:w-[27rem] lg:max-w-none xl:w-[30rem]">
+          <figure className="relative mx-auto mt-8 w-full max-w-80 self-end sm:max-w-96 lg:mr-0 lg:mt-10 lg:w-96 lg:max-w-none xl:w-104">
             <Orbit
               open
               className="orbit-fade absolute left-1/2 top-[52%] aspect-square w-[155%] -translate-x-1/2 -translate-y-1/2 text-primary"
@@ -153,7 +153,7 @@ function Home() {
             <img
               src="/hero-venugopal-bere-720.webp"
               srcSet="/hero-venugopal-bere-480.webp 480w, /hero-venugopal-bere-720.webp 720w, /hero-venugopal-bere.webp 960w"
-              sizes="(min-width: 1280px) 480px, (min-width: 1024px) 432px, (min-width: 640px) 384px, 320px"
+              sizes="(min-width: 1280px) 416px, (min-width: 1024px) 384px, (min-width: 640px) 384px, 320px"
               alt="Portrait of Venugopal Bere, Founder and Editor of The Venugopal Bere Educational Review"
               width={960}
               height={1200}
@@ -221,19 +221,19 @@ function Home() {
       )}
 
       {/* Principal Feature, Volume 1, Issue 1, with its contents */}
-      <section className="mt-20 bg-ash md:mt-28" aria-labelledby="principal-feature">
-        <div className="container-editorial grid gap-12 py-16 md:grid-cols-[auto_minmax(0,1fr)] md:items-center md:gap-20 md:py-24">
-          <IssueBook className="mx-auto w-56 md:w-64 lg:w-80" />
+      <section className="mt-20 bg-ash md:mt-24" aria-labelledby="principal-feature">
+        <div className="container-editorial grid gap-12 py-16 md:grid-cols-[auto_minmax(0,1fr)] md:items-center md:gap-20 md:py-20">
+          <IssueBook className="mx-auto w-56 md:w-60 lg:w-72" />
 
           <div>
             <h2
               id="principal-feature"
-              className="font-serif text-4xl leading-[1.05] text-foreground md:text-5xl lg:text-6xl"
+              className="font-serif text-4xl leading-[1.05] text-foreground md:text-5xl"
             >
               {featured.shortTitle ?? featured.title}
             </h2>
             <p className="mt-4 text-sm text-muted-foreground">By {featured.author}</p>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-foreground/90">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-foreground/90">
               {featured.excerpt}
             </p>
 
@@ -298,14 +298,14 @@ function Home() {
 
       {/* Friday Reflection, managed at /admin; the newest live one is shown here */}
       {reflection && (
-        <section className="container-editorial mt-20 md:mt-28" aria-labelledby="friday-reflection">
+        <section className="container-editorial mt-20 md:mt-24" aria-labelledby="friday-reflection">
           <ReflectionFeature reflection={reflection} />
         </section>
       )}
 
       {/* What the Review stands for */}
       <section
-        className="container-editorial mt-20 grid items-center gap-12 md:mt-28 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-20"
+        className="container-editorial mt-20 grid items-center gap-12 md:mt-24 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-20"
         aria-labelledby="commitments"
       >
         <div>
@@ -316,18 +316,18 @@ function Home() {
             {COMMITMENTS.map((c) => (
               <li
                 key={c}
-                className="reveal border-t border-border py-6 font-serif text-[clamp(1.6rem,3.3vw,2.75rem)] leading-[1.15] text-foreground last:border-b"
+                className="reveal border-t border-border py-5 font-serif text-[clamp(1.25rem,2vw,1.625rem)] leading-snug text-foreground last:border-b"
               >
                 {c}
               </li>
             ))}
           </ul>
         </div>
-        <PillarsDiagram className="mx-auto w-full max-w-md" />
+        <PillarsDiagram className="mx-auto w-full max-w-sm" />
       </section>
 
       {/* Explore the Review */}
-      <section className="container-editorial mt-20 md:mt-28" aria-labelledby="explore">
+      <section className="container-editorial mt-20 md:mt-24" aria-labelledby="explore">
         <h2 id="explore" className="font-serif text-4xl text-foreground md:text-5xl">
           Explore the Review
         </h2>
@@ -337,9 +337,9 @@ function Home() {
             <li key={title} className="border-t border-border">
               <Link
                 to={to}
-                className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1 py-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_auto] md:py-7"
+                className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1 py-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_auto] md:py-5"
               >
-                <h3 className="font-serif text-2xl text-foreground group-hover:text-primary md:text-3xl">
+                <h3 className="font-serif text-xl text-foreground group-hover:text-primary md:text-2xl">
                   {title}
                 </h3>
                 <p className="col-start-1 text-base leading-relaxed text-muted-foreground md:col-start-2">
@@ -356,8 +356,8 @@ function Home() {
       </section>
 
       {/* About teaser */}
-      <section className="container-editorial mt-20 md:mt-28" aria-labelledby="about-founder">
-        <div className="grid gap-8 md:grid-cols-[320px_1fr] md:items-center md:gap-16">
+      <section className="container-editorial mt-20 md:mt-24" aria-labelledby="about-founder">
+        <div className="grid gap-8 md:grid-cols-[260px_1fr] md:items-center md:gap-16">
           <div className="mx-auto aspect-3/4 w-56 overflow-hidden rounded-lg bg-ink md:w-full">
             <img
               src="/about-venugopal-bere.webp"
@@ -374,7 +374,7 @@ function Home() {
             <h2 id="about-founder" className="font-serif text-4xl text-foreground md:text-5xl">
               About Venugopal Bere
             </h2>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
               Educational leader, teacher educator, CBSE Resource Person and practitioner-scholar.
               For more than 30 years he has connected educational research with school leadership
               and classroom practice as an Academic Director and teacher educator.
@@ -390,7 +390,7 @@ function Home() {
       </section>
 
       {/* Subscribe */}
-      <section className="container-editorial mb-20 mt-20 md:mt-28">
+      <section className="container-editorial mb-20 mt-20 md:mt-24">
         <div className="grid gap-6 border-t border-border pt-10 md:grid-cols-2 md:items-center md:gap-12">
           <div>
             <h2 className="font-serif text-2xl text-foreground md:text-3xl">

@@ -1,254 +1,146 @@
-import { Spinner } from "@/components/site/Loaders";
-import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Linkedin, Youtube, Mail, MapPin, Phone } from "lucide-react";
-import { Crest } from "./Crest";
-import { NEWSLETTER_CONSENT_TEXT, subscribeToNewsletter } from "@/lib/newsletter";
+import { Orbit } from "./Orbit";
 import {
-  CONTACT_EMAIL,
-  COPYRIGHT_NOTICE,
-  DEVELOPER_CREDIT,
-  FOOTER_TEXT,
-  LINKEDIN_URL,
-  YOUTUBE_URL,
-  BUSINESS_PHONE,
-  BUSINESS_PHONE_LINK,
-} from "@/lib/site";
+  formatReflectionDate,
+  reflectionParagraphs,
+  type Reflection,
+  type ReflectionSummary,
+} from "@/lib/reflections-db";
+import { SITE_NAME } from "@/lib/site";
 
-export function SiteFooter() {
-  const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-
-  const handleSubscribe = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if (!email.trim()) return;
-
-    setStatus("loading");
-
-    try {
-      await subscribeToNewsletter(email, "footer");
-    } catch {
-      setStatus("error");
-      return;
-    }
-
-    setStatus("success");
-    setEmail("");
-  };
+/**
+ * The Friday Reflection panel (Oxford Blue, gold accents). Used on the homepage
+ * and at the top of /friday-reflection.
+ */
+export function ReflectionFeature({
+  reflection,
+  headingId = "friday-reflection",
+  showLinks = true,
+  label = "Friday Reflection",
+}: {
+  reflection: Reflection;
+  headingId?: string;
+  showLinks?: boolean;
+  /** Label shown with the date under the title. */
+  label?: string;
+}) {
+  const lines = reflectionParagraphs(reflection.body_md);
 
   return (
-    <footer className="on-ink mt-20 border-t border-border/60 bg-ink text-foreground">
-      {/* ================= MAIN FOOTER ================= */}
-      <div className="container-editorial py-12 md:py-16">
-        {/* Motto */}
-        <p className="mb-10 border-b border-border pb-8 font-serif text-[clamp(1.5rem,4.4vw,3.5rem)] italic leading-tight text-primary md:mb-14 md:pb-12">
-          {FOOTER_TEXT.motto}
-        </p>
-        <div className="grid gap-10 md:grid-cols-12 md:gap-8">
-          {/* ================= BRAND ================= */}
-          <div className="md:col-span-7">
-            <div className="flex items-start gap-3">
-              <Crest className="mt-0.5 h-10 w-10 shrink-0" />
-
-              <div>
-                <div className="font-serif text-lg font-bold leading-snug text-foreground">
-                  {FOOTER_TEXT.name}
-                </div>
-                <p className="mt-3 flex items-start gap-2 max-w-xl text-xs leading-relaxed text-foreground/65">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
-                  <span>
-                    Venugopal Bere – Educational Consultant &amp; Teacher Trainer, Plot No: 59 &amp;
-                    60, behind South India Shopping Mall, A.S.Raju Nagar, Vivekananda Nagar,
-                    Kukatpally, Hyderabad, Telangana 500072
-                  </span>
-                </p>
-                <p className="mt-2 flex items-center gap-2 text-xs text-foreground/65">
-                  <Phone className="h-4 w-4 shrink-0" />
-                  <a href={BUSINESS_PHONE_LINK} className="hover:text-primary">
-                    {BUSINESS_PHONE}
-                  </a>
-                </p>
-              </div>
-            </div>
-
-            {/* Newsletter */}
-            <div className="mt-6 max-w-xl">
-              <p className="mb-2 text-xs leading-relaxed text-foreground/55">
-                Stay informed about new issues, essays, and frameworks.
-              </p>
-
-              <form onSubmit={handleSubscribe} className="flex max-w-lg flex-col gap-2 sm:flex-row">
-                <input
-                  type="email"
-                  required
-                  aria-label="Email address"
-                  autoComplete="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Your email address"
-                  disabled={status === "loading"}
-                  className="w-full rounded-md border border-border/70 bg-transparent px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-60"
-                />
-
-                <button
-                  type="submit"
-                  disabled={status === "loading"}
-                  className="shrink-0 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-crimson-glow disabled:opacity-60"
-                >
-                  {status === "loading" ? (
-                    <span className="inline-flex items-center gap-2">
-                      <Spinner /> Subscribing
-                    </span>
-                  ) : (
-                    "Subscribe"
-                  )}
-                </button>
-              </form>
-
-              {status === "success" && (
-                <p className="mt-2 text-xs text-primary">
-                  Thanks for subscribing. New issues will arrive in your inbox.
-                </p>
-              )}
-
-              {status === "error" && (
-                <p className="mt-2 text-xs text-destructive">
-                  Something went wrong. Please try again.
-                </p>
-              )}
-
-              <p className="mt-2 text-[11px] leading-relaxed text-foreground/50">
-                By subscribing: {NEWSLETTER_CONSENT_TEXT}{" "}
-                <Link to="/privacy-policy" className="underline hover:text-primary">
-                  Privacy Policy
-                </Link>
-                .
-              </p>
-            </div>
-          </div>
-
-          {/* ================= EXPLORE ================= */}
-          <div className="md:col-span-3">
-            <h4 className="mb-4 font-serif text-base text-foreground">Explore</h4>
-
-            <ul className="space-y-2.5 text-sm text-foreground/75">
-              {[
-                ["/about", "About"],
-                ["/articles", "Articles & Insights"],
-                ["/friday-reflection", "Friday Reflection"],
-                ["/current-issue", "Current Issue"],
-                ["/publications", "Publications"],
-                ["/frameworks", "Frameworks"],
-                ["/resources", "Resources"],
-                ["/speaking", "Speaking & Training"],
-                ["/for-contributors", "Contributor Guidelines"],
-                ["/contact", "Contact"],
-              ].map(([to, label]) => (
-                <li key={label}>
-                  <Link to={to} className="transition-colors hover:text-primary">
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* ================= CONNECT ================= */}
-          <div className="md:col-span-2">
-            <h4 className="mb-4 font-serif text-base text-foreground">Connect</h4>
-
-            <div className="flex gap-3">
-              <a
-                href={LINKEDIN_URL}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-                className="hit-slop grid h-10 w-10 place-items-center rounded-full border border-border/70 text-foreground/70 transition-colors duration-200 hover:border-primary hover:text-primary"
-              >
-                <Linkedin className="h-4 w-4" />
-              </a>
-
-              <a
-                href={YOUTUBE_URL}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="YouTube"
-                className="hit-slop grid h-10 w-10 place-items-center rounded-full border border-border/70 text-foreground/70 transition-colors duration-200 hover:border-primary hover:text-primary"
-              >
-                <Youtube className="h-4 w-4" />
-              </a>
-
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                aria-label="Email"
-                className="hit-slop grid h-10 w-10 place-items-center rounded-full border border-border/70 text-foreground/70 transition-colors duration-200 hover:border-primary hover:text-primary"
-              >
-                <Mail className="h-4 w-4" />
-              </a>
-            </div>
-
-            <p className="mt-4 max-w-xs text-xs leading-relaxed text-muted-foreground">
-              Follow the review for new issues, essays, and frameworks.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* ================= COPYRIGHT BAR ================= */}
-      <div className="border-t border-border/40">
-        <div className="container-editorial flex flex-col items-center justify-center gap-3 py-6 text-center sm:py-7">
-          {/* Copyright */}
-          <p className="text-sm leading-relaxed text-muted-foreground">{COPYRIGHT_NOTICE}</p>
-
-          {/* Legal Links */}
-          <nav
-            aria-label="Legal information"
-            className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-muted-foreground"
+    <div className="on-ink relative overflow-hidden rounded-xl bg-ink p-6 sm:p-8 md:p-14">
+      <Orbit className="absolute -bottom-56 -right-56 h-[36rem] w-[36rem] text-primary" />
+      <div className="relative grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
+        {/* Left: reflection */}
+        <div>
+          <h2
+            id={headingId}
+            className="font-serif text-3xl leading-[1.08] text-foreground md:text-4xl"
           >
-            <Link
-              to="/privacy-policy"
-              className="transition-colors duration-200 hover:text-primary"
-            >
-              Privacy Policy
-            </Link>
+            {reflection.title}
+          </h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {label},{" "}
+            <time dateTime={reflection.publish_at}>
+              {formatReflectionDate(reflection.publish_at, false)}
+            </time>
+          </p>
 
-            <span aria-hidden="true" className="h-3 w-px bg-border" />
+          <div className="mt-6 space-y-3 text-base leading-relaxed text-foreground/85">
+            {lines.map((line, i) => (
+              <p key={i}>{line}</p>
+            ))}
+          </div>
 
-            <Link to="/terms" className="transition-colors duration-200 hover:text-primary">
-              Terms of Use
-            </Link>
+          {reflection.key_insight && (
+            <p className="mt-6 font-serif text-lg font-semibold leading-snug text-primary md:text-xl">
+              {reflection.key_insight}
+            </p>
+          )}
+        </div>
 
-            <span aria-hidden="true" className="h-3 w-px bg-border" />
+        {/* Right: question + closing thought */}
+        <div className="flex flex-col justify-between gap-10">
+          {(reflection.weekend_prompt || reflection.question) && (
+            <div className="border-t border-border pt-5">
+              {reflection.weekend_prompt && (
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  {reflection.weekend_prompt}
+                </p>
+              )}
+              {reflection.question && (
+                <p className="mt-3 font-serif text-xl leading-snug text-foreground md:text-2xl">
+                  {reflection.question}
+                </p>
+              )}
+            </div>
+          )}
 
-            <Link to="/legal-notice" className="transition-colors duration-200 hover:text-primary">
-              Legal Notice
-            </Link>
-
-            <span aria-hidden="true" className="h-3 w-px bg-border" />
-
-            <Link to="/unsubscribe" className="transition-colors duration-200 hover:text-primary">
-              Unsubscribe
-            </Link>
-
-            <span aria-hidden="true" className="h-3 w-px bg-border" />
-
-            <button
-              type="button"
-              onClick={() => window.dispatchEvent(new Event("open-cookie-settings"))}
-              className="transition-colors duration-200 hover:text-primary"
-            >
-              Cookie settings
-            </button>
-          </nav>
-
-          {/* Subtle Divider */}
-          <span aria-hidden="true" className="mt-1 h-px w-10 bg-primary/60" />
-
-          {/* Developer Credit */}
-          <p className="text-xs leading-relaxed text-muted-foreground/80">{DEVELOPER_CREDIT}</p>
+          {reflection.closing_quote && (
+            <figure className="border-t border-border pt-5">
+              <blockquote className="font-serif text-lg italic leading-relaxed text-foreground/90">
+                &ldquo;{reflection.closing_quote}&rdquo;
+              </blockquote>
+              <figcaption className="mt-3 text-sm text-muted-foreground">
+                <span className="font-semibold text-foreground">{reflection.author}</span>,{" "}
+                {SITE_NAME}
+              </figcaption>
+            </figure>
+          )}
         </div>
       </div>
-    </footer>
+
+      <div className="relative mt-10 flex flex-col gap-5 border-t border-border pt-6 md:flex-row md:items-center md:justify-between">
+        {reflection.hashtags.length > 0 ? (
+          <p className="text-xs text-muted-foreground" aria-label="Hashtags">
+            {reflection.hashtags.map((tag) => `#${tag}`).join(" ")}
+          </p>
+        ) : (
+          <span />
+        )}
+        {showLinks && (
+          <div className="flex shrink-0 flex-wrap items-center gap-5">
+            <Link
+              to="/friday-reflection/$slug"
+              params={{ slug: reflection.slug }}
+              className="inline-flex items-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-crimson-glow"
+            >
+              Read and share
+            </Link>
+            <Link
+              to="/friday-reflection"
+              className="text-sm font-semibold text-primary underline-offset-4 hover:underline"
+            >
+              All reflections
+            </Link>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** One earlier reflection in the archive list. */
+export function ReflectionCard({ reflection }: { reflection: ReflectionSummary }) {
+  return (
+    <article className="group flex h-full flex-col border-t border-border pt-5">
+      <h3 className="font-serif text-xl leading-snug text-foreground">
+        <Link
+          to="/friday-reflection/$slug"
+          params={{ slug: reflection.slug }}
+          className="group-hover:text-primary"
+        >
+          {reflection.title}
+        </Link>
+      </h3>
+      <p className="mt-1 text-xs text-muted-foreground">
+        <time dateTime={reflection.publish_at}>{formatReflectionDate(reflection.publish_at)}</time>
+      </p>
+      {reflection.key_insight && (
+        <p className="mt-3 text-sm leading-relaxed text-foreground/80">{reflection.key_insight}</p>
+      )}
+      {reflection.question && (
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{reflection.question}</p>
+      )}
+    </article>
   );
 }

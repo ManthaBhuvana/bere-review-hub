@@ -14,14 +14,14 @@ export function PageHeader({
   return (
     <section className="on-ink relative overflow-hidden bg-ink">
       <Orbit className="absolute -right-40 -top-44 h-[34rem] w-[34rem] text-primary md:-right-24" />
-      <div className="container-editorial relative pb-12 pt-16 md:pb-16 md:pt-28">
-        <h1 className="enter max-w-4xl font-serif text-[clamp(2.5rem,6vw,5rem)] leading-[1.02] text-foreground">
+      <div className="container-editorial relative pb-10 pt-12 md:pb-12 md:pt-16">
+        <h1 className="enter max-w-4xl font-serif text-[clamp(1.875rem,3.4vw,2.75rem)] leading-[1.1] text-foreground">
           {title}
         </h1>
         {(lead || children) && (
-          <div className="mt-8 border-t border-border pt-6 md:mt-12 md:grid md:grid-cols-12 md:gap-10">
+          <div className="mt-6 border-t border-border pt-5 md:mt-8 md:grid md:grid-cols-12 md:gap-10">
             {lead && (
-              <p className="max-w-2xl text-base leading-relaxed text-foreground/85 md:col-span-7 md:text-lg">
+              <p className="max-w-2xl text-base leading-relaxed text-foreground/85 md:col-span-7">
                 {lead}
               </p>
             )}

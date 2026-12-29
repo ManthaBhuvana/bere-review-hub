@@ -46,7 +46,7 @@ export function ArticleCard({
       </Link>
       <h3
         className={`mt-5 font-serif text-foreground ${
-          lead ? "text-2xl leading-tight md:text-4xl" : "text-xl leading-snug"
+          lead ? "text-2xl leading-tight md:text-3xl" : "text-lg leading-snug"
         }`}
       >
         <Link

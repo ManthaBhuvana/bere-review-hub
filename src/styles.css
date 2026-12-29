@@ -16,6 +16,16 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Heading sizes, a step smaller than Tailwind's defaults. Every page uses these:
+   change them here to make all headings larger or smaller. */
+@theme {
+  --text-2xl: 1.375rem;
+  --text-3xl: 1.625rem;
+  --text-4xl: 1.875rem;
+  --text-5xl: 2.25rem;
+  --text-6xl: 2.625rem;
+}
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
