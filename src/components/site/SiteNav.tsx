@@ -9,7 +9,7 @@ const NAV = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/articles", label: "Articles & Insights", short: "Articles" },
-  { to: "/friday-reflection", label: "Friday Reflection", short: "Reflection" },
+  { to: "/friday-reflection", label: "Friday Reflections", short: "Reflection" },
   { to: "/current-issue", label: "Current Issue" },
   { to: "/publications", label: "Publications" },
   { to: "/frameworks", label: "Frameworks" },
@@ -29,7 +29,7 @@ const NAV = [
 const SEARCHABLE_PAGES = [
   { to: "/about", label: "About the Author", type: "Page" },
   { to: "/articles", label: "Articles & Insights", type: "Page" },
-  { to: "/friday-reflection", label: "Friday Reflection", type: "Page" },
+  { to: "/friday-reflection", label: "Friday Reflections", type: "Page" },
   { to: "/current-issue", label: "Current Issue", type: "Page" },
   { to: "/publications", label: "Publications", type: "Page" },
   { to: "/frameworks", label: "Frameworks", type: "Page" },
