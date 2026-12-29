@@ -143,9 +143,9 @@ export function SiteNav() {
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b bg-background transition-colors ${
-        scrolled ? "border-border" : "border-transparent"
-      }`}
+      className={`sticky top-0 z-40 border-b transition-colors ${
+        open || searchOpen ? "bg-background" : "glass"
+      } ${scrolled ? "border-border" : "border-transparent"}`}
     >
       <div className="container-editorial flex h-16 items-center gap-4 lg:h-20">
         <Link to="/" className="flex min-w-0 items-center gap-3" onClick={() => setOpen(false)}>
@@ -193,7 +193,7 @@ export function SiteNav() {
             aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"}
             aria-expanded={searchOpen}
             onClick={() => (searchOpen ? closeSearch() : setSearchOpen(true))}
-            className="hit-slop flex h-10 items-center gap-2 rounded-full px-3 text-foreground/80 hover:bg-secondary hover:text-primary"
+            className="hit-slop flex h-10 items-center gap-2 rounded-full hover-mix px-3 text-foreground/80 hover:text-primary"
           >
             <Search className="h-4 w-4" />
             <kbd className="hidden lg:inline-block">{isMac ? "⌘K" : "Ctrl K"}</kbd>
@@ -202,7 +202,7 @@ export function SiteNav() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="hit-slop grid h-10 w-10 place-items-center rounded-full text-foreground/80 hover:bg-secondary hover:text-primary lg:hidden"
+            className="hit-slop grid h-10 w-10 place-items-center rounded-full hover-mix text-foreground/80 hover:text-primary lg:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -243,7 +243,7 @@ export function SiteNav() {
             <ul
               id="site-search-results"
               role="listbox"
-              className="mt-3 max-h-80 divide-y divide-border/60 overflow-y-auto rounded-lg border border-border/60"
+              className="mt-3 max-h-80 overflow-y-auto rounded-[calc(var(--radius-md)+0.25rem)] border border-border/60 p-1"
             >
               {results.length > 0 ? (
                 results.map((r, i) => (
@@ -257,7 +257,7 @@ export function SiteNav() {
                     <Link
                       to={r.to as never}
                       onClick={closeSearch}
-                      className={`flex items-center justify-between gap-3 px-4 py-2.5 text-sm text-foreground/85 hover:text-primary ${
+                      className={`flex items-center justify-between gap-3 rounded-md px-3 py-2.5 text-sm text-foreground/85 hover:text-primary ${
                         i === active ? "bg-secondary text-primary" : ""
                       }`}
                     >
@@ -269,7 +269,7 @@ export function SiteNav() {
                   </li>
                 ))
               ) : (
-                <li className="px-4 py-2.5 text-sm text-muted-foreground">
+                <li className="px-3 py-2.5 text-sm text-muted-foreground">
                   No results for "{query}".
                 </li>
               )}

@@ -68,7 +68,7 @@ function CurrentIssue() {
         <Link
           to="/articles/$slug"
           params={{ slug: "editorial" }}
-          className="inline-flex items-center gap-2 rounded-md border border-primary/40 px-4 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+          className="inline-flex items-center gap-2 rounded-md btn-line px-4 py-2 text-xs font-semibold"
         >
           Read the Editorial
         </Link>
@@ -76,7 +76,7 @@ function CurrentIssue() {
         <Link
           to="/articles/$slug"
           params={{ slug: "foreword" }}
-          className="inline-flex items-center gap-2 rounded-md border border-primary/40 px-4 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+          className="inline-flex items-center gap-2 rounded-md btn-line px-4 py-2 text-xs font-semibold"
         >
           Read the Foreword
         </Link>
@@ -163,7 +163,7 @@ function CurrentIssue() {
       </section>
 
       {/* Submit an Article */}
-      <section id="submit-article" className="container-editorial mt-20 scroll-mt-24">
+      <section id="submit-article" className="container-editorial mt-20">
         <div className="border-t border-border pt-10">
           <h2 className="font-serif text-2xl text-foreground md:text-3xl">
             Contribute to the next issue

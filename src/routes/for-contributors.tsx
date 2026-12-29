@@ -141,7 +141,7 @@ function ForContributors() {
         {/* Sections */}
         <div className="max-w-3xl space-y-12">
           {SECTIONS.map((s) => (
-            <div key={s.id} id={s.id} className="scroll-mt-24">
+            <div key={s.id} id={s.id}>
               <h2 className="font-serif text-2xl text-primary">{s.title}</h2>
               <div className="mt-3 space-y-3 text-sm leading-relaxed text-muted-foreground">
                 {s.body.map((paragraph, i) => (
@@ -161,13 +161,13 @@ function ForContributors() {
               <Link
                 to="/current-issue"
                 hash="submit-article"
-                className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-md btn-gold px-5 py-2.5 text-sm font-semibold"
               >
                 Go to Submission Form
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-md border border-primary/40 px-5 py-2.5 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
+                className="inline-flex items-center gap-2 rounded-md btn-line px-5 py-2.5 text-sm font-semibold"
               >
                 Contact the Editor
               </Link>

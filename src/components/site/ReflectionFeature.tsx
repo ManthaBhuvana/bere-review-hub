@@ -27,18 +27,18 @@ export function ReflectionFeature({
   const lines = reflectionParagraphs(reflection.body_md);
 
   return (
-    <div className="on-ink relative overflow-hidden rounded-xl bg-ink p-6 sm:p-8 md:p-14">
+    <div className="on-ink relative overflow-hidden rounded-xl bg-ink p-6 inset-shadow-highlight-ink sm:p-8 md:p-14">
       <Orbit className="absolute -bottom-56 -right-56 h-144 w-xl text-primary" />
       <div className="relative grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
         {/* Left: reflection */}
         <div>
           <h2
             id={headingId}
-            className="font-serif text-3xl leading-[1.08] text-foreground md:text-4xl"
+            className="trim-cap font-serif text-3xl leading-[1.08] text-foreground md:text-4xl"
           >
             {reflection.title}
           </h2>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <p className="mt-4 text-sm text-muted-foreground">
             {label},{" "}
             <time dateTime={reflection.publish_at}>
               {formatReflectionDate(reflection.publish_at, false)}
@@ -102,7 +102,7 @@ export function ReflectionFeature({
             <Link
               to="/friday-reflection/$slug"
               params={{ slug: reflection.slug }}
-              className="inline-flex items-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-crimson-glow"
+              className="inline-flex items-center rounded-md btn-gold px-4 py-2 text-sm font-semibold"
             >
               Read and share
             </Link>

@@ -82,7 +82,7 @@ function Home() {
               <img
                 src="/mnr.webp"
                 alt="MNR Scottsdale Group of Institutions"
-                className="h-full w-full object-contain"
+                className="h-full w-full rounded-[calc(var(--radius-md)-0.125rem)] object-contain"
               />
             </span>
             <div className="text-left leading-tight">
@@ -109,10 +109,10 @@ function Home() {
         <div className="container-editorial relative grid pt-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-6 lg:pt-0">
           <div className="lg:self-center lg:py-12">
             <h1 className="enter font-serif text-foreground">
-              <span className="block text-[clamp(1.25rem,2vw,1.75rem)] leading-tight">
+              <span className="block text-[clamp(1.25rem,2vw,1.75rem)] leading-tight tracking-[-0.016em]">
                 The Venugopal Bere{" "}
               </span>
-              <span className="mt-1 block text-[clamp(2.75rem,5.6vw,4.75rem)] italic leading-[0.98] tracking-[-0.02em] text-primary">
+              <span className="mt-1 block text-[clamp(2.75rem,5.6vw,4.75rem)] italic leading-[0.98] tracking-[-0.032em] text-primary">
                 Educational <br />
                 Review
               </span>
@@ -125,7 +125,7 @@ function Home() {
             <div className="enter enter-3 mt-7 flex flex-wrap items-center gap-3 md:mt-9">
               <Link
                 to="/current-issue"
-                className="inline-flex items-center rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-crimson-glow"
+                className="inline-flex items-center rounded-md btn-gold px-5 py-2.5 text-sm font-semibold"
               >
                 Read Volume 1, Issue 1
               </Link>
@@ -135,7 +135,7 @@ function Home() {
                   href={featured.pdfUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md border border-foreground/30 px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-primary"
+                  className="inline-flex items-center gap-2 rounded-md hover-mix border border-foreground/30 px-5 py-2.5 text-sm font-semibold text-foreground hover:border-primary"
                 >
                   <Download className="h-4 w-4" />
                   Download the full issue
@@ -182,10 +182,13 @@ function Home() {
         <section className="container-editorial mt-16 md:mt-24" aria-labelledby="latest-articles">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-12">
             <div>
-              <h2 id="latest-articles" className="font-serif text-4xl text-foreground md:text-5xl">
+              <h2
+                id="latest-articles"
+                className="trim-cap font-serif text-4xl text-foreground md:text-5xl"
+              >
                 Latest articles
               </h2>
-              <p className="mt-3 text-base text-muted-foreground">
+              <p className="mt-5 text-base text-muted-foreground">
                 A new article is published every Monday.
               </p>
             </div>
@@ -228,11 +231,11 @@ function Home() {
           <div>
             <h2
               id="principal-feature"
-              className="font-serif text-4xl leading-[1.05] text-foreground md:text-5xl"
+              className="trim-cap font-serif text-4xl leading-[1.05] text-foreground md:text-5xl"
             >
               {featured.shortTitle ?? featured.title}
             </h2>
-            <p className="mt-4 text-sm text-muted-foreground">By {featured.author}</p>
+            <p className="mt-6 text-sm text-muted-foreground">By {featured.author}</p>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-foreground/90">
               {featured.excerpt}
             </p>
@@ -241,7 +244,7 @@ function Home() {
               <Link
                 to="/articles/$slug"
                 params={{ slug: featured.slug }}
-                className="inline-flex items-center rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-crimson-glow"
+                className="inline-flex items-center rounded-md btn-gold px-5 py-2.5 text-sm font-semibold"
               >
                 Read in full
               </Link>
@@ -251,7 +254,7 @@ function Home() {
                   href={featured.pdfUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md border border-foreground/25 px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-primary"
+                  className="inline-flex items-center gap-2 rounded-md hover-mix border border-foreground/25 px-5 py-2.5 text-sm font-semibold text-foreground hover:border-primary"
                 >
                   <Download className="h-4 w-4" />
                   Download PDF
@@ -328,7 +331,7 @@ function Home() {
 
       {/* Explore the Review */}
       <section className="container-editorial mt-20 md:mt-24" aria-labelledby="explore">
-        <h2 id="explore" className="font-serif text-4xl text-foreground md:text-5xl">
+        <h2 id="explore" className="trim-cap font-serif text-4xl text-foreground md:text-5xl">
           Explore the Review
         </h2>
 
@@ -371,10 +374,13 @@ function Home() {
           </div>
 
           <div>
-            <h2 id="about-founder" className="font-serif text-4xl text-foreground md:text-5xl">
+            <h2
+              id="about-founder"
+              className="trim-cap font-serif text-4xl text-foreground md:text-5xl"
+            >
               About Venugopal Bere
             </h2>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground">
               Educational leader, teacher educator, CBSE Resource Person and practitioner-scholar.
               For more than 30 years he has connected educational research with school leadership
               and classroom practice as an Academic Director and teacher educator.

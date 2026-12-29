@@ -70,7 +70,7 @@ function CiteButton() {
           // Clipboard unavailable — citation remains visible for manual copying.
         }
       }}
-      className="mt-3 inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-foreground/80 hover:border-primary hover:text-primary"
+      className="mt-3 inline-flex items-center gap-1.5 rounded-md hover-mix border border-border px-3 py-1.5 text-xs font-semibold text-foreground/80 hover:border-primary hover:text-primary"
     >
       {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
       {copied ? "Copied" : "Copy citation"}
@@ -95,7 +95,7 @@ function ProfessionalLearningFramework() {
 
       <section className="container-editorial mt-12 space-y-14">
         {/* Overview */}
-        <div id="overview" className="scroll-mt-24">
+        <div id="overview">
           <h2 className="font-serif text-2xl text-foreground">Overview</h2>
           <div className="mt-3 max-w-3xl space-y-3 text-sm leading-relaxed text-muted-foreground">
             <p>
@@ -122,15 +122,15 @@ function ProfessionalLearningFramework() {
         </div>
 
         {/* Diagram */}
-        <div id="diagram" className="scroll-mt-24">
+        <div id="diagram">
           <h2 className="font-serif text-2xl text-foreground">Diagram</h2>
-          <div className="on-ink mt-4 max-w-3xl overflow-hidden rounded-xl bg-ink">
+          <div className="on-ink mt-4 max-w-3xl overflow-hidden rounded-xl bg-ink inset-shadow-highlight-ink">
             <FrameworkCycle svgId="plf-diagram" />
           </div>
         </div>
 
         {/* Editorial pillars — kept distinct from the framework */}
-        <div id="editorial-pillars" className="scroll-mt-24">
+        <div id="editorial-pillars">
           <div className="max-w-3xl border-t border-border pt-6">
             <h2 className="font-serif text-xl text-foreground">The Review’s editorial pillars</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -145,7 +145,7 @@ function ProfessionalLearningFramework() {
         </div>
 
         {/* Purpose */}
-        <div id="purpose" className="scroll-mt-24">
+        <div id="purpose">
           <h2 className="font-serif text-2xl text-foreground">Purpose</h2>
           <div className="mt-3 max-w-3xl space-y-3 text-sm leading-relaxed text-muted-foreground">
             <p>
@@ -166,7 +166,7 @@ function ProfessionalLearningFramework() {
         </div>
 
         {/* Application */}
-        <div id="application" className="scroll-mt-24">
+        <div id="application">
           <h2 className="font-serif text-2xl text-foreground">Application</h2>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
             Schools typically apply the framework in five overlapping steps:
@@ -181,7 +181,7 @@ function ProfessionalLearningFramework() {
         </div>
 
         {/* Research Foundations */}
-        <div id="research-foundations" className="scroll-mt-24">
+        <div id="research-foundations">
           <h2 className="font-serif text-2xl text-foreground">Research Foundations</h2>
           <ul className="mt-3 max-w-3xl list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
             <li>
@@ -213,7 +213,7 @@ function ProfessionalLearningFramework() {
               type="button"
               // Works on phones too: the circular diagram is in the page (hidden there), so it can still be exported.
               onClick={() => void downloadFrameworkPng("plf-diagram")}
-              className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-md btn-gold px-5 py-2.5 text-sm font-semibold"
             >
               <Download className="h-4 w-4" />
               Download Framework (PNG)

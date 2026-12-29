@@ -113,7 +113,7 @@ function Unsubscribe() {
                 />
                 <button
                   type="submit"
-                  className="shrink-0 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-crimson-glow"
+                  className="shrink-0 rounded-md btn-gold px-5 py-2.5 text-sm font-semibold"
                 >
                   Unsubscribe
                 </button>

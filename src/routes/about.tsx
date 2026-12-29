@@ -173,7 +173,7 @@ function About() {
               download
               target="_blank"
               rel="noreferrer"
-              className="mt-4 inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-crimson-glow"
+              className="mt-4 inline-flex items-center gap-2 rounded-md btn-gold px-4 py-2 text-xs font-semibold"
             >
               Download PDF Profile
             </a>
@@ -389,21 +389,21 @@ function About() {
           <div className="mt-10 flex flex-wrap gap-3">
             <Link
               to="/speaking"
-              className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-md btn-gold px-5 py-2.5 text-sm font-semibold"
             >
               Invite for a Workshop
             </Link>
 
             <Link
               to="/resources"
-              className="inline-flex items-center gap-2 rounded-md border border-primary/40 px-5 py-2.5 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
+              className="inline-flex items-center gap-2 rounded-md btn-line px-5 py-2.5 text-sm font-semibold"
             >
               Explore Resources
             </Link>
 
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-md border border-border px-5 py-2.5 text-sm font-semibold text-foreground/85 hover:border-primary hover:text-primary"
+              className="inline-flex items-center gap-2 rounded-md hover-mix border border-border px-5 py-2.5 text-sm font-semibold text-foreground/85 hover:border-primary hover:text-primary"
             >
               Collaborate
             </Link>

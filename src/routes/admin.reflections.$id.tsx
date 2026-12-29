@@ -155,7 +155,7 @@ function Editor({ role }: { role: Role }) {
       </div>
 
       {/* Action bar */}
-      <div className="sticky top-16 z-20 mt-4 flex flex-wrap items-center gap-2 rounded-xl border border-border bg-background/95 p-3 backdrop-blur lg:top-20">
+      <div className="sticky top-16 z-20 mt-4 flex flex-wrap items-center gap-2 rounded-2xl glass border border-border p-3 lg:top-20">
         <button
           onClick={() => save()}
           disabled={busy}

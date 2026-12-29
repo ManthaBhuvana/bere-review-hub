@@ -8,7 +8,7 @@ type Item = Resource & { article_slug?: string; article_title?: string };
 export function DownloadableResources({ resources }: { resources: Item[] }) {
   if (resources.length === 0) return null;
   return (
-    <section id="downloads" className="container-editorial mt-12 scroll-mt-24">
+    <section id="downloads" className="container-editorial mt-12">
       <div className="mb-6">
         <h2 className="mt-2 font-serif text-3xl text-foreground md:text-4xl">
           Tools to take into your school
@@ -46,7 +46,7 @@ export function DownloadableResources({ resources }: { resources: Item[] }) {
                     placement: "resources_page",
                   })
                 }
-                className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-md btn-gold px-4 py-2 text-xs font-semibold"
               >
                 <Download className="h-4 w-4" /> Download (PDF)
               </a>

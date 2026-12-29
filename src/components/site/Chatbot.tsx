@@ -121,7 +121,7 @@ export function Chatbot() {
             onPointerMove={onPointerMove}
             onPointerUp={onPointerUp}
             onPointerCancel={onPointerUp}
-            className="on-ink relative flex touch-none items-center justify-between border-b border-border bg-ink px-4 py-3 sm:touch-auto"
+            className="on-ink relative flex touch-none items-center justify-between border-b border-border bg-ink px-4 py-3 inset-shadow-highlight-ink sm:touch-auto"
           >
             <span
               aria-hidden="true"
@@ -136,12 +136,12 @@ export function Chatbot() {
             <button
               onClick={() => setOpen(false)}
               aria-label="Close chat"
-              className="hit-slop grid h-8 w-8 place-items-center rounded-full text-foreground/70 hover:bg-secondary hover:text-primary"
+              className="hit-slop grid h-8 w-8 place-items-center rounded-full hover-mix text-foreground/70 hover:text-primary"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
-          <div className="flex-1 space-y-3 overflow-y-auto bg-background p-4">
+          <div className="flex-1 space-y-3 overflow-y-auto bg-background p-4 [scrollbar-gutter:stable]">
             {messages.map((m, i) => (
               <div
                 key={i}
@@ -161,8 +161,8 @@ export function Chatbot() {
             )}
           </div>
           {!agreed ? (
-            <div className="on-ink border-t border-border bg-ink p-4 text-sm leading-relaxed">
-              <p className="text-foreground/85">
+            <div className="on-ink border-t border-border bg-ink p-3 text-sm leading-relaxed">
+              <p className="px-1 pt-1 text-foreground/85">
                 Your questions are sent to Google Gemini, an AI service, which generates the
                 answers. Please do not type personal details. See the{" "}
                 <Link to="/privacy-policy" hash="chat" className="text-primary underline">
@@ -173,7 +173,7 @@ export function Chatbot() {
               <button
                 type="button"
                 onClick={agree}
-                className="mt-3 w-full rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-crimson-glow"
+                className="mt-3 w-full rounded-md btn-gold px-4 py-2 text-sm font-semibold"
               >
                 Agree and start
               </button>
@@ -199,9 +199,10 @@ export function Chatbot() {
                 type="submit"
                 aria-label="Send"
                 disabled={loading}
-                className="grid h-9 w-9 place-items-center rounded-full bg-primary text-primary-foreground hover:bg-crimson-glow disabled:opacity-60"
+                className="grid h-9 w-9 place-items-center rounded-full btn-gold disabled:opacity-60"
               >
-                <Send className="h-4 w-4" />
+                {/* Optical centering: the plane's weight sits up and to the right */}
+                <Send className="h-4 w-4 -translate-x-px translate-y-px" />
               </button>
             </form>
           )}
@@ -210,7 +211,7 @@ export function Chatbot() {
         <button
           onClick={() => setOpen(true)}
           aria-label="Open chat"
-          className="group flex items-center gap-2 rounded-md border border-primary/40 bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-xl transition-colors hover:bg-crimson-glow"
+          className="group flex items-center gap-2 rounded-md btn-gold border border-primary/40 px-5 py-3 text-sm font-semibold shadow-xl"
         >
           <MessageCircle className="h-5 w-5" />
           <span className="hidden sm:inline">Ask the Review</span>

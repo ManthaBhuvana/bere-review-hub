@@ -48,7 +48,7 @@ export function JotformEmbed({
       <button
         type="button"
         onClick={() => setShow(true)}
-        className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-crimson-glow"
+        className="rounded-md btn-gold px-4 py-2 text-sm font-semibold"
       >
         Load the form
       </button>

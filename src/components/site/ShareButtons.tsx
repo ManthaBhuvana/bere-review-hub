@@ -12,7 +12,7 @@ import {
 import { trackShare } from "@/lib/analytics";
 
 const btn =
-  "grid h-10 w-10 place-items-center rounded-full border border-border text-foreground/80 transition-colors hover:border-primary hover:text-primary";
+  "grid h-10 w-10 place-items-center rounded-full hover-mix border border-border text-foreground/80 hover:border-primary hover:text-primary";
 
 export function ShareButtons({ url, title, slug }: { url: string; title: string; slug: string }) {
   const [copied, setCopied] = useState(false);

@@ -70,14 +70,14 @@ export function CookieBanner() {
           <button
             type="button"
             onClick={() => choose("denied")}
-            className="rounded-md border border-border px-4 py-2 text-sm font-semibold text-foreground hover:border-primary"
+            className="rounded-md hover-mix border border-border px-4 py-2 text-sm font-semibold text-foreground hover:border-primary"
           >
             Decline
           </button>
           <button
             type="button"
             onClick={() => choose("granted")}
-            className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
+            className="rounded-md btn-gold px-4 py-2 text-sm font-semibold"
           >
             Accept
           </button>

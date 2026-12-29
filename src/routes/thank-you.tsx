@@ -28,13 +28,13 @@ function ThankYou() {
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             to="/current-issue"
-            className="rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90"
+            className="rounded-md btn-gold px-5 py-2.5 text-sm font-semibold"
           >
             Read the current issue
           </Link>
           <Link
             to="/resources"
-            className="rounded-md border border-border px-5 py-2.5 text-sm font-semibold text-foreground hover:border-primary"
+            className="rounded-md hover-mix border border-border px-5 py-2.5 text-sm font-semibold text-foreground hover:border-primary"
           >
             Browse resources
           </Link>

@@ -92,7 +92,7 @@ function Frameworks() {
 
             <Link
               to="/frameworks/professional-learning-framework"
-              className="mt-6 inline-flex items-center rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-crimson-glow"
+              className="mt-6 inline-flex items-center rounded-md btn-gold px-5 py-2.5 text-sm font-semibold"
             >
               Explore the framework
             </Link>
@@ -205,7 +205,7 @@ function Frameworks() {
                   {frameworkLink ? (
                     <a
                       href={frameworkLink}
-                      className="inline-flex items-center gap-2 rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+                      className="inline-flex items-center gap-2 rounded-md hover-mix border border-border px-3 py-1.5 text-xs font-semibold text-foreground hover:border-primary hover:text-primary"
                     >
                       View Framework
                       <span className="sr-only">: {poster.title}</span>
@@ -215,7 +215,7 @@ function Frameworks() {
                       href={poster.img}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+                      className="inline-flex items-center gap-2 rounded-md hover-mix border border-border px-3 py-1.5 text-xs font-semibold text-foreground hover:border-primary hover:text-primary"
                     >
                       View Framework
                       <span className="sr-only">: {poster.title}</span>
@@ -225,7 +225,7 @@ function Frameworks() {
                   <a
                     href={poster.img}
                     download
-                    className="inline-flex items-center gap-2 rounded-md border border-primary/40 px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                    className="inline-flex items-center gap-2 rounded-md btn-line px-3 py-1.5 text-xs font-semibold"
                   >
                     <Download className="h-3.5 w-3.5" />
                     Download
@@ -253,7 +253,7 @@ function Frameworks() {
           <a
             href="/images/framework/annual-pl-calendar.webp"
             download
-            className="mt-4 inline-flex items-center gap-2 rounded-md border border-primary/40 px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+            className="mt-4 inline-flex items-center gap-2 rounded-md btn-line px-3 py-1.5 text-xs font-semibold"
           >
             <Download className="h-3.5 w-3.5" />
             Download

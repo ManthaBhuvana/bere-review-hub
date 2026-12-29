@@ -232,7 +232,7 @@ function YoutubeFacade({ videoId }: { videoId: string }) {
       />
 
       <span className="absolute inset-0 flex items-center justify-center bg-black/30 transition-colors group-hover:bg-black/40">
-        <span className="grid h-14 w-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg">
+        <span className="grid h-14 w-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg inset-shadow-highlight">
           <Play className="h-6 w-6 translate-x-0.5" fill="currentColor" />
         </span>
       </span>
@@ -256,14 +256,14 @@ function Resources() {
         <div className="flex flex-wrap gap-3">
           <Link
             to="/speaking"
-            className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+            className="inline-flex items-center gap-2 rounded-md btn-gold px-4 py-2 text-xs font-semibold"
           >
             Invite for a Workshop
           </Link>
 
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 rounded-md border border-primary/40 px-4 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+            className="inline-flex items-center gap-2 rounded-md btn-line px-4 py-2 text-xs font-semibold"
           >
             Collaborate
           </Link>
@@ -324,7 +324,7 @@ function Resources() {
                     );
 
                     const className =
-                      "flex items-center justify-between gap-2 rounded-md border border-transparent px-3 py-2 text-sm text-foreground/85 transition-colors hover:border-primary/40 hover:bg-ink hover:text-primary";
+                      "flex items-center justify-between gap-2 rounded-md hover-mix border border-transparent px-3 py-2 text-sm text-foreground/85 hover:border-primary/40 hover:text-primary";
 
                     if (isComingSoon) {
                       return (
@@ -393,7 +393,7 @@ function Resources() {
                   <a
                     href={tool.img}
                     download
-                    className="mt-6 inline-flex w-fit items-center gap-2 rounded-md border border-primary/40 px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                    className="mt-6 inline-flex w-fit items-center gap-2 rounded-md btn-line px-3 py-1.5 text-xs font-semibold"
                   >
                     <Download className="h-3.5 w-3.5" />
                     Download Toolkit
@@ -422,7 +422,7 @@ function Resources() {
             href={YOUTUBE_URL}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex shrink-0 items-center gap-2 rounded-md bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+            className="inline-flex shrink-0 items-center gap-2 rounded-md btn-gold px-4 py-2 text-xs font-semibold"
           >
             Visit channel
           </a>
@@ -460,14 +460,14 @@ function Resources() {
           <div className="flex shrink-0 flex-wrap gap-3">
             <Link
               to="/speaking"
-              className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-md btn-gold px-4 py-2 text-xs font-semibold"
             >
               Invite for a Workshop
             </Link>
 
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-md border border-primary/40 px-4 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+              className="inline-flex items-center gap-2 rounded-md btn-line px-4 py-2 text-xs font-semibold"
             >
               Contact
             </Link>

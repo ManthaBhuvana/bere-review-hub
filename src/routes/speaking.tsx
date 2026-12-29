@@ -76,13 +76,13 @@ function Speaking() {
         <div className="flex flex-wrap gap-3">
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90"
+            className="inline-flex items-center gap-2 rounded-md btn-gold px-6 py-3 text-sm font-semibold"
           >
             Invite for a Programme
           </Link>
           <Link
             to="/resources"
-            className="inline-flex items-center gap-2 rounded-md border border-primary/40 px-6 py-3 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
+            className="inline-flex items-center gap-2 rounded-md btn-line px-6 py-3 text-sm font-semibold"
           >
             Explore Resources
           </Link>
@@ -174,7 +174,7 @@ function Speaking() {
         <div className="mt-10 flex flex-wrap gap-3">
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90"
+            className="inline-flex items-center gap-2 rounded-md btn-gold px-6 py-3 text-sm font-semibold"
           >
             Invite for a Programme
           </Link>

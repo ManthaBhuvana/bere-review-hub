@@ -24,6 +24,18 @@
   --text-4xl: 1.875rem;
   --text-5xl: 2.25rem;
   --text-6xl: 2.625rem;
+
+  /* Tight tracking: the larger the heading, the closer the letters. */
+  --text-xl--letter-spacing: -0.012em;
+  --text-2xl--letter-spacing: -0.016em;
+  --text-3xl--letter-spacing: -0.02em;
+  --text-4xl--letter-spacing: -0.024em;
+  --text-5xl--letter-spacing: -0.028em;
+  --text-6xl--letter-spacing: -0.03em;
+
+  /* Top highlight: a 1px light line along the upper edge of raised surfaces. */
+  --inset-shadow-highlight: inset 0 1px 0 oklch(1 0 0 / 45%);
+  --inset-shadow-highlight-ink: inset 0 1px 0 oklch(1 0 0 / 16%);
 }
 
 @theme inline {
@@ -61,6 +73,9 @@
 
 :root {
   --radius: 0.375rem;
+
+  /* Height of the sticky header (h-16, lg:h-20, plus its border). Used for scroll margin. */
+  --header-height: 4.0625rem;
 
   /* ============================================================
      Editorial theme — Oxford Blue, Gold, White & neutral palette
@@ -108,6 +123,12 @@
   --chart-5: oklch(0.55 0.11 70);             /* bronze */
 }
 
+@media (width >= 64rem) {
+  :root {
+    --header-height: 5.0625rem;
+  }
+}
+
 /* Scopes text/surface variables to light-on-navy for any element inside
    a bg-ink panel (hero, footer, page headers, dark callouts), so existing
    text-foreground / text-muted-foreground / bg-card / border-border
@@ -146,6 +167,13 @@
   }
   html {
     scroll-behavior: smooth;
+    /* Stable gutter: the scrollbar's space is always reserved, so the page does
+       not shift sideways between short and long pages. */
+    scrollbar-gutter: stable;
+  }
+  /* Scroll margin: jump links and keyboard focus stop below the sticky header. */
+  :where([id], h2, h3, :focus-visible) {
+    scroll-margin-top: calc(var(--header-height) + 1.5rem);
   }
   body {
     background-color: var(--color-background);
@@ -157,6 +185,9 @@
   h1, h2, h3, h4, .font-serif {
     font-family: var(--font-serif);
     letter-spacing: -0.01em;
+  }
+  h1, h1.font-serif {
+    letter-spacing: -0.028em;
   }
 }
 
@@ -187,6 +218,91 @@
   color: var(--ash-foreground);
 }
 
+/* Mixed hovers: hover and pressed colours are mixed from the element's own
+   colour, instead of fading the whole button or using a separate shade. */
+@utility btn-gold {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  @apply inset-shadow-highlight;
+  transition: background-color 0.2s ease;
+  @media (hover: hover) {
+    &:hover {
+      background-color: color-mix(in oklab, var(--primary) 35%, var(--crimson-glow));
+    }
+  }
+  &:active {
+    background-color: color-mix(in oklab, var(--primary) 92%, black);
+  }
+}
+@utility btn-ink {
+  background-color: var(--ink);
+  color: white;
+  @apply inset-shadow-highlight-ink;
+  transition: background-color 0.2s ease;
+  @media (hover: hover) {
+    &:hover {
+      background-color: color-mix(in oklab, var(--ink) 86%, white);
+    }
+  }
+  &:active {
+    background-color: color-mix(in oklab, var(--ink) 90%, black);
+  }
+}
+@utility btn-line {
+  border: 1px solid color-mix(in oklab, var(--primary) 40%, transparent);
+  color: var(--gold-text);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+  @media (hover: hover) {
+    &:hover {
+      background-color: color-mix(in oklab, var(--primary) 14%, transparent);
+      border-color: var(--primary);
+    }
+  }
+  &:active {
+    background-color: color-mix(in oklab, var(--primary) 22%, transparent);
+  }
+}
+/* For neutral outline and icon buttons: a tint of the current text colour. */
+@utility hover-mix {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+  @media (hover: hover) {
+    &:hover {
+      background-color: color-mix(in oklab, currentColor 8%, var(--hover-base, transparent));
+    }
+  }
+}
+
+/* Saturated glass: blurred, colour-boosted backdrop with a lit top edge. The gold
+   text is a little darker here so it stays readable (WCAG AA) over dark sections. */
+@utility glass {
+  --gold-text: oklch(0.45 0.11 80);
+  --hover-base: color-mix(in oklab, var(--background) 86%, transparent);
+  background-color: var(--background);
+  @apply inset-shadow-highlight;
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background-color: var(--hover-base);
+    -webkit-backdrop-filter: blur(16px) saturate(1.8);
+    backdrop-filter: blur(16px) saturate(1.8);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--background);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Text-box trim: removes the empty space the font adds above capitals and below
+   the baseline, so spacing around a heading is measured from the letters.
+   Browsers without support keep normal spacing. */
+@utility trim-cap {
+  text-box: trim-both cap alphabetic;
+}
+
 @utility red-glow {
   transition: border-color 0.2s ease;
   &:hover {
@@ -209,11 +325,18 @@
 
 /* Balanced headlines: lines of a heading are evened out instead of leaving one
    orphaned word; body paragraphs avoid a single word on the last line. */
-h1, h2, h3, h4 {
+p, li, dd, figcaption, blockquote {
+  text-wrap: pretty;
+}
+/* .font-serif covers headline-style text that is not a heading element. */
+h1, h2, h3, h4, .font-serif:not(blockquote) {
   text-wrap: balance;
 }
-p, li, dd, figcaption {
-  text-wrap: pretty;
+
+/* Optical centering: an icon looks lighter than text, so a button that starts
+   with one looks shifted right. Pull the icon out slightly to even the sides. */
+:is(.btn-gold, .btn-ink, .btn-line, .hover-mix).inline-flex > svg:first-child {
+  margin-inline-start: -0.125rem;
 }
 
 /* Tabular numbers: digits share one width so dates, issue numbers and tables line up. */
@@ -254,7 +377,8 @@ kbd {
   font-size: 0.6875rem;
   font-weight: 600;
   line-height: 1;
-  padding: 0.2rem 0.35rem;
+  text-box: trim-both cap alphabetic;
+  padding: 0.3rem 0.35rem;
   border: 1px solid var(--border);
   border-bottom-width: 2px;
   border-radius: 0.3rem;
@@ -434,6 +558,12 @@ header nav a.active {
   .group:hover .card-image {
     transform: scale(1.03);
   }
+}
+
+/* Concentric radius: the diagram's own corners stay inside its panel's corners.
+   Set here, not in the SVG, so the downloaded PNG keeps its original shape. */
+.framework-frame {
+  rx: 8px;
 }
 
 /* The bound copy of the current issue. The cover and page edge are drawn flat

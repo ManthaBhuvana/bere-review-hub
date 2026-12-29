@@ -106,7 +106,7 @@ export function FrameworkDiagram({ id, className = "" }: { id?: string; classNam
         </marker>
       </defs>
 
-      <rect width={SIZE} height={SIZE} rx="28" fill={INK_DEEP} />
+      <rect className="framework-frame" width={SIZE} height={SIZE} rx="28" fill={INK_DEEP} />
 
       {/* faint orbit */}
       <circle
@@ -246,7 +246,7 @@ function FrameworkLoopList() {
       <ol className="space-y-1.5">
         {BERE_PLF_STAGES.map((s, i) => (
           <li key={s}>
-            <div className="flex items-center gap-3 rounded-xl border border-primary/50 bg-white/[0.04] p-3">
+            <div className="flex items-center gap-3 rounded-[1.625rem] border border-primary/50 bg-white/[0.04] p-3">
               <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
                 {i + 1}
               </span>

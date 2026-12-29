@@ -41,7 +41,7 @@ const isInternal = (href?: string) => !!href && href.startsWith("/");
 
 const md: Components = {
   h2: ({ children }) => (
-    <h2 className="mt-12 scroll-mt-24 font-serif text-2xl leading-snug text-foreground md:text-3xl">
+    <h2 className="mt-12 font-serif text-2xl leading-snug text-foreground md:text-3xl">
       {children}
     </h2>
   ),
@@ -113,7 +113,7 @@ export function FrameworkPanel({ article }: { article: InsightArticle }) {
   return (
     <section
       aria-labelledby="framework-heading"
-      className="on-ink my-12 overflow-hidden rounded-xl bg-ink"
+      className="on-ink my-12 overflow-hidden rounded-xl bg-ink inset-shadow-highlight-ink"
     >
       <div className="border-b border-white/10 px-6 py-4">
         <h2 id="framework-heading" className="font-serif text-xl text-foreground md:text-2xl">
@@ -150,7 +150,7 @@ export function FrameworkPanel({ article }: { article: InsightArticle }) {
               kind: "framework",
             })
           }
-          className="inline-flex items-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-crimson-glow"
+          className="inline-flex items-center rounded-md btn-gold px-4 py-2 text-sm font-semibold"
         >
           View the framework
         </Link>
@@ -193,7 +193,7 @@ export function DownloadCta({
           href={downloadUrl(resource)}
           download={downloadAttr(resource)}
           onClick={onDownload}
-          className="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90"
+          className="inline-flex items-center gap-2 rounded-md btn-ink px-5 py-2.5 text-sm font-semibold"
         >
           <Download className="h-4 w-4 text-primary" />
           Download (PDF)

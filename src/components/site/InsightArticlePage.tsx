@@ -287,7 +287,7 @@ export function InsightArticlePage({
                     placement: "article_sidebar",
                   })
                 }
-                className="mt-4 flex items-center justify-center gap-2 rounded-md bg-ink px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90"
+                className="mt-4 flex items-center justify-center gap-2 rounded-md btn-ink px-4 py-2.5 text-sm font-semibold"
               >
                 <Download className="h-4 w-4 text-primary" /> Download (PDF)
               </a>

@@ -46,7 +46,7 @@ export function SubscribeForm({
         <button
           type="submit"
           disabled={status === "loading"}
-          className="shrink-0 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-crimson-glow disabled:opacity-60"
+          className="shrink-0 rounded-md btn-gold px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
         >
           {status === "loading" ? (
             <span className="inline-flex items-center gap-2">

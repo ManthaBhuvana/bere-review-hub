@@ -27,7 +27,7 @@ const ADDRESS_LINE = `${BUSINESS_ADDRESS.streetAddress}, ${BUSINESS_ADDRESS.addr
 
 function Section({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
   return (
-    <div id={id} className="scroll-mt-24">
+    <div id={id}>
       <h2 className="font-serif text-xl text-foreground">{title}</h2>
       <div className="mt-3 space-y-3">{children}</div>
     </div>
@@ -88,7 +88,7 @@ function PrivacyPolicy() {
               s.7(a)); GDPR: steps you ask us to take and our legitimate interest in answering (Art.
               6(1)(b) and (f)).
             </li>
-            <li id="chat" className="scroll-mt-24">
+            <li id="chat">
               <strong className="text-foreground">&ldquo;Ask the Review&rdquo; chat.</strong> The
               questions you type are sent to Google Gemini (Google LLC), which generates the answer.
               We use Gemini&rsquo;s paid service, under which Google does not use your questions to

@@ -270,7 +270,7 @@ function CitationBox({ article }: { article: (typeof ARTICLES)[number] }) {
       <button
         type="button"
         onClick={copy}
-        className="mt-4 inline-flex items-center gap-2 rounded-md border border-primary/40 px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
+        className="mt-4 inline-flex items-center gap-2 rounded-md btn-line px-3 py-1.5 text-xs font-semibold"
       >
         {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
 
@@ -379,21 +379,21 @@ function IssueArticlePage({ article }: { article: Article }) {
           <div className="mt-10 flex flex-wrap gap-3 not-prose">
             <Link
               to="/resources"
-              className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-md btn-gold px-4 py-2 text-xs font-semibold"
             >
               Explore Resources
             </Link>
 
             <Link
               to="/speaking"
-              className="inline-flex items-center gap-2 rounded-md border border-primary/40 px-4 py-2 text-xs font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
+              className="inline-flex items-center gap-2 rounded-md btn-line px-4 py-2 text-xs font-semibold"
             >
               Invite for a Workshop
             </Link>
 
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-md border border-border px-4 py-2 text-xs font-semibold text-foreground/85 hover:border-primary hover:text-primary"
+              className="inline-flex items-center gap-2 rounded-md hover-mix border border-border px-4 py-2 text-xs font-semibold text-foreground/85 hover:border-primary hover:text-primary"
             >
               Collaborate
             </Link>
@@ -416,7 +416,7 @@ function IssueArticlePage({ article }: { article: Article }) {
               href={article.pdfUrl}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90"
+              className="flex items-center justify-center gap-2 rounded-md btn-gold px-4 py-3 text-sm font-semibold"
             >
               <Download className="h-4 w-4" />
               Download PDF
@@ -436,7 +436,7 @@ function IssueArticlePage({ article }: { article: Article }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Share on LinkedIn"
-                className="grid h-10 w-10 place-items-center rounded-full border border-border text-foreground/80 hover:text-primary"
+                className="grid h-10 w-10 place-items-center rounded-full hover-mix border border-border text-foreground/80 hover:text-primary"
               >
                 <Linkedin className="h-4 w-4" />
               </a>
@@ -447,7 +447,7 @@ function IssueArticlePage({ article }: { article: Article }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Share on WhatsApp"
-                className="grid h-10 w-10 place-items-center rounded-full border border-border text-foreground/80 hover:text-primary"
+                className="grid h-10 w-10 place-items-center rounded-full hover-mix border border-border text-foreground/80 hover:text-primary"
               >
                 <MessageCircle className="h-4 w-4" />
               </a>
@@ -457,7 +457,7 @@ function IssueArticlePage({ article }: { article: Article }) {
                 type="button"
                 onClick={handleNativeShare}
                 aria-label="Share"
-                className="grid h-10 w-10 place-items-center rounded-full border border-border text-foreground/80 hover:text-primary"
+                className="grid h-10 w-10 place-items-center rounded-full hover-mix border border-border text-foreground/80 hover:text-primary"
               >
                 <Share2 className="h-4 w-4" />
               </button>

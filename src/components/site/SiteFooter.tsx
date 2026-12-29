@@ -94,7 +94,7 @@ export function SiteFooter() {
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="shrink-0 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-crimson-glow disabled:opacity-60"
+                  className="shrink-0 rounded-md btn-gold px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
                 >
                   {status === "loading" ? (
                     <span className="inline-flex items-center gap-2">
@@ -164,7 +164,7 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
-                className="hit-slop grid h-10 w-10 place-items-center rounded-full border border-border/70 text-foreground/70 transition-colors duration-200 hover:border-primary hover:text-primary"
+                className="hit-slop grid h-10 w-10 place-items-center rounded-full hover-mix border border-border/70 text-foreground/70 hover:border-primary hover:text-primary"
               >
                 <Linkedin className="h-4 w-4" />
               </a>
@@ -174,7 +174,7 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="YouTube"
-                className="hit-slop grid h-10 w-10 place-items-center rounded-full border border-border/70 text-foreground/70 transition-colors duration-200 hover:border-primary hover:text-primary"
+                className="hit-slop grid h-10 w-10 place-items-center rounded-full hover-mix border border-border/70 text-foreground/70 hover:border-primary hover:text-primary"
               >
                 <Youtube className="h-4 w-4" />
               </a>
@@ -182,7 +182,7 @@ export function SiteFooter() {
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
                 aria-label="Email"
-                className="hit-slop grid h-10 w-10 place-items-center rounded-full border border-border/70 text-foreground/70 transition-colors duration-200 hover:border-primary hover:text-primary"
+                className="hit-slop grid h-10 w-10 place-items-center rounded-full hover-mix border border-border/70 text-foreground/70 hover:border-primary hover:text-primary"
               >
                 <Mail className="h-4 w-4" />
               </a>

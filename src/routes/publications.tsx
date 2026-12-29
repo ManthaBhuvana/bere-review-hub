@@ -90,7 +90,7 @@ function CiteButton({ citation }: { citation: string }) {
       type="button"
       onClick={handleCopy}
       aria-label={copied ? "Copied" : "Cite: copy citation"}
-      className="inline-flex items-center gap-1.5 self-start rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-foreground/80 transition-colors hover:border-primary hover:text-primary"
+      className="inline-flex items-center gap-1.5 self-start rounded-md hover-mix border border-border px-3 py-1.5 text-xs font-semibold text-foreground/80 hover:border-primary hover:text-primary"
     >
       {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
 
@@ -217,7 +217,7 @@ function Publications() {
                   {p.readTo && (
                     <Link
                       to={p.readTo}
-                      className="inline-flex items-center gap-2 self-start rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+                      className="inline-flex items-center gap-2 self-start rounded-md btn-gold px-3 py-1.5 text-xs font-semibold"
                     >
                       Read Article
                     </Link>
@@ -229,7 +229,7 @@ function Publications() {
                       download
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 self-start rounded-md border border-primary/40 px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                      className="inline-flex items-center gap-2 self-start rounded-md btn-line px-3 py-1.5 text-xs font-semibold"
                     >
                       <Download className="h-3.5 w-3.5" />
                       Download PDF
