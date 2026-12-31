@@ -192,6 +192,7 @@ export function Chatbot() {
                 placeholder="Type your question…"
                 aria-label="Your question"
                 enterKeyHint="send"
+                maxLength={500}
                 disabled={loading}
                 className="flex-1 rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none disabled:opacity-60"
               />

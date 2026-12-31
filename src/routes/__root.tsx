@@ -224,7 +224,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           };
           if (c === 'granted') window.loadAnalytics();
           gtag('js', new Date());
-          var u = new URL(location.href); u.searchParams.delete('preview');
+          // Secret links (password reset, unsubscribe, preview) are never sent to Google.
+          var u = new URL(location.href); u.hash = '';
+          ['preview', 't', 'code', 'token_hash', 'next'].forEach(function (k) { u.searchParams.delete(k); });
           gtag('config', 'G-J9MV5RHR67', { page_location: u.toString() });
         `,
       },

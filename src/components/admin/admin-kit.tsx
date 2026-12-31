@@ -161,7 +161,7 @@ export async function uploadFile(
   folder: string,
 ) {
   await checkFile(bucket, file);
-  const safe = `${folder}/${Date.now()}-${file.name.replace(/[^\w.-]+/g, "-")}`;
+  const safe = `${folder}/${crypto.randomUUID()}-${file.name.replace(/[^\w.-]+/g, "-")}`;
   const { error } = await supabase.storage.from(bucket).upload(safe, file, {
     upsert: false,
     contentType: file.type || undefined,
