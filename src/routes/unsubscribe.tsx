@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { PageHeader } from "../components/site/PageHeader";
 import { Spinner } from "@/components/site/Loaders";
@@ -31,7 +31,8 @@ type Status = "idle" | "working" | "done" | "invalid" | "error";
 function Unsubscribe() {
   const { t } = Route.useSearch();
   const [status, setStatus] = useState<Status>(t ? "working" : "idle");
-  const [email, setEmail] = useState("");
+  // Same as SubscribeForm: wait for the page's code, and read the box itself.
+  const hydrated = useHydrated();
 
   useEffect(() => {
     if (!t) return;
@@ -40,9 +41,10 @@ function Unsubscribe() {
       .catch(() => setStatus("error"));
   }, [t]);
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!email.trim()) return;
+    const email = String(new FormData(e.currentTarget).get("email") ?? "").trim();
+    if (!email) return;
     setStatus("working");
     try {
       await unsubscribeByEmail(email);
@@ -103,16 +105,17 @@ function Unsubscribe() {
               <form onSubmit={submit} className="flex max-w-lg flex-col gap-3 sm:flex-row">
                 <input
                   type="email"
+                  name="email"
+                  maxLength={254}
                   required
                   aria-label="Email address"
                   autoComplete="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@school.edu"
                   className="w-full rounded-md border border-border bg-transparent px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 />
                 <button
                   type="submit"
+                  disabled={!hydrated}
                   className="shrink-0 rounded-md btn-gold px-5 py-2.5 text-sm font-semibold"
                 >
                   Unsubscribe

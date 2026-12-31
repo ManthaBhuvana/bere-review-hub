@@ -33,6 +33,16 @@ export async function subscribeToNewsletter(email: string, source: string): Prom
   throw error;
 }
 
+/** What to tell the visitor when subscribing fails. */
+export function subscribeErrorText(e: unknown): string {
+  const { message = "", code = "" } = (e ?? {}) as { message?: string; code?: string };
+  if (/valid email/i.test(message) || code === "23514" || code === "42501")
+    return "Please check the email address, for example name@school.edu.";
+  if (/too many/i.test(message))
+    return "Too many sign-ups from this connection just now. Please try again in an hour.";
+  return "Something went wrong. Please try again.";
+}
+
 /** One-click unsubscribe from an email link. Resolves to false if the link is not valid. */
 export async function unsubscribeByToken(token: string): Promise<boolean> {
   const { data, error } = await db.rpc("unsubscribe", { p_token: token });

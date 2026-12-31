@@ -1,9 +1,13 @@
 import { Spinner } from "@/components/site/Loaders";
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useHydrated } from "@tanstack/react-router";
 import { Linkedin, Youtube, Mail, MapPin, Phone } from "lucide-react";
 import { Crest } from "./Crest";
-import { NEWSLETTER_CONSENT_TEXT, subscribeToNewsletter } from "@/lib/newsletter";
+import {
+  NEWSLETTER_CONSENT_TEXT,
+  subscribeErrorText,
+  subscribeToNewsletter,
+} from "@/lib/newsletter";
 import {
   CONTACT_EMAIL,
   COPYRIGHT_NOTICE,
@@ -16,25 +20,29 @@ import {
 } from "@/lib/site";
 
 export function SiteFooter() {
-  const [email, setEmail] = useState("");
+  // Same as SubscribeForm: wait for the page's code, and read the box itself.
+  const hydrated = useHydrated();
+  const [errorText, setErrorText] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
-  const handleSubscribe = async (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
-    if (!email.trim()) return;
+    const form = e.currentTarget;
+    const email = String(new FormData(form).get("email") ?? "").trim();
+    if (!email || status === "loading") return;
 
     setStatus("loading");
 
     try {
       await subscribeToNewsletter(email, "footer");
-    } catch {
+    } catch (err) {
+      setErrorText(subscribeErrorText(err));
       setStatus("error");
       return;
     }
 
     setStatus("success");
-    setEmail("");
+    form.reset();
   };
 
   return (
@@ -81,11 +89,11 @@ export function SiteFooter() {
               <form onSubmit={handleSubscribe} className="flex max-w-lg flex-col gap-2 sm:flex-row">
                 <input
                   type="email"
+                  name="email"
+                  maxLength={254}
                   required
                   aria-label="Email address"
                   autoComplete="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
                   placeholder="Your email address"
                   disabled={status === "loading"}
                   className="w-full rounded-md border border-border/70 bg-transparent px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-60"
@@ -93,8 +101,8 @@ export function SiteFooter() {
 
                 <button
                   type="submit"
-                  disabled={status === "loading"}
-                  className="shrink-0 rounded-md btn-gold px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
+                  disabled={!hydrated || status === "loading"}
+                  className={`shrink-0 rounded-md btn-gold px-5 py-2.5 text-sm font-semibold ${status === "loading" ? "opacity-60" : ""}`}
                 >
                   {status === "loading" ? (
                     <span className="inline-flex items-center gap-2">
@@ -113,8 +121,8 @@ export function SiteFooter() {
               )}
 
               {status === "error" && (
-                <p className="mt-2 text-xs text-destructive">
-                  Something went wrong. Please try again.
+                <p className="mt-2 text-xs text-destructive" role="alert">
+                  {errorText}
                 </p>
               )}
 

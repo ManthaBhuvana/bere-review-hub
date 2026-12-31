@@ -3,6 +3,7 @@ import { safeJsonLd } from "@/lib/json-ld";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { Eye } from "lucide-react";
+import { SafeImage } from "../components/site/SafeImage";
 import { ShareButtons } from "../components/site/ShareButtons";
 import { SubscribeForm } from "../components/site/SubscribeForm";
 import {
@@ -153,18 +154,20 @@ function ReflectionPage() {
         </div>
       </header>
 
-      {r.image_url && (
-        <div className="container-editorial -mb-4 mt-8 md:mt-10">
-          <figure className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-border">
-            <img
-              src={r.image_url}
-              alt={r.image_alt ?? ""}
-              className="aspect-1200/630 w-full object-cover"
-              fetchPriority="high"
-            />
-          </figure>
-        </div>
-      )}
+      <SafeImage
+        src={r.image_url ?? undefined}
+        alt={r.image_alt ?? ""}
+        className="aspect-1200/630 w-full object-cover"
+        fetchPriority="high"
+      >
+        {(image) => (
+          <div className="container-editorial -mb-4 mt-8 md:mt-10">
+            <figure className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-border">
+              {image}
+            </figure>
+          </div>
+        )}
+      </SafeImage>
 
       <div className="container-editorial py-12 md:py-16">
         <article className="mx-auto max-w-3xl">

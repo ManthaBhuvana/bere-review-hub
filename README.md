@@ -24,6 +24,9 @@ No code change is needed:
 4. Run `npm run check:links -- https://www.yourdomain.com` and fix anything it reports.
 5. Add the new domain in Google Search Console and submit `https://www.yourdomain.com/sitemap.xml`.
 
+## Supabase script still to run
+`supabase/editor-accounts.sql` (once, after the others): lets an editor's account be deleted and added again.
+
 ## Before every release
 ```
 npm run check:links -- https://your-site-address

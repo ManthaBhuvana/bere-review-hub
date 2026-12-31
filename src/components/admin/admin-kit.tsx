@@ -1,6 +1,6 @@
 // Shared pieces for the /admin editorial area (client-only).
-import { useEffect, useState, type ReactNode } from "react";
-import { Navigate } from "@tanstack/react-router";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Navigate, useLocation, useNavigate } from "@tanstack/react-router";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -49,12 +49,60 @@ export function useEditor() {
 /** ISO → "2026-10-19T06:00" in Indian Standard Time (for <input type="datetime-local">). */
 export function toIstInput(iso: string): string {
   const d = new Date(new Date(iso).getTime() + 5.5 * 3600 * 1000);
-  return d.toISOString().slice(0, 16);
+  return Number.isNaN(d.getTime()) ? "" : d.toISOString().slice(0, 16);
 }
-/** "2026-10-19T06:00" (IST) → ISO string. */
-export function fromIstInput(v: string): string {
-  return new Date(`${v}:00+05:30`).toISOString();
+/** "2026-10-19T06:00" (IST) → ISO string, or null if it is not a full date. */
+export function fromIstInput(v: string): string | null {
+  const d = new Date(`${v}:00+05:30`);
+  return Number.isNaN(d.getTime()) ? null : d.toISOString();
 }
+
+/**
+ * Date & time box in Indian Standard Time. Half-typed or cleared dates stay in
+ * the box and are never passed on; fieldsAreValid() then stops the save.
+ */
+export function IstDateInput({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (iso: string) => void;
+}) {
+  const [text, setText] = useState(() => toIstInput(value));
+  useEffect(() => setText(toIstInput(value)), [value]);
+  return (
+    <input
+      type="datetime-local"
+      required
+      min="2020-01-01T00:00"
+      max="2099-12-31T23:59"
+      className={inputCls}
+      value={text}
+      onChange={(e) => {
+        setText(e.target.value);
+        const iso = e.target.validity.valid ? fromIstInput(e.target.value) : null;
+        if (iso) onChange(iso);
+      }}
+    />
+  );
+}
+
+/** False, with the browser's own message on the box, if a date or number is not usable. */
+export function fieldsAreValid(root: HTMLElement | null): boolean {
+  return [...(root?.querySelectorAll("input") ?? [])].every((i) => i.reportValidity());
+}
+
+/** The saved row, plus anything typed while it was being saved. */
+export function keepNewerEdits<T extends object>(saved: T, atSave: T, now: T): T {
+  const out = { ...saved };
+  for (const k of Object.keys(now) as (keyof T)[]) if (now[k] !== atSave[k]) out[k] = now[k];
+  return out;
+}
+
+export const EMPTY_SLUG =
+  "The web address (URL slug) is empty. Type one in English letters, e.g. learning-together.";
+export const CHANGED_ELSEWHERE =
+  "Not saved: this was changed in another tab or by someone else after you opened it. Your text is still here: copy what you changed, reload the page, and add it again.";
 
 export function statusOf(a: { status: string; publish_at: string }) {
   if (a.status === "approved")
@@ -76,11 +124,43 @@ export function slugify(s: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
+const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/avif", "image/gif"];
+/** For <input type="file">. Naming the types also makes iPhones send HEIC photos as JPEG. */
+export const IMAGE_ACCEPT = IMAGE_TYPES.join(",");
+
+// The same limits as the storage buckets (supabase/security-hardening.sql), checked
+// here so that a huge or unreadable file is refused at once and never sent.
+const MAX_MB = { "article-images": 5, resources: 25 } as const;
+
+async function checkFile(bucket: keyof typeof MAX_MB, file: File) {
+  const max = MAX_MB[bucket];
+  if (bucket === "article-images" && !IMAGE_TYPES.includes(file.type))
+    throw new Error("This kind of file can't be used. Please choose a JPG, PNG or WebP image.");
+  if (file.size > max * 1024 * 1024)
+    throw new Error(
+      `This file is too large (${Math.ceil(file.size / 1024 / 1024).toLocaleString()} MB). The limit is ${max} MB.`,
+    );
+  if (bucket === "article-images") {
+    try {
+      (await createImageBitmap(file)).close();
+    } catch {
+      throw new Error("This image can't be read. It may be damaged. Please choose another one.");
+    }
+  } else {
+    const start = await file
+      .slice(0, 1024)
+      .text()
+      .catch(() => "");
+    if (!start.includes("%PDF-")) throw new Error("This file is not a readable PDF.");
+  }
+}
+
 export async function uploadFile(
   bucket: "article-images" | "resources",
   file: File,
   folder: string,
 ) {
+  await checkFile(bucket, file);
   const safe = `${folder}/${Date.now()}-${file.name.replace(/[^\w.-]+/g, "-")}`;
   const { error } = await supabase.storage.from(bucket).upload(safe, file, {
     upsert: false,
@@ -114,8 +194,21 @@ export function Field({
   );
 }
 
+/** Opens the sign-in page once, remembering which page was asked for. */
+function SignInFirst() {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const asked = useRef(pathname).current;
+  useEffect(() => {
+    void navigate({ to: "/admin/login", search: { next: asked }, replace: true });
+  }, [navigate, asked]);
+  return null;
+}
+
 export function AdminGate({ children }: { children: (ctx: { role: Role }) => ReactNode }) {
   const { session, role, loading } = useEditor();
+  const wasSignedIn = useRef(false);
+  if (session) wasSignedIn.current = true;
   if (loading)
     return (
       <div className="container-editorial max-w-md py-20" aria-busy="true" aria-label="Loading">
@@ -126,8 +219,10 @@ export function AdminGate({ children }: { children: (ctx: { role: Role }) => Rea
       </div>
     );
 
-  // Signed out: nothing of the editorial desk is shown. Sign in at /admin/login.
-  if (!session) return <Navigate to="/" replace />;
+  // Signed out: nothing of the editorial desk is shown. After "Sign out" the
+  // website opens; a link opened while signed out asks for the sign-in first and
+  // then continues to the linked page.
+  if (!session) return wasSignedIn.current ? <Navigate to="/" replace /> : <SignInFirst />;
 
   if (!role)
     return (

@@ -5,6 +5,7 @@ import { Download } from "lucide-react";
 import { downloadAttr, downloadUrl, type InsightArticle, type Resource } from "@/lib/articles-db";
 import { trackArticleToResource, trackResourceDownload } from "@/lib/analytics";
 import { FrameworkCycle } from "./FrameworkCycle";
+import { SafeImage } from "./SafeImage";
 
 /** One line of Markdown rendered inline (italics, bold, links) — for references and citations. */
 export function InlineMd({ children }: { children: string }) {
@@ -47,9 +48,13 @@ const md: Components = {
   ),
   h3: ({ children }) => <h3 className="mt-8 font-serif text-xl text-foreground">{children}</h3>,
   h4: ({ children }) => <h4 className="mt-6 text-sm font-semibold text-foreground">{children}</h4>,
-  p: ({ children }) => (
-    <p className="mt-5 text-[1.0625rem] leading-[1.8] text-foreground/90">{children}</p>
-  ),
+  p: ({ node, children }) => {
+    const cls = "mt-5 text-[1.0625rem] leading-[1.8] text-foreground/90";
+    // A picture is drawn as a <figure>, which HTML does not allow inside a <p>:
+    // the browser would move it out, and React would then rebuild the whole page.
+    const hasImage = node?.children.some((c) => c.type === "element" && c.tagName === "img");
+    return hasImage ? <div className={cls}>{children}</div> : <p className={cls}>{children}</p>;
+  },
   ul: ({ children }) => (
     <ul className="mt-5 list-disc space-y-2 pl-6 text-[1.0625rem] leading-[1.75] text-foreground/90 marker:text-primary">
       {children}
@@ -86,17 +91,23 @@ const md: Components = {
       </a>
     ),
   img: ({ src, alt }) => (
-    <figure className="my-8">
-      <img
-        src={typeof src === "string" ? src : undefined}
-        alt={alt ?? ""}
-        loading="lazy"
-        className="w-full rounded-xl border border-border"
-      />
-      {alt && (
-        <figcaption className="mt-2 text-center text-xs text-muted-foreground">{alt}</figcaption>
+    <SafeImage
+      src={typeof src === "string" ? src : undefined}
+      alt={alt ?? ""}
+      loading="lazy"
+      className="w-full rounded-xl border border-border"
+    >
+      {(image) => (
+        <figure className="my-8">
+          {image}
+          {alt && (
+            <figcaption className="mt-2 text-center text-xs text-muted-foreground">
+              {alt}
+            </figcaption>
+          )}
+        </figure>
       )}
-    </figure>
+    </SafeImage>
   ),
   table: ({ children }) => (
     <div className="my-6 overflow-x-auto rounded-xl border border-border">
@@ -120,23 +131,24 @@ export function FrameworkPanel({ article }: { article: InsightArticle }) {
           The Bere Professional Learning Framework
         </h2>
       </div>
-      {article.framework_image_url ? (
-        <a
-          href={article.framework_image_url}
-          target="_blank"
-          rel="noreferrer"
-          className="block bg-white p-3 md:p-5"
-        >
-          <img
-            src={article.framework_image_url}
-            alt="The Bere Professional Learning Framework"
-            loading="lazy"
-            className="mx-auto w-full max-w-3xl"
-          />
-        </a>
-      ) : (
-        <FrameworkCycle />
-      )}
+      <SafeImage
+        src={article.framework_image_url ?? undefined}
+        alt="The Bere Professional Learning Framework"
+        loading="lazy"
+        className="mx-auto w-full max-w-3xl"
+        fallback={<FrameworkCycle />}
+      >
+        {(image) => (
+          <a
+            href={article.framework_image_url ?? undefined}
+            target="_blank"
+            rel="noreferrer"
+            className="block bg-white p-3 md:p-5"
+          >
+            {image}
+          </a>
+        )}
+      </SafeImage>
       <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4">
         <p className="text-sm text-muted-foreground">
           Explore each stage of the framework in detail.

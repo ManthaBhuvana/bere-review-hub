@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { SafeImage } from "./SafeImage";
 import {
   formatPublishDate,
   readingMinutes,
@@ -28,21 +29,20 @@ export function ArticleCard({
         tabIndex={-1}
         aria-hidden="true"
       >
-        {article.featured_image_url ? (
-          <img
-            src={article.featured_image_url}
-            alt=""
-            width={1200}
-            height={630}
-            loading="lazy"
-            decoding="async"
-            className="card-image h-full w-full object-cover"
-          />
-        ) : (
-          <div className="grid h-full w-full place-items-center font-serif text-3xl text-primary/70">
-            The Bere Review
-          </div>
-        )}
+        <SafeImage
+          src={article.featured_image_url ?? undefined}
+          alt=""
+          width={1200}
+          height={630}
+          loading="lazy"
+          decoding="async"
+          className="card-image h-full w-full object-cover"
+          fallback={
+            <div className="grid h-full w-full place-items-center font-serif text-3xl text-primary/70">
+              The Bere Review
+            </div>
+          }
+        />
       </Link>
       <h3
         className={`mt-5 font-serif text-foreground ${

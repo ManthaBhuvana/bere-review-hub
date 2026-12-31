@@ -1,6 +1,6 @@
 import { Countdown, ProgressSteps, Spinner, StripedBar } from "@/components/site/Loaders";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ExternalLink, Save } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -11,14 +11,19 @@ import {
 } from "@/lib/articles-db";
 import { absoluteUrl } from "@/lib/site";
 import { ArticleBody } from "../components/site/ArticleBody";
+import { SafeImage } from "../components/site/SafeImage";
 import {
   AdminGate,
+  CHANGED_ELSEWHERE,
+  EMPTY_SLUG,
   Field,
-  fromIstInput,
+  fieldsAreValid,
+  IMAGE_ACCEPT,
   inputCls,
+  IstDateInput,
+  keepNewerEdits,
   slugify,
   statusOf,
-  toIstInput,
   uploadFile,
   type Role,
 } from "../components/admin/admin-kit";
@@ -66,6 +71,7 @@ function Editor({ role }: { role: Role }) {
   const [refs, setRefs] = useState("");
   const [links, setLinks] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
+  const root = useRef<HTMLDivElement>(null);
   const [tab, setTab] = useState<"write" | "preview">("write");
 
   useEffect(() => {
@@ -91,9 +97,12 @@ function Editor({ role }: { role: Role }) {
     );
 
   const set = <K extends keyof InsightArticle>(k: K, v: InsightArticle[K]) =>
-    setA({ ...a, [k]: v });
+    // From the newest text, so an upload that ends later does not undo typing.
+    setA((now) => now && { ...now, [k]: v });
 
   const save = async (status?: InsightArticle["status"]) => {
+    if (!fieldsAreValid(root.current)) return setMsg("Not saved: please correct the marked box.");
+    if (!a.slug) return setMsg(`Not saved: ${EMPTY_SLUG}`);
     setMsg("Saving…");
     const payload = {
       slug: a.slug,
@@ -127,10 +136,13 @@ function Editor({ role }: { role: Role }) {
       .from("articles")
       .update(payload)
       .eq("id", a.id)
+      // Open in two tabs: only save over the version this tab has loaded.
+      .eq("updated_at", a.updated_at)
       .select("*")
-      .single();
+      .maybeSingle();
     if (error) return setMsg(`Not saved: ${error.message}`);
-    setA(data as InsightArticle);
+    if (!data) return setMsg(CHANGED_ELSEWHERE);
+    setA((now) => keepNewerEdits(data as InsightArticle, a, now ?? a));
     setMsg(
       (data as InsightArticle).status !== payload.status
         ? "Saved — content changed, so it went back to “Awaiting approval”."
@@ -158,7 +170,7 @@ function Editor({ role }: { role: Role }) {
   const seoDescLen = (a.seo_description ?? "").length;
 
   return (
-    <div className="container-editorial py-10">
+    <div ref={root} className="container-editorial py-10">
       <Link
         to="/admin"
         className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-widest text-primary"
@@ -167,7 +179,9 @@ function Editor({ role }: { role: Role }) {
       </Link>
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <h1 className="font-serif text-2xl text-foreground md:text-3xl">{a.title}</h1>
+        <h1 className="min-w-0 max-w-full font-serif text-2xl text-foreground md:text-3xl">
+          {a.title}
+        </h1>
         <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${st.cls}`}>
           {st.label}
         </span>
@@ -190,7 +204,8 @@ function Editor({ role }: { role: Role }) {
         {a.status === "draft" && (
           <button
             onClick={() => save("in_review")}
-            className="rounded-md border border-amber-400 bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-900"
+            disabled={busy}
+            className="disabled:opacity-70 rounded-md border border-amber-400 bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-900"
           >
             Send for approval
           </button>
@@ -210,7 +225,8 @@ function Editor({ role }: { role: Role }) {
                 return;
               void save("approved");
             }}
-            className="rounded-md bg-emerald-700 px-4 py-2 text-sm font-semibold text-white"
+            disabled={busy}
+            className="disabled:opacity-70 rounded-md bg-emerald-700 px-4 py-2 text-sm font-semibold text-white"
           >
             {new Date(a.publish_at) <= new Date() ? "Approve & publish now" : "Approve & schedule"}
           </button>
@@ -218,6 +234,7 @@ function Editor({ role }: { role: Role }) {
         {a.status === "approved" && (
           <button
             onClick={() => save("in_review")}
+            disabled={busy}
             className="rounded-md border border-border px-4 py-2 text-sm"
           >
             Withdraw approval
@@ -271,12 +288,7 @@ function Editor({ role }: { role: Role }) {
           </div>
         </Field>
         <Field label="Publication date & time (IST)">
-          <input
-            type="datetime-local"
-            className={inputCls}
-            value={toIstInput(a.publish_at)}
-            onChange={(e) => set("publish_at", fromIstInput(e.target.value))}
-          />
+          <IstDateInput value={a.publish_at} onChange={(iso) => set("publish_at", iso)} />
         </Field>
         <Field label="Category">
           <input
@@ -321,6 +333,7 @@ function Editor({ role }: { role: Role }) {
           <input
             type="number"
             min={1}
+            max={600}
             className={inputCls}
             value={a.reading_time_minutes ?? ""}
             onChange={(e) =>
@@ -343,7 +356,8 @@ function Editor({ role }: { role: Role }) {
           </Field>
           <input
             type="file"
-            accept="image/*"
+            accept={IMAGE_ACCEPT}
+            disabled={busy}
             onChange={(e) => upload("featured_image_url", e.target.files?.[0])}
             className="text-sm"
           />
@@ -354,10 +368,11 @@ function Editor({ role }: { role: Role }) {
             placeholder="Image description (alt text)"
           />
           {a.featured_image_url && (
-            <img
+            <SafeImage
               src={a.featured_image_url}
               alt=""
               className="max-h-40 rounded border border-border"
+              fallback={<p className="text-xs text-destructive">This image can't be shown.</p>}
             />
           )}
         </div>
@@ -372,15 +387,17 @@ function Editor({ role }: { role: Role }) {
           </Field>
           <input
             type="file"
-            accept="image/*"
+            accept={IMAGE_ACCEPT}
+            disabled={busy}
             onChange={(e) => upload("framework_image_url", e.target.files?.[0])}
             className="text-sm"
           />
           {a.framework_image_url && (
-            <img
+            <SafeImage
               src={a.framework_image_url}
               alt=""
               className="max-h-40 rounded border border-border"
+              fallback={<p className="text-xs text-destructive">This image can't be shown.</p>}
             />
           )}
         </div>

@@ -4,7 +4,13 @@ import { Spinner } from "@/components/site/Loaders";
 import { supabase } from "@/integrations/supabase/client";
 import { Field, inputCls, useEditor } from "../components/admin/admin-kit";
 
+// Only pages of the Editorial Desk itself, never another website.
+const NEXT = /^\/admin\/(articles|reflections)\/[0-9a-f-]{36}$/i;
+
 export const Route = createFileRoute("/admin/login")({
+  validateSearch: (s: Record<string, unknown>): { next?: string } => ({
+    next: typeof s.next === "string" && NEXT.test(s.next) ? s.next : undefined,
+  }),
   ssr: false,
   head: () => ({
     meta: [{ title: "Editorial sign-in" }, { name: "robots", content: "noindex, nofollow" }],
@@ -14,6 +20,7 @@ export const Route = createFileRoute("/admin/login")({
 
 function Login() {
   const { session, loading } = useEditor();
+  const { next } = Route.useSearch();
   const [mode, setMode] = useState<"sign-in" | "forgot">("sign-in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -22,7 +29,7 @@ function Login() {
   const [busy, setBusy] = useState(false);
 
   if (loading) return null;
-  if (session) return <Navigate to="/admin" replace />;
+  if (session) return <Navigate to={(next ?? "/admin") as "/admin"} replace />;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();

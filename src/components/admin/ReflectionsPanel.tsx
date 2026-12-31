@@ -75,7 +75,7 @@ export function ReflectionsPanel() {
         </div>
         <button
           onClick={newReflection}
-          disabled={missing}
+          disabled={missing || !loaded}
           className="inline-flex items-center gap-2 rounded-md bg-ink px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
         >
           <Plus className="h-4 w-4" /> New reflection

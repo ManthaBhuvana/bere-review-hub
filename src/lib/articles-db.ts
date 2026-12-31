@@ -213,7 +213,7 @@ export async function listPublishedResources(): Promise<
 export function readingMinutes(
   a: Pick<InsightArticle, "body_md" | "reading_time_minutes">,
 ): number {
-  if (a.reading_time_minutes) return a.reading_time_minutes;
+  if (a.reading_time_minutes && a.reading_time_minutes > 0) return a.reading_time_minutes;
   const words = a.body_md
     .replace(/\[\[[A-Z]+\]\]/g, " ")
     .replace(/[#>*_`[\]()!-]/g, " ")

@@ -8,11 +8,11 @@ import { absoluteUrl } from "@/lib/site";
 import {
   AdminGate,
   Field,
-  fromIstInput,
+  fieldsAreValid,
   inputCls,
+  IstDateInput,
   slugify,
   statusOf,
-  toIstInput,
   SkeletonRows,
   toast,
   uploadFile,
@@ -65,6 +65,7 @@ function Dashboard({ role }: { role: string }) {
   const [resources, setResources] = useState<Resource[]>([]);
   const [copied, setCopied] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const navigate = useNavigate();
 
   const load = useCallback(async () => {
@@ -75,6 +76,8 @@ function Dashboard({ role }: { role: string }) {
         .order("publish_at"),
       supabase.from("resources").select("*").order("publish_at", { ascending: false }),
     ]);
+    setLoadError(a.error?.message ?? null);
+    if (a.error) return;
     setRows((a.data as Row[]) ?? []);
     setResources((r.data as Resource[]) ?? []);
     setLoaded(true);
@@ -124,7 +127,9 @@ function Dashboard({ role }: { role: string }) {
         <div className="flex gap-2">
           <button
             onClick={newArticle}
-            className="inline-flex items-center gap-2 rounded-md bg-ink px-4 py-2 text-sm font-semibold text-white"
+            // The week number and date follow on from the list, so the list comes first.
+            disabled={!loaded}
+            className="disabled:opacity-50 inline-flex items-center gap-2 rounded-md bg-ink px-4 py-2 text-sm font-semibold text-white"
           >
             <Plus className="h-4 w-4" /> New article
           </button>
@@ -143,6 +148,15 @@ function Dashboard({ role }: { role: string }) {
         <b>Approve</b> → goes live automatically at 6:00 am IST on the publication date →
         post-publication check. Only the Editor can approve.
       </p>
+
+      {loadError && (
+        <p className="mt-4 text-sm text-destructive" role="alert">
+          The articles could not be loaded ({loadError}).{" "}
+          <button onClick={() => void load()} className="font-semibold underline">
+            Try again
+          </button>
+        </p>
+      )}
 
       <div className="mt-6 overflow-x-auto rounded-xl border border-border">
         <table className="w-full text-left text-sm">
@@ -239,11 +253,12 @@ function ResourcesPanel({
     categories: "Teacher Professional Development, School Leadership",
     article_id: "",
     status: "draft" as "draft" | "published",
-    publish_at: toIstInput(new Date().toISOString()),
+    publish_at: new Date().toISOString(),
   };
   const [form, setForm] = useState(blank);
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
   // Optimistic updates: Publish/Unpublish shows the new status at once and
   // rolls back if the database refuses.
   const [optimistic, setOptimistic] = useState<Record<string, "draft" | "published">>({});
@@ -253,10 +268,12 @@ function ResourcesPanel({
   const save = async () => {
     if (busy) return;
     if (!form.title || !file) return alert("A title and a PDF are required.");
+    if (!fieldsAreValid(root.current)) return;
+    const slug = slugify(form.title);
+    if (!slug) return alert("Please add an English word to the title: the web address needs one.");
     setBusy(true);
     try {
-      const url = await uploadFile("resources", file, slugify(form.title));
-      const slug = slugify(form.title);
+      const url = await uploadFile("resources", file, slug);
       const { data, error } = await supabase
         .from("resources")
         .insert({
@@ -273,7 +290,7 @@ function ResourcesPanel({
           file_name: `${slug}.pdf`,
           article_id: form.article_id || null,
           status: form.status,
-          publish_at: fromIstInput(form.publish_at),
+          publish_at: form.publish_at,
         })
         .select("id")
         .single();
@@ -357,7 +374,10 @@ function ResourcesPanel({
         )}
       </ul>
 
-      <div className="mt-6 grid gap-4 rounded-xl border border-border bg-card p-5 md:grid-cols-2">
+      <div
+        ref={root}
+        className="mt-6 grid gap-4 rounded-xl border border-border bg-card p-5 md:grid-cols-2"
+      >
         <h3 className="md:col-span-2 text-sm font-semibold uppercase tracking-wider">
           Upload a new resource
         </h3>
@@ -405,11 +425,9 @@ function ResourcesPanel({
           </select>
         </Field>
         <Field label="Visible from (IST)">
-          <input
-            type="datetime-local"
-            className={inputCls}
+          <IstDateInput
             value={form.publish_at}
-            onChange={(e) => setForm({ ...form, publish_at: e.target.value })}
+            onChange={(iso) => setForm({ ...form, publish_at: iso })}
           />
         </Field>
         <Field label="Status">

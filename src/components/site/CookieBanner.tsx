@@ -20,6 +20,11 @@ function readChoice(): Choice | null {
   }
 }
 
+function applyChoice(choice: Choice) {
+  window.gtag?.("consent", "update", { analytics_storage: choice });
+  if (choice === "granted") window.loadAnalytics?.();
+}
+
 /**
  * Cookie notice. Google Analytics starts with analytics cookies switched off
  * (Consent Mode, set in __root.tsx) and only stores them after "Accept".
@@ -34,8 +39,19 @@ export function CookieBanner() {
     const gpc = (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl;
     if (readChoice() === null && gpc !== true) setOpen(true);
     const reopen = () => setOpen(true);
+    // The site is open in two tabs: a choice made in one applies in the other.
+    const onStorage = (e: StorageEvent) => {
+      const choice = e.key === KEY ? readChoice() : null;
+      if (!choice) return;
+      applyChoice(choice);
+      setOpen(false);
+    };
     window.addEventListener("open-cookie-settings", reopen);
-    return () => window.removeEventListener("open-cookie-settings", reopen);
+    window.addEventListener("storage", onStorage);
+    return () => {
+      window.removeEventListener("open-cookie-settings", reopen);
+      window.removeEventListener("storage", onStorage);
+    };
   }, []);
 
   function choose(choice: Choice) {
@@ -44,8 +60,7 @@ export function CookieBanner() {
     } catch {
       /* private browsing: the choice applies to this visit only */
     }
-    window.gtag?.("consent", "update", { analytics_storage: choice });
-    if (choice === "granted") window.loadAnalytics?.();
+    applyChoice(choice);
     setOpen(false);
   }
 

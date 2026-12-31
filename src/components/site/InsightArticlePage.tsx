@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { Download, Eye } from "lucide-react";
 import { ArticleBody, InlineMd } from "./ArticleBody";
+import { SafeImage } from "./SafeImage";
 import { ShareButtons } from "./ShareButtons";
 import { SubscribeForm } from "./SubscribeForm";
 import {
@@ -128,9 +129,9 @@ export function InsightArticlePage({
               src="/author.webp"
               style={blurStyle("/author.webp")}
               alt=""
-              className="h-12 w-12 rounded-full border-2 border-primary object-cover"
+              className="h-12 w-12 shrink-0 rounded-full border-2 border-primary object-cover"
             />
-            <div className="text-sm leading-relaxed">
+            <div className="min-w-0 text-sm leading-relaxed">
               <div>
                 <span className="font-semibold text-foreground">{article.author}</span>
                 <span className="text-muted-foreground">, {article.author_role}</span>
@@ -147,18 +148,18 @@ export function InsightArticlePage({
         </div>
       </header>
 
-      {article.featured_image_url && (
-        <div className="container-editorial -mb-4 mt-8 md:mt-10">
-          <figure className="overflow-hidden rounded-2xl border border-border">
-            <img
-              src={article.featured_image_url}
-              alt={article.featured_image_alt ?? ""}
-              className="aspect-[1200/630] w-full object-cover"
-              fetchPriority="high"
-            />
-          </figure>
-        </div>
-      )}
+      <SafeImage
+        src={article.featured_image_url ?? undefined}
+        alt={article.featured_image_alt ?? ""}
+        className="aspect-[1200/630] w-full object-cover"
+        fetchPriority="high"
+      >
+        {(image) => (
+          <div className="container-editorial -mb-4 mt-8 md:mt-10">
+            <figure className="overflow-hidden rounded-2xl border border-border">{image}</figure>
+          </div>
+        )}
+      </SafeImage>
 
       <div className="container-editorial grid gap-12 py-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_300px]">
         <article className="min-w-0 max-w-[70ch]">

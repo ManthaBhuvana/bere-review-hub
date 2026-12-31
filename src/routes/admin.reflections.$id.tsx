@@ -1,6 +1,6 @@
 import { Countdown, ProgressSteps, Spinner, StripedBar } from "@/components/site/Loaders";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ClipboardPaste, ExternalLink, Save } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { formatReflectionDate, type Reflection } from "@/lib/reflections-db";
@@ -9,12 +9,16 @@ import { absoluteUrl } from "@/lib/site";
 import { ReflectionFeature } from "../components/site/ReflectionFeature";
 import {
   AdminGate,
+  CHANGED_ELSEWHERE,
+  EMPTY_SLUG,
   Field,
-  fromIstInput,
+  fieldsAreValid,
+  IMAGE_ACCEPT,
   inputCls,
+  IstDateInput,
+  keepNewerEdits,
   slugify,
   statusOf,
-  toIstInput,
   uploadFile,
   type Role,
 } from "../components/admin/admin-kit";
@@ -39,6 +43,7 @@ function Editor({ role }: { role: Role }) {
   const [articles, setArticles] = useState<ArticleOption[]>([]);
   const [paste, setPaste] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
+  const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     supabase
@@ -66,10 +71,14 @@ function Editor({ role }: { role: Role }) {
       </div>
     );
 
-  const set = <K extends keyof Reflection>(k: K, v: Reflection[K]) => setR({ ...r, [k]: v });
+  const set = <K extends keyof Reflection>(k: K, v: Reflection[K]) =>
+    // From the newest text, so an upload that ends later does not undo typing.
+    setR((now) => now && { ...now, [k]: v });
   const hashtags = [...tags.matchAll(/#?([\p{L}\p{N}_]+)/gu)].map((m) => m[1]);
 
   const save = async (status?: Reflection["status"]) => {
+    if (!fieldsAreValid(root.current)) return setMsg("Not saved: please correct the marked box.");
+    if (!r.slug) return setMsg(`Not saved: ${EMPTY_SLUG}`);
     setMsg("Saving…");
     const payload = {
       slug: r.slug,
@@ -93,10 +102,13 @@ function Editor({ role }: { role: Role }) {
       .from("reflections")
       .update(payload)
       .eq("id", r.id)
+      // Open in two tabs: only save over the version this tab has loaded.
+      .eq("updated_at", r.updated_at)
       .select("*")
-      .single();
+      .maybeSingle();
     if (error) return setMsg(`Not saved: ${error.message}`);
-    setR(data as Reflection);
+    if (!data) return setMsg(CHANGED_ELSEWHERE);
+    setR((now) => keepNewerEdits(data as Reflection, r, now ?? r));
     setMsg(
       (data as Reflection).status !== payload.status
         ? "Saved — content changed, so it went back to “Awaiting approval”."
@@ -135,7 +147,7 @@ function Editor({ role }: { role: Role }) {
     ) === "Friday";
 
   return (
-    <div className="container-editorial py-10">
+    <div ref={root} className="container-editorial py-10">
       <Link
         to="/admin"
         className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-widest text-primary"
@@ -144,7 +156,9 @@ function Editor({ role }: { role: Role }) {
       </Link>
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <h1 className="font-serif text-2xl text-foreground md:text-3xl">{r.title}</h1>
+        <h1 className="min-w-0 max-w-full font-serif text-2xl text-foreground md:text-3xl">
+          {r.title}
+        </h1>
         <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${st.cls}`}>
           {st.label}
         </span>
@@ -166,7 +180,8 @@ function Editor({ role }: { role: Role }) {
         {r.status === "draft" && (
           <button
             onClick={() => save("in_review")}
-            className="rounded-md border border-amber-400 bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-900"
+            disabled={busy}
+            className="disabled:opacity-70 rounded-md border border-amber-400 bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-900"
           >
             Send for approval
           </button>
@@ -184,7 +199,8 @@ function Editor({ role }: { role: Role }) {
                 return;
               void save("approved");
             }}
-            className="rounded-md bg-emerald-700 px-4 py-2 text-sm font-semibold text-white"
+            disabled={busy}
+            className="disabled:opacity-70 rounded-md bg-emerald-700 px-4 py-2 text-sm font-semibold text-white"
           >
             {new Date(r.publish_at) <= new Date() ? "Approve & publish now" : "Approve & schedule"}
           </button>
@@ -192,6 +208,7 @@ function Editor({ role }: { role: Role }) {
         {r.status === "approved" && (
           <button
             onClick={() => save("in_review")}
+            disabled={busy}
             className="rounded-md border border-border px-4 py-2 text-sm"
           >
             Withdraw approval
@@ -253,12 +270,7 @@ function Editor({ role }: { role: Role }) {
           label="Publication date & time (IST)"
           hint={isFriday ? "Friday ✓" : "⚠ not a Friday"}
         >
-          <input
-            type="datetime-local"
-            className={inputCls}
-            value={toIstInput(r.publish_at)}
-            onChange={(e) => set("publish_at", fromIstInput(e.target.value))}
-          />
+          <IstDateInput value={r.publish_at} onChange={(iso) => set("publish_at", iso)} />
         </Field>
         <Field label="URL slug" hint={`/friday-reflection/${r.slug}`}>
           <div className="flex gap-2">
@@ -373,7 +385,8 @@ function Editor({ role }: { role: Role }) {
           </Field>
           <input
             type="file"
-            accept="image/*"
+            accept={IMAGE_ACCEPT}
+            disabled={busy}
             onChange={(e) => upload(e.target.files?.[0])}
             className="text-sm"
           />

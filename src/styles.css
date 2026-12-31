@@ -179,6 +179,8 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    /* A very long name or word wraps instead of running off a phone screen. */
+    overflow-wrap: break-word;
     font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
   }
